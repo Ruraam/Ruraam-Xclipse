@@ -1,9 +1,9 @@
 diff --git a/app/src/main/assets/xclipse-zink/METADATA.txt b/app/src/main/assets/xclipse-zink/METADATA.txt
 new file mode 100644
-index 00000000..9b78b2c9
+index 00000000..57821b12
 --- /dev/null
 +++ b/app/src/main/assets/xclipse-zink/METADATA.txt
-@@ -0,0 +1,27 @@
+@@ -0,0 +1,32 @@
 +Ruraam-Xclipse Zink runtime (opt-in, per-process only)
 +Source: Mesa f390577db1be8de4f694254f558a8ec6a48ab38e, -Dglvnd=disabled,
 +gallium-drivers=zink, platforms=wayland, llvm disabled.
@@ -17,6 +17,11 @@ index 00000000..9b78b2c9
 +  libgallium-27.0.0-devel.so   (Gallium Zink driver)
 +  libgbm.so.1                  (from libgbm.so.1.0.0)
 +  gbm/dri_gbm.so
++Aliases created at staging time (relative symlinks inside the bundle, never
++outside it; removed with the bundle on deactivate):
++  libEGL.so -> libEGL.so.1
++  libGLESv2.so -> libGLESv2.so.2
++for consumers that dlopen the unversioned names first (e.g. glmark2).
 +Requirements: aarch64, glibc >= 2.43 (libgallium), Xclipse 940 only.
 +Activation (per guest process tree, toggle in Linux settings):
 +  LD_LIBRARY_PATH=/usr/local/share/omalauncher/ruraam-zink/lib:<existing LD_LIBRARY_PATH if any>
@@ -181,7 +186,7 @@ index 6bffb43c..a996acdd 100644
          if (linux) scope.launch { updates.check(force = true) }
          launcherUpdates.check(force = true)
 diff --git a/app/src/main/kotlin/dev/omalauncher/linux/Gpu.kt b/app/src/main/kotlin/dev/omalauncher/linux/Gpu.kt
-index 807cb264..a1a5a6bc 100644
+index 807cb264..04420a6c 100644
 --- a/app/src/main/kotlin/dev/omalauncher/linux/Gpu.kt
 +++ b/app/src/main/kotlin/dev/omalauncher/linux/Gpu.kt
 @@ -10,9 +10,12 @@ import androidx.compose.runtime.setValue
@@ -265,7 +270,7 @@ index 807cb264..a1a5a6bc 100644
          retireLegacyManifest(driver)
          val script = GpuDrivers.installScript(driver) + " && " + GpuDrivers.probeScript(driver)
          if (run(R.string.linux_job_installing, script, pacman.lock)) {
-@@ -112,9 +146,123 @@ class Gpu(
+@@ -112,9 +146,131 @@ class Gpu(
          spec?.let(::conceal)
      }
  
@@ -291,6 +296,9 @@ index 807cb264..a1a5a6bc 100644
 +            GpuDrivers.ZINK_ASSETS.all { name ->
 +                val file = proot.hostFile("${GpuDrivers.ZINK_LIB}/$name")
 +                file.isFile && file.length() > 0L && sha256(file) == GpuDrivers.ZINK_ASSET_SHA256[name]
++            } &&
++            GpuDrivers.ZINK_ALIASES.all { (alias, target) ->
++                GpuDrivers.zinkAliasOk(proot.hostFile(GpuDrivers.ZINK_LIB), alias, target)
 +            }
 +
 +    suspend fun setZink(on: Boolean): Boolean = withContext(Dispatchers.IO) {
@@ -359,6 +367,11 @@ index 807cb264..a1a5a6bc 100644
 +                return false
 +            }
 +        }
++        if (!GpuDrivers.createZinkAliases(stagingLib)) {
++            Log.w(TAG, "zink runtime alias staging failed")
++            runCatching { LauncherData.deleteTree(stagingDir) }
++            return false
++        }
 +        bundleDir.parentFile?.mkdirs()
 +        if (bundleDir.exists() && !bundleDir.renameTo(backupDir)) {
 +            Log.w(TAG, "zink runtime staging swap failed")
@@ -390,7 +403,7 @@ index 807cb264..a1a5a6bc 100644
      }
  
      private fun conceal(driver: GpuDriver) {
-@@ -135,11 +283,28 @@ class Gpu(
+@@ -135,11 +291,28 @@ class Gpu(
          input.use { src -> dest.outputStream().use { src.copyTo(it) } }
      }
  
@@ -419,7 +432,7 @@ index 807cb264..a1a5a6bc 100644
          val (ok, tail) = proot.trackedJob(action, script, lock) { state = it }
          val name = tail.toList().firstNotNullOfOrNull { DEVICE_NAME.find(it)?.groupValues?.get(1) }
          Log.i(TAG, "${context.getString(action)}: ${if (ok) "ok, $name" else "failed"}")
-@@ -155,6 +320,7 @@ class Gpu(
+@@ -155,6 +328,7 @@ class Gpu(
          private const val WANTED = "gpu_wanted"
          private const val CHECKED_BUILD = "gpu_checked_build"
          private const val DEVICE = "gpu_device"
@@ -428,7 +441,7 @@ index 807cb264..a1a5a6bc 100644
          private val DEVICE_NAME = Regex("""deviceName\s*=\s*(.+)""")
      }
 diff --git a/app/src/main/kotlin/dev/omalauncher/linux/GpuDrivers.kt b/app/src/main/kotlin/dev/omalauncher/linux/GpuDrivers.kt
-index 84844f8a..2317b5bd 100644
+index 84844f8a..e97a0597 100644
 --- a/app/src/main/kotlin/dev/omalauncher/linux/GpuDrivers.kt
 +++ b/app/src/main/kotlin/dev/omalauncher/linux/GpuDrivers.kt
 @@ -11,7 +11,8 @@ import java.nio.file.LinkOption
@@ -502,7 +515,7 @@ index 84844f8a..2317b5bd 100644
  
      /** Removed on the way out. A previous install wrote Mali's manifest on pacman's path. */
      const val LEGACY_MALI_ICD = "/usr/share/vulkan/icd.d/panfrost_icd.aarch64.json"
-@@ -132,6 +155,53 @@ internal object GpuDrivers {
+@@ -132,6 +155,73 @@ internal object GpuDrivers {
      const val MESA_ZINK_LIB = "/usr/local/omalauncher-mesa/lib/libEGL_mesa.so"
      const val MESA_EGL_JSON = "/usr/local/share/glvnd/egl_vendor.d/50_mesa.json"
      const val MESA_ZINK_TAR_SHA256 = "2f9a58343997e972bd2c82bb78c6a30fbbda342ac3e0df4ad148732ced541f93"
@@ -529,11 +542,31 @@ index 84844f8a..2317b5bd 100644
 +        "libgbm.so.1" to "83fe1f08073eb13dece884dac97c93758dbdbd0fe7173e09bde055ffec1d7060",
 +        "gbm/dri_gbm.so" to "41c81b48f9afdfe5b1e7554700b66205212e0029a48e728c93d9b581906cd3ba",
 +    )
++    val ZINK_ALIASES = mapOf(
++        "libEGL.so" to "libEGL.so.1",
++        "libGLESv2.so" to "libGLESv2.so.2",
++    )
 +    val ZINK_SYSTEM_DEPS = listOf(
 +        "/usr/lib/libSPIRV-Tools.so",
 +        "/usr/lib/libdrm.so.2",
 +        "/usr/lib/libwayland-client.so.0",
 +    )
++
++    fun zinkAliasOk(libDir: File, alias: String, target: String): Boolean {
++        val link = File(libDir, alias).toPath()
++        if (!Files.isSymbolicLink(link)) return false
++        val rawTarget = runCatching { Files.readSymbolicLink(link) }.getOrNull() ?: return false
++        if (rawTarget.toString() != target) return false
++        val resolved = runCatching { link.toFile().canonicalFile }.getOrNull() ?: return false
++        return resolved.isFile && resolved.parentFile?.canonicalFile == libDir.canonicalFile
++    }
++
++    fun createZinkAliases(libDir: File): Boolean =
++        ZINK_ALIASES.all { (alias, target) ->
++            val link = File(libDir, alias)
++            runCatching { Files.createSymbolicLink(link.toPath(), File(target).toPath()) }.isSuccess &&
++                zinkAliasOk(libDir, alias, target)
++        }
 +
 +    fun zinkEnv(
 +        enabled: Boolean,
@@ -556,7 +589,7 @@ index 84844f8a..2317b5bd 100644
      /** libEGL_mesa.so after extract. sha256sum follows the symlink. */
      const val MESA_ZINK_LIB_SHA256 = "bf9ea007f4babd55c86cfe87e8fd7b0cfa47e78fc34aa89b72fa60c7b84837e9"
      /**
-@@ -173,13 +243,43 @@ internal object GpuDrivers {
+@@ -173,13 +263,43 @@ internal object GpuDrivers {
          apiVersion = "1.4.359",
      )
  
@@ -601,7 +634,7 @@ index 84844f8a..2317b5bd 100644
      }
  
      fun mesaZinkScript(): String {
-@@ -215,15 +315,56 @@ internal object GpuDrivers {
+@@ -215,15 +335,56 @@ internal object GpuDrivers {
              "export $key=${shellQuote(value)};"
          }
          val failure = shellQuote("Vulkan: the ${driver.label} driver did not load")
@@ -661,7 +694,7 @@ index 84844f8a..2317b5bd 100644
      private fun fetch(driver: GpuDriver): String {
          val download = when (val payload = driver.payload) {
              is DriverPayload.RawLibrary -> rawDownload(driver, payload)
-@@ -243,8 +384,17 @@ internal object GpuDrivers {
+@@ -243,8 +404,17 @@ internal object GpuDrivers {
  
      private fun rawDownload(driver: GpuDriver, payload: DriverPayload.RawLibrary): String {
          val tmp = "/tmp/omalauncher-gpu.so"
@@ -1140,7 +1173,7 @@ index cfca60e2..7f3351f5 100644
 +    <string name="linux_zink_off">off · system Mesa</string>
  </resources>
 diff --git a/app/src/test/kotlin/dev/omalauncher/linux/GpuTest.kt b/app/src/test/kotlin/dev/omalauncher/linux/GpuTest.kt
-index 3a569a27..8fe5fe0e 100644
+index 3a569a27..cf6b46da 100644
 --- a/app/src/test/kotlin/dev/omalauncher/linux/GpuTest.kt
 +++ b/app/src/test/kotlin/dev/omalauncher/linux/GpuTest.kt
 @@ -2,6 +2,8 @@ package dev.omalauncher.linux
@@ -1152,7 +1185,7 @@ index 3a569a27..8fe5fe0e 100644
  import org.junit.Assert.assertTrue
  import org.junit.Test
  import java.io.File
-@@ -132,6 +134,112 @@ class GpuTest {
+@@ -132,6 +134,147 @@ class GpuTest {
          assertEquals("Adreno", driver.label)
      }
  
@@ -1256,6 +1289,41 @@ index 3a569a27..8fe5fe0e 100644
 +        val repeated = GpuDrivers.zinkEnv(enabled = true, existingLdLibraryPath = "${GpuDrivers.ZINK_LIB}:/home/user/lib")
 +        assertEquals("LD_LIBRARY_PATH=${GpuDrivers.ZINK_LIB}:/home/user/lib", repeated.first())
 +        assertEquals(emptyList<String>(), GpuDrivers.zinkEnv(enabled = false, existingLdLibraryPath = "/home/user/lib"))
++    }
++
++    @Test fun zinkAliasesAreBareNamesPointingAtStagedAssets() {
++        assertEquals(mapOf("libEGL.so" to "libEGL.so.1", "libGLESv2.so" to "libGLESv2.so.2"), GpuDrivers.ZINK_ALIASES)
++        for ((alias, target) in GpuDrivers.ZINK_ALIASES) {
++            assertFalse(alias.contains('/'))
++            assertTrue(GpuDrivers.ZINK_ASSETS.contains(target))
++        }
++        assertFalse(GpuDrivers.ZINK_ALIASES.containsKey("libgbm.so"))
++    }
++
++    @Test fun zinkAliasesResolveInsideTheBundle() {
++        val lib = createTempDirectory().toFile()
++        for ((_, target) in GpuDrivers.ZINK_ALIASES) {
++            File(lib, target).writeText("fake")
++        }
++        assertTrue(GpuDrivers.createZinkAliases(lib))
++        for ((alias, target) in GpuDrivers.ZINK_ALIASES) {
++            assertTrue(GpuDrivers.zinkAliasOk(lib, alias, target))
++            assertEquals(target, Files.readSymbolicLink(File(lib, alias).toPath()).toString())
++        }
++    }
++
++    @Test fun zinkAliasChecksRejectEscapesDanglingAndRegularFiles() {
++        val lib = createTempDirectory().toFile()
++        val outside = createTempDirectory().toFile()
++        File(outside, "libEGL.so.1").writeText("fake")
++        Files.createSymbolicLink(File(lib, "libEGL.so").toPath(), File(outside, "libEGL.so.1").toPath())
++        assertFalse(GpuDrivers.zinkAliasOk(lib, "libEGL.so", "libEGL.so.1"))
++        Files.createSymbolicLink(File(lib, "libdangling.so").toPath(), File("libEGL.so.1").toPath())
++        assertFalse(GpuDrivers.zinkAliasOk(lib, "libdangling.so", "libEGL.so.1"))
++        File(lib, "libGLESv2.so.2").writeText("fake")
++        File(lib, "libGLESv2.so").writeText("regular file, not a link")
++        assertFalse(GpuDrivers.zinkAliasOk(lib, "libGLESv2.so", "libGLESv2.so.2"))
++        assertFalse(GpuDrivers.createZinkAliases(lib))
 +    }
 +
 +    private fun assertParses(script: String) {

@@ -24,6 +24,8 @@
 #
 # Layout created under <rootfs-prefix> (same paths as the launcher toggle):
 #   usr/local/share/omalauncher/ruraam-zink/lib/<soname-named zink libs>
+#   usr/local/share/omalauncher/ruraam-zink/lib/libEGL.so -> libEGL.so.1
+#   usr/local/share/omalauncher/ruraam-zink/lib/libGLESv2.so -> libGLESv2.so.2
 #   usr/local/lib64/libvulkan_radeon_xclipse.so          (if radv-so given)
 #   usr/local/share/vulkan/icd.d/radeon_xclipse_icd.aarch64.json
 # --remove deletes exactly those staged paths (and the obsolete
@@ -156,7 +158,16 @@ if [ -f "$ZINK_PREFIX/lib/gbm/dri_gbm.so" ]; then
     check_hash "$ZINK_PREFIX/lib/gbm/dri_gbm.so" "$(manifest_hash "$ZINK_MANIFEST" "gbm/dri_gbm.so")" "$ZINK_MANIFEST" "gbm/dri_gbm.so"
     install -m755 "$ZINK_PREFIX/lib/gbm/dri_gbm.so" "$DEST_LIB/gbm/dri_gbm.so"
 fi
-echo "staged Zink runtime: $DEST_LIB ($ZINK_STAGED)"
+rm -f "$DEST_LIB/libEGL.so" "$DEST_LIB/libGLESv2.so"
+ln -s libEGL.so.1 "$DEST_LIB/libEGL.so"
+ln -s libGLESv2.so.2 "$DEST_LIB/libGLESv2.so"
+if [ "$(readlink "$DEST_LIB/libEGL.so")" != "libEGL.so.1" ] || [ ! -f "$DEST_LIB/libEGL.so" ]; then
+    echo "error: libEGL.so alias verification failed" >&2; exit 1
+fi
+if [ "$(readlink "$DEST_LIB/libGLESv2.so")" != "libGLESv2.so.2" ] || [ ! -f "$DEST_LIB/libGLESv2.so" ]; then
+    echo "error: libGLESv2.so alias verification failed" >&2; exit 1
+fi
+echo "staged Zink runtime: $DEST_LIB ($ZINK_STAGED) + libEGL.so/libGLESv2.so aliases"
 
 if [ -n "$RADV_SO" ]; then
     [ -f "$RADV_SO" ] || { echo "error: RADV .so not found: $RADV_SO" >&2; exit 1; }

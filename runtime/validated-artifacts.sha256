@@ -1,4 +1,4 @@
-# SHA-256 of the v0.2.3-zink validated binaries (baseline ruraam-xclipse-v0.2.3-zink; libraries bit-identical to v0.2.0-zink).
+# SHA-256 of the v0.2.4-zink validated binaries (baseline ruraam-xclipse-v0.2.4-zink; libraries bit-identical since v0.2.0-zink).
 # Binaries themselves are NOT in this repository; use these pins to verify a rebuild.
 a38bd5478344b37d352d6bf1fc40f00700f9342805ff42f5f1e1e2e9246ed9df  libvulkan_radeon.so (RADV + WSI patch, stripped)
 55b582fcd07f60deb8406f02f388cb276f270a0de91fa506685ea3d9e9c71bf5  libvulkan_radeon.so (upstream cc87fdf, unpatched reference)
