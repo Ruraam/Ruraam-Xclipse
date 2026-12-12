@@ -1,5 +1,7 @@
 # Ruraam-Xclipse
 
+![Ruraam-Xclipse — animated project banner](assets/ruraam-xclipse-banner.gif)
+
 English | [Français](README.fr.md)
 
 Hardware-accelerated graphics for Samsung **Xclipse 940** GPUs running a
