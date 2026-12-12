@@ -61,5 +61,18 @@ jobs:
           sudo apt-get install -y --no-install-recommends \
             gcc pkg-config libegl-dev libgles-dev libwayland-dev \
             libdrm-dev libvulkan-dev spirv-tools glslang-tools
+      # vulkan-device's generated feature queries need Vulkan 1.4-era
+      # headers newer than Ubuntu's libvulkan-dev (they reference e.g.
+      # VkPhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT,
+      # absent from release headers <= 1.4.363). Pin a headers snapshot
+      # by commit + SHA-256 instead of tracking a moving branch.
+      - name: Fetch pinned Vulkan headers
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL -o vulkan-headers.tar.gz https://github.com/KhronosGroup/Vulkan-Headers/archive/27673755cc88467e5d201001df7152475275a97f.tar.gz
+          echo "33e943c7899689f9638e0b76f615c42aa9b73b4344c0bc816f60837ed08b8da5  vulkan-headers.tar.gz" | sha256sum -c -
+          tar xzf vulkan-headers.tar.gz
       - name: Compile probes (compile-only, never executed)
+        env:
+          VULKAN_INCLUDE: ${{ runner.temp }}/Vulkan-Headers-27673755cc88467e5d201001df7152475275a97f/include
         run: scripts/build/build-probes.sh
