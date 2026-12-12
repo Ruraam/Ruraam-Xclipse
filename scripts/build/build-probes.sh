@@ -35,10 +35,10 @@ if [ -z "${DRM_INCLUDE:-}" ] || [ ! -f "$DRM_INCLUDE/amdgpu_drm.h" ]; then
         if [ -f "$cand/amdgpu_drm.h" ]; then DRM_INCLUDE=$cand; break; fi
     done
 fi
-[ -n "${DRM_INCLUDE:-}" ] && [ -f "$DRM_INCLUDE/amdgpu_drm.h" ] || {
+if [ -z "${DRM_INCLUDE:-}" ] || [ ! -f "$DRM_INCLUDE/amdgpu_drm.h" ]; then
     echo "error: amdgpu_drm.h not found (looked in pkg-config libdrm cflags, /usr/include/libdrm, /usr/include); install libdrm headers or set DRM_INCLUDE" >&2
     exit 1
-}
+fi
 # gnu17 (not c17): a few verbatim probe sources use POSIX/GNU APIs
 # (e.g. O_CLOEXEC) without feature-test macros.
 BASE="-std=gnu17 -O2 -Wall -Wextra -Werror ${CFLAGS_EXTRA:-}"
