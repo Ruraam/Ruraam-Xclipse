@@ -14,7 +14,31 @@ CC=${CC:-cc}
 mkdir -p "$OUTDIR"
 
 VULKAN_INCLUDE=${VULKAN_INCLUDE:-$(pkg-config --variable=includedir vulkan 2>/dev/null || echo /usr/include)}
-DRM_INCLUDE=${DRM_INCLUDE:-$(pkg-config --variable=includedir libdrm 2>/dev/null || echo /usr/include)}
+# amdgpu_drm.h lives in the libdrm include dir, which is not the bare
+# pkg-config "includedir" on Ubuntu (/usr/include/libdrm there, while
+# Arch may differ): take the -I flag from `pkg-config --cflags libdrm`
+# first, then fall back to the standard candidate dirs. The result is
+# verified below, so a wrong guess fails here instead of mid-compile.
+if [ -z "${DRM_INCLUDE:-}" ]; then
+    if command -v pkg-config >/dev/null 2>&1; then
+        DRM_CFLAGS=$(pkg-config --cflags libdrm 2>/dev/null || true)
+        # shellcheck disable=SC2086  # intentional word splitting of cflags
+        for flag in $DRM_CFLAGS; do
+            case $flag in
+                -I*) DRM_INCLUDE=${flag#-I}; break ;;
+            esac
+        done
+    fi
+fi
+if [ -z "${DRM_INCLUDE:-}" ] || [ ! -f "$DRM_INCLUDE/amdgpu_drm.h" ]; then
+    for cand in /usr/include/libdrm /usr/include; do
+        if [ -f "$cand/amdgpu_drm.h" ]; then DRM_INCLUDE=$cand; break; fi
+    done
+fi
+[ -n "${DRM_INCLUDE:-}" ] && [ -f "$DRM_INCLUDE/amdgpu_drm.h" ] || {
+    echo "error: amdgpu_drm.h not found (looked in pkg-config libdrm cflags, /usr/include/libdrm, /usr/include); install libdrm headers or set DRM_INCLUDE" >&2
+    exit 1
+}
 # gnu17 (not c17): a few verbatim probe sources use POSIX/GNU APIs
 # (e.g. O_CLOEXEC) without feature-test macros.
 BASE="-std=gnu17 -O2 -Wall -Wextra -Werror ${CFLAGS_EXTRA:-}"
