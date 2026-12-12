@@ -1,0 +1,2 @@
+[clear] duration=2: FPS: 58 FrameTime: 17.241 ms
+                                   vkmark Score: 58

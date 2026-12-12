@@ -7,7 +7,7 @@ Linux glibc (Arch Linux ARM64) en PRoot dans le lanceur Android OmaLauncher
 — sans root Android, sans Weston, sans X11.
 
 Ce dépôt publie **uniquement la couche graphique** de Ruraam-Xclipse
-v0.2.3-zink (basée sur OmaLauncher 1.20.0 ; proposition amont : PR #525,
+v0.2.4-zink (basée sur OmaLauncher 1.20.0 ; proposition amont : PR #525,
 en brouillon, plus le correctif Pacman indépendant PR #524) : correctifs,
 scripts de compilation/installation reconstructibles, sélection du runtime
 par processus, sondes matérielles et résumés de preuves de validation
@@ -24,7 +24,7 @@ ni APK) ni aucune configuration personnelle du lanceur.
 
 Validés sur **Samsung Galaxy S24+ (SM-S926B), Exynos 2400 / Xclipse 940
 (`0x144d:0x73a0`)**, Arch Linux ARM64 sous PRoot, rejeu post-installation
-de la baseline v0.2.3 figée. Le développement, les compilations et la
+de la baseline v0.2.4 figée. Le développement, les compilations et la
 validation matérielle ont été réalisés intégralement sur le smartphone,
 sans PC :
 
@@ -39,13 +39,23 @@ sans PC :
 Les sondes hors écran, texture, cycle de vie et présentation ont passé des
 comparaisons de pixels bit-exactes contre des références CPU indépendantes.
 Les bibliothèques déployées ont été validées, et le chemin d'activation
-propre du lanceur a été revalidé matériellement sur la build v0.2.3 : les
+propre du lanceur a été revalidé matériellement sur la build v0.2.4 : les
 nouveaux processus lancés normalement (sans environnement injecté par une
 sonde) résolvent le bundle stagé au chemin unifié, désactiver le runtime
 retire l'arbre stagé, le réactiver le re-stage, et l'état persiste après
 redémarrage de la session Linux (voir [docs/VALIDATION.md](docs/VALIDATION.md)).
 
 Détails et hashes : [docs/VALIDATION.md](docs/VALIDATION.md).
+
+Depuis la v0.2.4, le bundle stagé contient aussi les liens non
+versionnés `libEGL.so`/`libGLESv2.so` (relatifs, internes au bundle) :
+les consommateurs qui font `dlopen` sur ces noms en premier — glmark2
+en est l’exemple prouvé — chargent la Mesa 27.0.0-devel validée sans
+variable supplémentaire ni contournement ; les benchmarks comparatifs
+CPU/GPU sur scènes complexes sont dans
+[docs/BENCHMARKS.md](docs/BENCHMARKS.md) (matériel jusqu’à ~9× llvmpipe
+sur la scène terrain à 480×600 — spécifique à cette scène, pas une
+affirmation générale).
 
 ## Limites (énoncées honnêtement)
 
@@ -63,7 +73,10 @@ Détails et hashes : [docs/VALIDATION.md](docs/VALIDATION.md).
 - **Aucune conformité exhaustive revendiquée** : le pilote rapporte
   `conformanceVersion 1.4.5.3`, mais ce projet n'a pas lancé le CTS ; seules
   les sondes de `tests/` ont été exécutées.
-- La compatibilité applicative au-delà de ces sondes est **à approfondir**.
+- **vkmark par défaut échoue** sur cette pile (mailbox + `B8G8R8A8_SRGB` :
+  buffer wl_shm rejeté, stride = largeur) ; `-p fifo` et/ou
+  `--pixel-format B8G8R8A8_UNORM` fonctionnent — voir [docs/VKMARK-DEFECT.md](docs/VKMARK-DEFECT.md).
+- La compatibilité applicative au-delà de ces sondes/benchmarks est **à approfondir**.
 - La validation matérielle couvre **le seul Xclipse 940 testé** (Galaxy
   S24+ SM-S926B). Aucun autre modèle Xclipse n'est revendiqué compatible —
   les autres modèles ne sont pas testés ici ; les chemins Mali/Adreno n'ont
@@ -125,7 +138,7 @@ Sécurité : voir [SECURITY.md](SECURITY.md). Contribution : [CONTRIBUTING.md](C
 ## Statut
 
 Publication publique des sources, extraite de la baseline expérimentale
-figée `ruraam-xclipse-v0.2.3-zink` (2026-12-12). Aucun binaire de release
+figée `ruraam-xclipse-v0.2.4-zink` (2026-12-12). Aucun binaire de release
 n'est publié depuis ce dépôt ; le mainteneur d'OmaLauncher reste
 responsable de la compilation, de la signature et de la distribution de
 tout APK officiel.

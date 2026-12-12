@@ -8,14 +8,15 @@ summary with the expected SHA-256 of every compared pixel buffer
 
 ## Baseline integrity (source of this extraction)
 
-Extracted from the frozen baseline `ruraam-xclipse-v0.2.3-zink` (OmaLauncher
-1.20.0-based). Before extraction its manifest was verified read-only, and
-its reconstruction archive was test-restored (extract → full manifest check
-→ `verify-baseline.sh` PASS, including bundle+patch reconstruction):
+Extracted from the frozen baseline `ruraam-xclipse-v0.2.4-zink` (OmaLauncher
+1.20.0-based, alias staging included). Before extraction its manifest was
+verified read-only, and its reconstruction archive was test-restored
+(extract → full manifest check → `verify-baseline.sh` PASS, including
+bundle+patch reconstruction):
 
 ```
 sha256sum -c SHA256SUMS.sha256   → SHA256SUMS.sha256: OK
-sha256sum -c SHA256SUMS          → 1712/1712 OK
+sha256sum -c SHA256SUMS          → 1722/1722 OK
 ./scripts/verify-baseline.sh     → manifest OK · pins OK · bundles OK · reconstruction OK · secrets clean · PASS
 ```
 
@@ -29,8 +30,31 @@ Mesa `f390577d`; OmaLauncher integration validated on the v1.20.0 tag
 (`1d026c7d…`) and rebased onto public upstream `main` `f63c5322…` for
 PR #525 (the only upstream commits since the tag touch `halloffame.txt`
 and a localization file set, neither overlapping this diff); APK signed
-`40cba72f…` / unsigned `78465d9e…`, versionCode 60 (zip content identical
+`0747fa5f…` / unsigned `7ee3c5d4…`, versionCode 61 (zip content identical
 outside the v2 signing block). Full chain in `docs/PROVENANCE.md`.
+
+## v0.2.4 update — alias staging, glmark2, benchmarks (2026-12-12)
+
+The staged bundle now also contains relative links
+`libEGL.so → libEGL.so.1` and `libGLESv2.so → libGLESv2.so.2` (created
+at staging time, verified to stay inside the bundle; `zinkStaged()`
+requires them). This fixes consumers that `dlopen` the unversioned
+names first — glmark2 tried `libEGL.so` before `libEGL.so.1` and fell
+back to the system Mesa 26.3.1 (llvmpipe, or system Zink with
+`GALLIUM_DRIVER=zink`). After the fix, on this build:
+
+- glmark2 ES2 Wayland, Desktop Wayland and off-screen runs report
+  Mesa 27.0.0-devel / Zink RADV **with no extra variables**;
+  `LD_DEBUG=libs` confirms the bundle alias and gallium-27 load first.
+- Presentation was visually confirmed on device (texture scene, and
+  the complex benchmark scenes below).
+- Alias staging is automatic after install and after a Settings toggle
+  off→on cycle (bundle recreated, links present, hashes pinned), and
+  persists across a full Linux-session restart (pre/post-restart logs
+  in the v0.2.4 baseline evidence).
+- Comparative CPU/GPU benchmarks (480×600, ×3 medians) and the vkmark
+  mailbox/SRGB defect are documented in `docs/BENCHMARKS.md` and
+  `docs/VKMARK-DEFECT.md`. No graphics binary changed in v0.2.4.
 
 ## Hardware validation summary (SM-S926B, Xclipse 940)
 

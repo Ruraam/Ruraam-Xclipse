@@ -1,6 +1,6 @@
 # Build
 
-Reproducing the validated v0.2.3-zink graphics stack on ARM64.
+Reproducing the validated v0.2.4-zink graphics stack on ARM64.
 Everything builds into isolated prefixes; nothing writes to `/usr` of the
 host system or to the Android installation.
 

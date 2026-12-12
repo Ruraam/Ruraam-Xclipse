@@ -1,8 +1,8 @@
-# Provenance — from frozen baseline v0.2.3 to this repository
+# Provenance — from frozen baseline v0.2.4 to this repository
 
 ## Source baseline (verified intact before extraction)
 
-Frozen experimental baseline **`ruraam-xclipse-v0.2.3-zink`** (2026-12-12,
+Frozen experimental baseline **`ruraam-xclipse-v0.2.4-zink` (which itself builds on the preserved v0.2.3 baseline)** (2026-12-12,
 OmaLauncher 1.20.0-based), verified read-only at extraction time and
 test-restored from its reconstruction archive:
 
@@ -21,7 +21,7 @@ the public pins.
 ## Integrity manifests
 
 The hashes in this file are the **validated v0.2.3 hardware references**
-(the graphics libraries are bit-identical across v0.2.0–v0.2.3).
+(the graphics libraries are bit-identical across v0.2.0–v0.2.4).
 They are not compiled into the Android app as the only accepted build.
 `scripts/build/build-radv-xclipse-glibc.sh` and
 `scripts/build/build-mesa-zink.sh` write `SHA256SUMS` for each build;

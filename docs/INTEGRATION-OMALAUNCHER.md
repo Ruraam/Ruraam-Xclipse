@@ -53,6 +53,18 @@ split (no sysfs fixture, no lavapipe probe, no Zink path for Mali/Turnip).
 This is static/test-level non-regression only — the maintainer's device
 matrix remains the hardware arbiter.
 
+## Staging aliases (v0.2.4 addition)
+
+Staging additionally creates two relative symlinks inside the bundle —
+`libEGL.so → libEGL.so.1` and `libGLESv2.so → libGLESv2.so.2` — for
+consumers that `dlopen` the unversioned names before the versioned
+ones (glmark2 does exactly this, and previously fell back to the
+system Mesa). Targets are bare filenames, verified to resolve inside
+the bundle; a failed or escaping alias aborts staging with the
+previous bundle intact. No `libgbm.so` alias: no tested consumer asks
+for the unversioned GBM name. See `GpuTest` (`zinkAliases*`) and the
+runtime staging test in `tests/runtime/`.
+
 ## Binary assets the maintainer must supply
 
 The patch intentionally carries no `.so`. To build a functional APK the

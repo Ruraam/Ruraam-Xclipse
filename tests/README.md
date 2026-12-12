@@ -62,3 +62,7 @@ launcher's job (see `docs/ARCHITECTURE.md`).
 **Never run these unattended or in CI**: device creation needs the
 physical Xclipse 940. The v0.2 discipline was one bounded run per gate
 with external timeout and before/after snapshots (`docs/VALIDATION.md`).
+
+Runtime staging (scripts/install/stage-runtime.sh) is covered by
+`tests/runtime/staging-alias-test.sh` (temporary rootfs, alias
+creation/verification and `--remove`).

@@ -1,0 +1,2 @@
+[cube] duration=8: FPS: 59 FrameTime: 16.949 ms
+                                   vkmark Score: 59

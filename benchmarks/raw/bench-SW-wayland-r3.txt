@@ -1,0 +1,10 @@
+    GL_RENDERER:    llvmpipe (LLVM 23.1.5, 128 bits)
+    GL_VERSION:     OpenGL ES 3.2 Mesa 26.3.1-arch1.3
+[terrain] duration=3: FPS: 11 FrameTime: 97.275 ms
+[build] duration=3: FPS: 284 FrameTime: 3.530 ms
+[shading] duration=3: FPS: 182 FrameTime: 5.521 ms
+[refract] duration=3: FPS: 18 FrameTime: 56.010 ms
+[shadow] duration=3: FPS: 144 FrameTime: 6.956 ms
+[texture] duration=3: FPS: 398 FrameTime: 2.518 ms
+                                  glmark2 Score: 171 
+EXIT=0

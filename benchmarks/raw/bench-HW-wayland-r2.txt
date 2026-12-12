@@ -1,0 +1,10 @@
+    GL_RENDERER:    zink Vulkan 1.4(AMD Radeon Graphics (RADV MAGELLAN CARL) (MESA_RADV))
+    GL_VERSION:     OpenGL ES 3.2 Mesa 27.0.0-devel (git-f390577db1)
+[terrain] duration=3: FPS: 100 FrameTime: 10.040 ms
+[build] duration=3: FPS: 250 FrameTime: 4.010 ms
+[shading] duration=3: FPS: 237 FrameTime: 4.226 ms
+[refract] duration=3: FPS: 97 FrameTime: 10.346 ms
+[shadow] duration=3: FPS: 230 FrameTime: 4.350 ms
+[texture] duration=3: FPS: 243 FrameTime: 4.122 ms
+                                  glmark2 Score: 191 
+EXIT=0

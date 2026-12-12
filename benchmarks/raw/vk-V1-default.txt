@@ -1,0 +1,3 @@
+[clear] duration=2:[destroyed object]: error 1: invalid buffer 800x600 stride 800 offset 0
+ Failed with exception: vk::Device::acquireNextImageKHR: ErrorOutOfDateKHR
+                                   vkmark Score: 0

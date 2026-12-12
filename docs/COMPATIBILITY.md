@@ -44,3 +44,8 @@ See the limitation list in `README.md` / `docs/VALIDATION.md`: wl_shm-only
 transport, unvalidated effective resize, one unreproduced frame-callback
 anomaly, no CTS, GLIBC 2.43 floor, application compatibility beyond the
 probes still to be explored.
+
+Applications that `dlopen("libEGL.so")` / `dlopen("libGLESv2.so")`
+before the versioned names (glmark2) are covered since v0.2.4 by the
+unversioned links staged inside the bundle (`libEGL.so`,
+`libGLESv2.so`); no application-specific handling is needed.
