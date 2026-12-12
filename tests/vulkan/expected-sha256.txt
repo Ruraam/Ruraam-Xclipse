@@ -1,0 +1,10 @@
+# Vulkan probe pixel hashes — P7 validated runs (SM-S926B, Xclipse 940)
+# Post-install replay (Zink off) reproduced these identically.
+458a58b59f7bc92314e8e8bbcaedb892369fc922445605364b105d7016bed0cd  b-offscreen/pixels.rgba (clear)
+fe9c0b09d806cb0bc598142ddb50b89d24d8188a265e77f85bf82c8fb84190f8  b-triangle/pixels.rgba
+5a5657569ab24761d4bffa5112ce50f8d7155fd7c1c20cedfbee4bc03fb1779a  b-texture/render.rgba
+a4f8042f240406f3e6cfdb8ca7079b6cd137e06c14e67038ce05d73449576176  b-texture/texture.rgba (source pattern)
+b2745a98edd9a230db76e8afae1ce58e91f6fadf630d579cb66a988b572a4f4c  b-wayland-wsi-fix/render.rgba (= presented.bgra)
+d224c59f6db43e4bdcdddc4f39dad98ea32b83fb6f88ffe3c81c27dce951631a  b-wayland-multiframe/frame-000.bgra
+842c156c229a7084d7d59a4b0699f5f76744bfe6e956630d7407d4b1b4503fba  b-wayland-multiframe/frame-059.bgra
+4b1150200fc64716345333152954fb3bcd10f2d37306e40d19c5adc5ecb21818  b-wayland-multiframe/frame-119.bgra

@@ -1,0 +1,65 @@
+name: CI
+
+# ARM64 strategy: GitHub-hosted ARM runners build the probes natively.
+# GPU execution is NOT part of CI — it needs a physical Xclipse 940
+# (see docs/VALIDATION.md). CI proves: static checks, secret scan,
+# patch-apply against the pinned upstreams, probe compilation, the
+# CPU-side reference generators, and the OmaLauncher integration patch's
+# apply/reverse. It does not compile the Android app or run a GPU.
+on:
+  push:
+  pull_request:
+
+jobs:
+  static:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0 # the secret scan checks every reachable commit
+      - name: Shell syntax
+        run: |
+          for f in scripts/build/*.sh scripts/install/*.sh scripts/*.sh runtime/env.sh; do
+            sh -n "$f"
+          done
+      - name: ShellCheck (if available)
+        run: |
+          if command -v shellcheck >/dev/null 2>&1; then
+            shellcheck scripts/build/*.sh scripts/install/*.sh scripts/*.sh
+          else
+            sudo apt-get update && sudo apt-get install -y shellcheck
+            shellcheck scripts/build/*.sh scripts/install/*.sh scripts/*.sh
+          fi
+      - name: Python compile + CPU reference self-tests
+        run: |
+          python3 -m py_compile tests/gles/verify_*.py tests/vulkan/device/gen-features.py
+          python3 tests/gles/selftest.py
+      - name: Secret scan (tree and history)
+        run: scripts/scan-secrets.sh
+
+  patch-apply:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Verify patches against pinned upstreams
+        run: scripts/verify-patches.sh
+
+  integration-patch:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Verify OmaLauncher patch applies and reverses
+        run: scripts/verify-integration-patch.sh
+
+  compile-probes:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Install headers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            gcc pkg-config libegl-dev libgles-dev libwayland-dev \
+            libdrm-dev libvulkan-dev spirv-tools glslang-tools
+      - name: Compile probes (compile-only, never executed)
+        run: scripts/build/build-probes.sh

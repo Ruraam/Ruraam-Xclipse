@@ -1,0 +1,10 @@
+# SHA-256 of the v0.2.3-zink validated binaries (baseline ruraam-xclipse-v0.2.3-zink; libraries bit-identical to v0.2.0-zink).
+# Binaries themselves are NOT in this repository; use these pins to verify a rebuild.
+a38bd5478344b37d352d6bf1fc40f00700f9342805ff42f5f1e1e2e9246ed9df  libvulkan_radeon.so (RADV + WSI patch, stripped)
+55b582fcd07f60deb8406f02f388cb276f270a0de91fa506685ea3d9e9c71bf5  libvulkan_radeon.so (upstream cc87fdf, unpatched reference)
+d0915f95e294c45a9e19a956ca34c1bcd417f32caf64453390c527344e70ee23  libEGL.so.1.0.0
+c75075cae8ed8b90e28707c1ca3440d75aeac51b5e5e44ea8c2f91878295196b  libGLESv2.so.2.0.0
+0904513eff49c217b15fa1c0506995fa1deb62bd4ea1bcb788b7686b64f61f34  libgallium-27.0.0-devel.so
+83fe1f08073eb13dece884dac97c93758dbdbd0fe7173e09bde055ffec1d7060  libgbm.so.1.0.0
+41c81b48f9afdfe5b1e7554700b66205212e0029a48e728c93d9b581906cd3ba  gbm/dri_gbm.so
+7698ff3232227f3478ccfb5ae1414e09d16c9df68a697277f47d7a24577cc647  radeon_xclipse_icd.aarch64.json (installed)

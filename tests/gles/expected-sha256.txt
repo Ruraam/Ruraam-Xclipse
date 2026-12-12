@@ -1,0 +1,8 @@
+# OpenGL ES (Zink) probe hashes — post-installation validated runs (SM-S926B)
+458a58b59f7bc92314e8e8bbcaedb892369fc922445605364b105d7016bed0cd  z2-clear/pixels.rgba
+fe9c0b09d806cb0bc598142ddb50b89d24d8188a265e77f85bf82c8fb84190f8  z3a-triangle/triangle.rgba
+5a5657569ab24761d4bffa5112ce50f8d7155fd7c1c20cedfbee4bc03fb1779a  z3b-texture/render.rgba
+a4f8042f240406f3e6cfdb8ca7079b6cd137e06c14e67038ce05d73449576176  z3b-texture/texture.rgba (source pattern)
+b10817834ccd9f9830f0cf982fd11e4daa8a2abf1e8a3ab6abf44091f1e4d06a  z4-present/render.rgba (480x997) = z5b frame-000
+ab381db9c5f7d423144a3df13bbac1bdc680104bcff39413d0451b63e3ea34b9  z4-present/render.png
+b10817834ccd9f9830f0cf982fd11e4daa8a2abf1e8a3ab6abf44091f1e4d06a  z4-b120/frame-000.rgba (pattern continues per-frame, see verify_multiframe.py)

@@ -1,0 +1,196 @@
+diff --git a/src/egl/drivers/dri2/platform_wayland.c b/src/egl/drivers/dri2/platform_wayland.c
+index eb521814..c6c36981 100644
+--- a/src/egl/drivers/dri2/platform_wayland.c
++++ b/src/egl/drivers/dri2/platform_wayland.c
+@@ -37,6 +37,10 @@
+ #include <unistd.h>
+ #include "util/libdrm.h"
+ #include "drm-uapi/drm_fourcc.h"
++#include "drm-uapi/amdgpu_drm.h" /* Ruraam-Xclipse Z4-A-FIX */
++#include <sys/ioctl.h>
++#include <sys/stat.h>
++#include <sys/sysmacros.h> /* Ruraam-Xclipse Z4-A-FIX: major()/minor() */
+ #include <sys/mman.h>
+ #include <vulkan/vulkan_core.h>
+ #include <vulkan/vulkan_wayland.h>
+@@ -2666,6 +2670,112 @@ dri2_wl_add_configs_for_visuals(_EGLDisplay *disp)
+    }
+ }
+ 
++
++/* Ruraam-Xclipse Z4-A-FIX (experimental, opt-in par processus):
++ * Fallback d'acquisition du fd de rendu pour un compositeur wl_shm-only
++ * (ni zwp_linux_dmabuf_v1, ni wl_drm), limite au backend Zink kopper.
++ * Activation explicite requise (toutes les variables):
++ *   RURAAM_EGL_WAYLAND_SHM_FIX=1
++ *   RURAAM_EGL_RENDER_NODE=/dev/dri/renderD128 (chemin explicite, aucun
++ *     balayage ni choix arbitraire du premier peripherique DRM)
++ *   MESA_LOADER_DRIVER_OVERRIDE=zink
++ * Identite materielle exigee avant retour du fd: version DRM "amdgpu",
++ * AMDGPU_INFO_DEVICE_ID == 0x73a0 (Samsung 0x144d:0x73a0 cote
++ * loader_get_pci_id impossible en PRoot sans sysfs PCI complet; l'ioctl
++ * est la source materielle), uevent du fixture synthese
++ * OF_COMPATIBLE_0=samsung,xclipse-940. Tout chemin d'erreur ferme le fd.
++ * Le fd retourne appartient a dri2_dpy->fd_render_gpu (ferme par le
++ * teardown dri2 existant). Aucun protocole Wayland n'est simule.
++ */
++static int
++ruraam_open_wl_shm_render_node(void)
++{
++   const char *gate, *node, *override;
++   struct stat stx;
++   drmVersionPtr version;
++   struct drm_amdgpu_info req;
++   struct drm_amdgpu_info_device dev_info;
++   uint32_t chip_id = 0;
++   char uevent_path[128];
++   char uevent_buf[512];
++   FILE *f;
++   size_t nread;
++   int fd;
++
++   gate = getenv("RURAAM_EGL_WAYLAND_SHM_FIX");
++   node = getenv("RURAAM_EGL_RENDER_NODE");
++   override = getenv("MESA_LOADER_DRIVER_OVERRIDE");
++   if (!gate || strcmp(gate, "1") != 0 || !node || !*node ||
++       !override || strcmp(override, "zink") != 0)
++      return -1;
++
++   fd = open(node, O_RDWR | O_CLOEXEC);
++   if (fd < 0) {
++      _eglLog(_EGL_WARNING,
++              "ruraam wl_shm fallback: open(%s) failed", node);
++      return -1;
++   }
++
++   if (fstat(fd, &stx) != 0 || !S_ISCHR(stx.st_mode) ||
++       major(stx.st_rdev) != 226 || minor(stx.st_rdev) < 128) {
++      _eglLog(_EGL_WARNING,
++              "ruraam wl_shm fallback: %s is not a DRM render node", node);
++      close(fd);
++      return -1;
++   }
++
++   version = drmGetVersion(fd);
++   if (!version || !version->name || strcmp(version->name, "amdgpu") != 0) {
++      _eglLog(_EGL_WARNING,
++              "ruraam wl_shm fallback: %s is not an amdgpu device", node);
++      if (version)
++         drmFreeVersion(version);
++      close(fd);
++      return -1;
++   }
++   drmFreeVersion(version);
++
++   memset(&req, 0, sizeof(req));
++   memset(&dev_info, 0, sizeof(dev_info));
++   req.query = AMDGPU_INFO_DEV_INFO;
++   req.return_pointer = (uintptr_t)&dev_info;
++   req.return_size = sizeof(dev_info);
++   if (ioctl(fd, DRM_IOCTL_AMDGPU_INFO, &req) != 0 ||
++       (chip_id = dev_info.device_id) != 0x73a0) {
++      _eglLog(_EGL_WARNING,
++              "ruraam wl_shm fallback: %s device id 0x%x != 0x73a0 "
++              "(validated Xclipse 940)", node, chip_id);
++      close(fd);
++      return -1;
++   }
++
++   snprintf(uevent_path, sizeof(uevent_path),
++            "/sys/dev/char/%d:%d/device/uevent",
++            (int)major(stx.st_rdev), (int)minor(stx.st_rdev));
++   f = fopen(uevent_path, "r");
++   if (!f) {
++      _eglLog(_EGL_WARNING,
++              "ruraam wl_shm fallback: cannot read %s", uevent_path);
++      close(fd);
++      return -1;
++   }
++   nread = fread(uevent_buf, 1, sizeof(uevent_buf) - 1, f);
++   fclose(f);
++   uevent_buf[nread] = '\0';
++   if (!strstr(uevent_buf, "OF_COMPATIBLE_0=samsung,xclipse-940")) {
++      _eglLog(_EGL_WARNING,
++              "ruraam wl_shm fallback: %s lacks samsung,xclipse-940 uevent",
++              uevent_path);
++      close(fd);
++      return -1;
++   }
++
++   _eglLog(_EGL_WARNING,
++           "ruraam wl_shm fallback: opened validated Xclipse render node "
++           "%s (amdgpu 0x144d:0x73a0)", node);
++   return fd;
++}
++
+ static bool
+ dri2_initialize_wayland_drm_extensions(struct dri2_egl_display *dri2_dpy)
+ {
+@@ -2707,8 +2817,14 @@ dri2_initialize_wayland_drm_extensions(struct dri2_egl_display *dri2_dpy)
+     * feedback was not advertised at all), so we must fallback to wl_drm. */
+    if (dri2_dpy->fd_render_gpu == -1) {
+       /* wl_drm not advertised by compositor, so can't continue */
+-      if (dri2_dpy->wl_drm_name == 0)
+-         return false;
++      if (dri2_dpy->wl_drm_name == 0) {
++         /* Ruraam-Xclipse Z4-A-FIX: tentative explicite (env) sur le
++          * render node Xclipse valide; -1 si non activee/non conforme. */
++         int rfd = ruraam_open_wl_shm_render_node();
++         if (rfd < 0)
++            return false;
++         dri2_dpy->fd_render_gpu = rfd;
++      } else {
+       wl_drm_bind(dri2_dpy);
+ 
+       if (dri2_dpy->wl_drm == NULL)
+@@ -2719,6 +2835,7 @@ dri2_initialize_wayland_drm_extensions(struct dri2_egl_display *dri2_dpy)
+       if (!dri2_dpy->authenticated &&
+           (roundtrip(dri2_dpy) < 0 || !dri2_dpy->authenticated))
+          return false;
++      }
+    }
+ #endif
+    return true;
+@@ -2765,6 +2882,15 @@ dri2_initialize_wayland_drm(_EGLDisplay *disp)
+    if (!dri2_initialize_wayland_drm_extensions(dri2_dpy))
+       goto cleanup;
+ 
++   /* Ruraam-Xclipse Z4-A-FIX: si les extensions n'ont fourni aucun fd
++    * (compositeur wl_shm-only), tenter le render node Xclipse valide
++    * explicite (activation par processus uniquement, voir helper). */
++   if (dri2_dpy->fd_render_gpu == -1) {
++      int rfd = ruraam_open_wl_shm_render_node();
++      if (rfd >= 0)
++         dri2_dpy->fd_render_gpu = rfd;
++   }
++
+    if (drmGetDevice2(dri2_dpy->fd_render_gpu, 0, &render_dev) != 0)
+       goto cleanup;
+    if (drmGetDevice2(dri2_dpy->fd_render_gpu, 0, &preferred_dev) != 0) {
+diff --git a/src/gallium/drivers/zink/zink_screen.c b/src/gallium/drivers/zink/zink_screen.c
+index a0997047..18973555 100644
+--- a/src/gallium/drivers/zink/zink_screen.c
++++ b/src/gallium/drivers/zink/zink_screen.c
+@@ -4286,8 +4286,20 @@ zink_render_rdev(int fd, int64_t *dev_major, int64_t *dev_minor)
+    if (fd == -1)
+       return 0;
+ 
+-   if (drmGetDevice2(fd, 0, &dev))
+-      return -1;
++   if (drmGetDevice2(fd, 0, &dev)) {
++      /* Ruraam-Xclipse Z4-A-FIX: libdrm a besoin des fichiers sysfs
++       * PCI/DRI que le PRoot sur fixture synthetique ne fournit pas.
++       * Le dev_t du render node ouvert (fstat) est la meme identite
++       * que celle rapportee par RADV via VK_EXT_physical_device_drm
++       * (226:128 en P7). Retrait de ce repli = comportement amont. */
++      struct stat rstx;
++      if (fstat(fd, &rstx) || !S_ISCHR(rstx.st_mode) ||
++          major(rstx.st_rdev) != 226 || minor(rstx.st_rdev) < 128)
++         return -1;
++      *dev_major = major(rstx.st_rdev);
++      *dev_minor = minor(rstx.st_rdev);
++      return 0;
++   }
+ 
+    if(!(dev->available_nodes & (1 << DRM_NODE_RENDER))) {
+       ret = -1;

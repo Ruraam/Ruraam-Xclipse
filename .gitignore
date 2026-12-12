@@ -1,0 +1,34 @@
+# Build output — rebuild with scripts/build/, do not commit binaries
+/build/
+/dist/
+*.o
+*.so
+*.so.*
+*.spv
+# (probe binaries are built under work/probes/, ignored above via /work/ —
+#  do NOT blanket-ignore tests/**/vulkan-* etc.: those patterns would also
+#  hide the checked-in .c sources)
+# NOTE: tests/vulkan/*/shaders.inc are checked-in generated SPIR-V arrays
+# (regenerable from the .vert/.frag sources); they are intentionally kept.
+
+# Runtime staging output
+/runtime/staged/
+/runtime/install/
+
+# Upstream checkouts used by the build scripts
+/work/
+
+# Editor / OS noise
+__pycache__/
+*.swp
+*~
+.DS_Store
+
+# Secrets — never commit (see SECURITY.md)
+*.keystore
+*.jks
+*.p12
+keystore.properties
+local.properties
+.env
+.env.*

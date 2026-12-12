@@ -1,0 +1,134 @@
+# Build
+
+Reproducing the validated v0.2.3-zink graphics stack on ARM64.
+Everything builds into isolated prefixes; nothing writes to `/usr` of the
+host system or to the Android installation.
+
+## Pinned upstreams
+
+| Component | Repository | Commit | Notes |
+|---|---|---|---|
+| RADV for Xclipse | `https://github.com/JimVulkan/radv-xclipse` | `cc87fdf71267dd0acc3b470920a6566a1a46f0be` (tree `ad21588d652d3c6a7962bc7b7097f7f5d6eda9fe`) | glibc variant (`build-glibc.sh`); apply `patches/wsi/` on top |
+| Mesa (Zink/Kopper) | `https://gitlab.freedesktop.org/mesa/mesa` | `f390577db1be8de4f694254f558a8ec6a48ab38e` (27.0.0-devel) | apply `patches/zink/0002-…functional` (alone) on top |
+| OmaLauncher (integration base) | `https://github.com/SimonSchubert/omalauncher` | `f63c53227095b58a3174246a8a152aa3c92a61ed` (current `main` when PR #525 was prepared) | only for `integration/omalauncher/`; not built by these scripts |
+
+Validated artefact hashes (historical v0.2 material references — your build
+may legitimately differ in build-id/timestamps, and must not be rejected
+just because it differs):
+
+- RADV stripped with WSI fix: `a38bd5478344b37d352d6bf1fc40f00700f9342805ff42f5f1e1e2e9246ed9df`
+  (unpatched upstream reference: `55b582fcd07f60deb8406f02f388cb276f270a0de91fa506685ea3d9e9c71bf5`)
+- Zink runtime: `libEGL.so.1.0.0 d0915f95…`, `libGLESv2.so.2.0.0 c75075ca…`,
+  `libgallium-27.0.0-devel.so 0904513e…`, `libgbm.so.1.0.0 83fe1f08…`
+  (full list in `runtime/validated-artifacts.sha256`)
+
+## Reproducibility
+
+These scripts reconstruct the validated configuration from pinned sources
+and exact Meson options. They are **not** a bit-for-bit reproducible build:
+there is no pinned sysroot/toolchain, no `SOURCE_DATE_EPOCH`, and
+`build-id`/timestamps legitimately differ between builders. Functional
+equivalence is the goal; the historical hashes above are references, not
+acceptance gates. Each build writes its own integrity manifest so a
+rebuilt artifact can still be verified and installed.
+
+## Prerequisites (Arch Linux ARM64 / any aarch64 glibc distro)
+
+```sh
+# Arch ARM (inside the PRoot guest or a native aarch64 install):
+pacman -S --needed base-devel meson ninja python python-mako \
+    glslang spirv-tools pkgconf wayland libdrm expat zlib
+# Meson subproject fallbacks are forced for libdrm/expat/zlib/
+# wayland-protocols (static), matching the validated build: the first
+# configure needs network access.
+```
+
+glibc **≥ 2.43** is required by the resulting `libgallium` (validated
+rootfs). The scripts do not bundle a libc.
+
+## 1. RADV-for-Xclipse (glibc)
+
+```sh
+scripts/build/build-radv-xclipse-glibc.sh            # clones pin, applies WSI patch, runs ./build-glibc.sh
+# overrides: WORKDIR=… RADV_SRC=… (existing checkout at the pin)
+# writes:   <build-dir>/SHA256SUMS (or MANIFEST_OUT=…)
+```
+
+This wraps upstream's own `build-glibc.sh` (JimVulkan): building against
+the *target rootfs* sysroot is recommended so `wayland-scanner`/glibc match
+the runtime. See `patches/radv/README.md`.
+
+## 2. Mesa Zink/EGL/GLES (isolated, no GLVND, no Vulkan drivers rebuilt)
+
+```sh
+scripts/build/build-mesa-zink.sh                      # clones pin, applies functional patch, meson+ninja into ./work/mesa-zink-install
+# overrides: WORKDIR=… MESA_SRC=… PREFIX=… JOBS=…
+# writes:   <PREFIX>/SHA256SUMS after install
+```
+
+Exact validated Meson configuration (from
+`mesa-zink`/`toolchain/zink-build/build-zink-configfix.sh`):
+
+```
+-Dbuildtype=release -Db_ndebug=true
+-Dplatforms=wayland
+-Dgallium-drivers=zink -Dvulkan-drivers=
+-Degl=enabled -Dgbm=enabled -Dglx=disabled
+-Dopengl=true -Dgles1=disabled -Dgles2=enabled -Dglvnd=disabled
+-Dllvm=disabled -Dzstd=disabled -Dlmsensors=disabled
+-Dperfetto=false -Dvalgrind=disabled -Dlibunwind=disabled
+-Dtools= -Dvulkan-layers= -Dxmlconfig=enabled
+--force-fallback-for=libdrm,expat,zlib,wayland-protocols
+-Dlibdrm:default_library=static -Dexpat:default_library=static
+-Dzlib:default_library=static -Dwayland-protocols:tests=false
+-Dc_args=-march=armv8.2-a -Dcpp_args=-march=armv8.2-a
+```
+
+Historical private-build quirks (bison/m4 shims caused by the isolated
+toolchain extraction used for v0.2) are **not** reproduced in the public
+script: on a normal dev system the tools above suffice. If your `flex`/
+`bison` cannot find their data files, fix the toolchain paths rather than
+adding preload shims.
+
+## 3. Probes
+
+```sh
+scripts/build/build-probes.sh    # tests/{vulkan,gles,opengl} -> ./work/probes/
+```
+
+Vulkan shaders are compiled from the checked-in `.vert`/`.frag` sources
+with `glslangValidator` into `shaders.inc` arrays (the validated
+`shaders.inc` files are also kept in-tree so probes build without
+recompiling shaders, byte-identical outputs expected — see
+`tests/README.md`).
+
+## 4. Stage the runtime (never into /usr/lib)
+
+```sh
+scripts/install/stage-runtime.sh <zink-prefix> [<radv.so>] [<rootfs-prefix>]
+# lays out: <rootfs>/usr/local/share/omalauncher/ruraam-zink/lib/… (soname-named copies)
+#          <rootfs>/usr/local/lib64/libvulkan_radeon_xclipse.so (if given)
+#          <rootfs>/usr/local/share/vulkan/icd.d/radeon_xclipse_icd.aarch64.json
+# --remove <rootfs-prefix> reverses the staging, including the old /usr/local/ruraam-zink path.
+# A rebuild must pass its manifest: RADV_MANIFEST=… ZINK_MANIFEST=…
+# (Zink defaults to <zink-prefix>/SHA256SUMS; the historical v0.2 hashes are the fallback).
+```
+
+The staging script also refuses a rootfs that lacks the runtime dependencies
+linked directly by `libgallium`/`libEGL` (`libSPIRV-Tools.so`, `libdrm.so.2`,
+`libwayland-client.so.0`), and, when a RADV `.so` is given, its own direct ELF
+dependencies (`libelf`, `libxcb-*`, `libdisplay-info`, `libudev`, …).
+
+Then activate per process with `runtime/env.sh` (see
+`docs/ARCHITECTURE.md`). Check `scripts/install/detect-xclipse.sh` first.
+
+## CI
+
+`.github/workflows/ci.yml` runs, on ARM64 runners: shell/python static
+checks, the secret scan (working tree and reachable history), the CPU
+self-tests of the pixel reference generators (including negative cases),
+patch-apply verification against both graphics pins (blobless sparse
+extraction in `scripts/verify-patches.sh`), apply/reverse of the OmaLauncher
+integration patch, and a probes compile job. It does **not** compile the
+Android app or run Gradle, and GPU execution is **not** part of CI — both
+need separate environments (see `docs/VALIDATION.md`).

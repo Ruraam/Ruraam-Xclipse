@@ -1,0 +1,1286 @@
+diff --git a/app/src/main/assets/xclipse-zink/METADATA.txt b/app/src/main/assets/xclipse-zink/METADATA.txt
+new file mode 100644
+index 00000000..9b78b2c9
+--- /dev/null
++++ b/app/src/main/assets/xclipse-zink/METADATA.txt
+@@ -0,0 +1,27 @@
++Ruraam-Xclipse Zink runtime (opt-in, per-process only)
++Source: Mesa f390577db1be8de4f694254f558a8ec6a48ab38e, -Dglvnd=disabled,
++gallium-drivers=zink, platforms=wayland, llvm disabled.
++Functional patches on top of pristine f390577d (see baseline v0.2 docs):
++  0001 EGL Wayland wl_shm render-node fallback (validated Xclipse node only)
++      + wl_shm format registration on the DRM display queue (config fix)
++  zink_render_rdev fstat dev_t fallback when libdrm sysfs parsing fails
++Files (SONAME-named copies of the validated install-wayland-config-fix build):
++  libEGL.so.1                  (from libEGL.so.1.0.0)
++  libGLESv2.so.2               (from libGLESv2.so.2.0.0)
++  libgallium-27.0.0-devel.so   (Gallium Zink driver)
++  libgbm.so.1                  (from libgbm.so.1.0.0)
++  gbm/dri_gbm.so
++Requirements: aarch64, glibc >= 2.43 (libgallium), Xclipse 940 only.
++Activation (per guest process tree, toggle in Linux settings):
++  LD_LIBRARY_PATH=/usr/local/share/omalauncher/ruraam-zink/lib:<existing LD_LIBRARY_PATH if any>
++  GBM_BACKENDS_PATH=/usr/local/share/omalauncher/ruraam-zink/lib/gbm
++  MESA_LOADER_DRIVER_OVERRIDE=zink
++  RURAAM_EGL_WAYLAND_SHM_FIX=1
++  RURAAM_EGL_RENDER_NODE=/dev/dri/renderD128
++  VK_DRIVER_FILES=<validated RADV ICD> (unchanged, set by GPU driver env)
++Staged atomically to /usr/local/share/omalauncher/ruraam-zink/lib in the rootfs
++(temporary sibling directory, SHA-256 of every asset verified before the swap;
++system libraries libSPIRV-Tools.so, libdrm.so.2 and libwayland-client.so.0 must
++already be present in the rootfs). The same directory is both the staging
++destination and the launch library path above.
++System Mesa (/usr/lib) is never replaced. Disable = toggle off (bundle removed).
+diff --git a/app/src/main/assets/xclipse/0001-wsi-drm-no-implicit-sync-for-cpu-shm.patch b/app/src/main/assets/xclipse/0001-wsi-drm-no-implicit-sync-for-cpu-shm.patch
+new file mode 100644
+index 00000000..bacda47f
+--- /dev/null
++++ b/app/src/main/assets/xclipse/0001-wsi-drm-no-implicit-sync-for-cpu-shm.patch
+@@ -0,0 +1,48 @@
++From: Ruraam Xclipse <ruraam@localhost>
++Subject: [PATCH] wsi/drm: skip implicit dma-buf sync semaphore for CPU/SHM swapchains
++
++Wayland WSI falls back to CPU/SHM images (WSI_IMAGE_TYPE_CPU, wl_shm buffers)
++when the compositor does not advertise zwp_linux_dmabuf_v1. The generic
++swapchain init still called wsi_drm_init_swapchain_implicit_sync(), which
++created a dma-buf implicit-sync semaphore whenever explicit sync was absent and
++the driver supports DMA_BUF sync_file import/export.
++
++For CPU/SHM images dma_buf_fd is -1. At present, wsi_common_queue_present()
++saw the non-null dma_buf_semaphore and called
++wsi_signal_dma_buf_from_semaphore(), which attempted
++DMA_BUF_IOCTL_IMPORT_SYNC_FILE on fd -1. The ioctl fails with EBADF and is
++mapped to VK_ERROR_FEATURE_NOT_PRESENT, aborting present before
++queue_present() (no wl_surface.attach/commit).
++
++Acquire was unaffected because wsi_create_sync_for_dma_buf_wait() already
++returns FEATURE_NOT_PRESENT for dma_buf_fd < 0 and the caller falls back to a
++dummy sync.
++
++Fix by not creating the dma-buf implicit-sync semaphore for non-DRM image
++types. This matches the existing image_type == WSI_IMAGE_TYPE_DRM guard used
++for implicit_sync in wsi_common.c memory allocation.
++
++Staging-only fix for B-wayland-fix (Xclipse 940 / OmaLauncher wl_shm path).
++No active install modified.
++---
++ src/vulkan/wsi/wsi_common_drm.c | 8 ++++++++
++ 1 file changed, 8 insertions(+)
++
++diff --git a/src/vulkan/wsi/wsi_common_drm.c b/src/vulkan/wsi/wsi_common_drm.c
++index 1111111..2222222 100644
++--- a/src/vulkan/wsi/wsi_common_drm.c
+++++ b/src/vulkan/wsi/wsi_common_drm.c
++@@ -376,6 +376,14 @@ wsi_drm_init_swapchain_implicit_sync(struct wsi_swapchain *chain)
++    if (chain->image_info.explicit_sync)
++       return VK_SUCCESS;
++ 
+++   /* CPU/SHM swapchain images have no dma-buf; do not create a dma-buf
+++    * implicit-sync semaphore, otherwise present imports a sync_file into
+++    * dma_buf_fd == -1 and fails with VK_ERROR_FEATURE_NOT_PRESENT.
+++    */
+++   if (chain->image_info.image_type != WSI_IMAGE_TYPE_DRM)
+++      return VK_SUCCESS;
+++
++    VkResult result =
++       wsi_drm_check_dma_buf_sync_file_import_export(chain->wsi, chain->device);
++    if (result == VK_ERROR_FEATURE_NOT_PRESENT)
+diff --git a/app/src/main/assets/xclipse/MESA-LICENSE.rst b/app/src/main/assets/xclipse/MESA-LICENSE.rst
+new file mode 100644
+index 00000000..704f8162
+--- /dev/null
++++ b/app/src/main/assets/xclipse/MESA-LICENSE.rst
+@@ -0,0 +1,50 @@
++License and Copyright
++=====================
++
++Disclaimer
++----------
++
++Mesa implements various APIs, including `OpenGL`_, `OpenGL ES`_,
++`Vulkan`_ and `OpenCL`_. Even though Mesa implements these APIs, the
++implementation isn't formally conformant on all combinations of drivers
++and hardware. `Khronos`_ maintains lists of conformant implementations
++for each of their APIs, as well as `trademark details`_.
++
++This project is called *Mesa*, *Mesa3D*, or *The Mesa 3-D graphics library*.
++
++.. _OpenGL: https://www.opengl.org/
++.. _OpenGL ES: https://www.khronos.org/opengles/
++.. _Vulkan: https://www.vulkan.org/
++.. _OpenCL: https://www.khronos.org/opencl/
++.. _Khronos: https://www.khronos.org/
++.. _trademark details: https://www.khronos.org/legal/trademarks/
++
++License / Copyright Information
++-------------------------------
++
++The Mesa distribution consists of several components. Different
++copyrights and licenses apply to different components. For example, the
++GLX client code uses the SGI Free Software License B, and some of the
++Mesa device drivers are copyrighted by their authors. See below for a
++list of Mesa's main components and the license for each.
++
++The core Mesa library is licensed according to the terms of the MIT
++license.
++
++Most of the Mesa code is licensed under MIT license,
++but individual files may have their own licenses.
++
++You may find all the licenses used within this project in the licenses/ directory.
++
++Attention, Contributors
++-----------------------
++
++When contributing to the Mesa project you must agree to the licensing
++terms of the component to which you're contributing. The following
++section lists the primary components of the Mesa distribution and their
++respective licenses.
++
++Mesa Component Licenses
++-----------------------
++
++In general, consult each source file SPDX identifier for license terms.
+diff --git a/app/src/main/assets/xclipse/METADATA.txt b/app/src/main/assets/xclipse/METADATA.txt
+new file mode 100644
+index 00000000..809d72d5
+--- /dev/null
++++ b/app/src/main/assets/xclipse/METADATA.txt
+@@ -0,0 +1,10 @@
++RADV Xclipse 940 (Samsung Exynos 2400) - experimental build
++Source: https://github.com/Samsung/mesa-termux (Ruraam-Xclipse fork lineage)
++Upstream base: Mesa RADV 27.0.0-devel, commit cc87fdf (v1.9.0 tag context)
++Patch applied: 0001-wsi-drm-no-implicit-sync-for-cpu-shm.patch
++  - wsi/drm: skip implicit dma-buf sync semaphore for CPU/SHM swapchains
++  - fixes VK_ERROR_FEATURE_NOT_PRESENT on vkQueuePresentKHR when wl_shm fallback is used (no zwp_linux_dmabuf_v1)
++Built: staging glibc build (aarch64), stripped
++Original reference (unpatched): 55b582fcd07f60deb8406f02f388cb276f270a0de91fa506685ea3d9e9c71bf5
++Patched stripped: a38bd5478344b37d352d6bf1fc40f00700f9342805ff42f5f1e1e2e9246ed9df
++Scope: Wayland SHM WSI path only. No DMA-BUF/Zink/Wine/iDroid.
+diff --git a/app/src/main/assets/xclipse/SHA256SUMS b/app/src/main/assets/xclipse/SHA256SUMS
+new file mode 100644
+index 00000000..9809c87f
+--- /dev/null
++++ b/app/src/main/assets/xclipse/SHA256SUMS
+@@ -0,0 +1 @@
++a38bd5478344b37d352d6bf1fc40f00700f9342805ff42f5f1e1e2e9246ed9df  libvulkan_radeon.so
+diff --git a/app/src/main/kotlin/dev/omalauncher/Runtime.kt b/app/src/main/kotlin/dev/omalauncher/Runtime.kt
+index 6bffb43c..a996acdd 100644
+--- a/app/src/main/kotlin/dev/omalauncher/Runtime.kt
++++ b/app/src/main/kotlin/dev/omalauncher/Runtime.kt
+@@ -463,6 +463,11 @@ class Runtime(
+         if (on) scope.launch { gpu.turnOn() } else gpu.turnOff()
+     }
+ 
++    fun setZink(on: Boolean) {
++        if (!linux) return
++        scope.launch { gpu.setZink(on) }
++    }
++
+     fun checkUpdates() {
+         if (linux) scope.launch { updates.check(force = true) }
+         launcherUpdates.check(force = true)
+diff --git a/app/src/main/kotlin/dev/omalauncher/linux/Gpu.kt b/app/src/main/kotlin/dev/omalauncher/linux/Gpu.kt
+index 807cb264..a1a5a6bc 100644
+--- a/app/src/main/kotlin/dev/omalauncher/linux/Gpu.kt
++++ b/app/src/main/kotlin/dev/omalauncher/linux/Gpu.kt
+@@ -10,9 +10,12 @@ import androidx.compose.runtime.setValue
+ import androidx.core.content.edit
+ import dev.omalauncher.storage.LauncherData
+ import dev.omalauncher.R
++import kotlinx.coroutines.Dispatchers
+ import kotlinx.coroutines.sync.Mutex
++import kotlinx.coroutines.withContext
+ import java.io.File
+ import java.io.FileNotFoundException
++import java.security.MessageDigest
+ 
+ /**
+  * Each driver is a prerelease and talks to a kernel interface that Android updates can change, so it is only used
+@@ -29,15 +32,20 @@ class Gpu(
+         File("/dev/mali0").exists(),
+         File("/dev/kgsl-3d0").exists(),
+         runCatching { File("/sys/class/kgsl/kgsl-3d0/gpu_model").readText() }.getOrNull(),
++        hasXclipse = xclipseIdentity(),
+     )?.let(GpuDrivers::of)
+ 
+     val supported = spec != null
+ 
+     val driverLabel: String get() = spec?.label ?: ""
++    val isXclipseExperimental: Boolean get() = spec?.kind == GpuKind.XCLIPSE
+ 
+     var wanted by mutableStateOf(prefs.getBoolean(WANTED, false))
+         private set
+ 
++    var zinkWanted by mutableStateOf(prefs.getBoolean(ZINK_WANTED, false))
++        private set
++
+     var active by mutableStateOf(false)
+         private set
+ 
+@@ -54,6 +62,10 @@ class Gpu(
+         val driver = spec ?: return
+         if (!wanted || active || state is JobState.Working) return
+         if (!proot.hostFile(driver.driverPath).isFile) return turnOff()
++        if (driver.kind == GpuKind.XCLIPSE) {
++            recheckXclipse(driver)
++            return
++        }
+         val mesaCurrent = runCatching { proot.hostFile(GpuDrivers.MESA_ZINK_STAMP).readText().trim() }
+             .getOrNull() == GpuDrivers.MESA_ZINK_TAR_SHA256
+         if (mesaCurrent && prefs.getString(CHECKED_BUILD, null) == build) {
+@@ -83,12 +95,34 @@ class Gpu(
+         }
+     }
+ 
++    private suspend fun recheckXclipse(driver: GpuDriver) {
++        val installed = proot.hostFile(driver.driverPath)
++        val current = installed.isFile && installed.length() > 0L
++        if (current && prefs.getString(CHECKED_BUILD, null) == build && proot.hostFile(driver.icdPath).isFile) {
++            if (zinkWanted && !zinkStaged()) stageZinkBundle()
++            val ok = run(R.string.linux_job_checking, GpuDrivers.probeScript(driver))
++            if (ok) { activate(driver) } else { proot.graphicsEnv = SOFTWARE_ENV; conceal(driver) }
++            return
++        }
++        Log.i(TAG, "xclipse driver missing/stale or system changed, installing/checking again")
++        stageXclipseBundle()
++        if (zinkWanted) stageZinkBundle()
++        val script = GpuDrivers.installScript(driver) + " && " + GpuDrivers.probeScript(driver)
++        val ok = run(R.string.linux_job_installing, script)
++        if (ok) {
++            activate(driver)
++        } else {
++            proot.graphicsEnv = SOFTWARE_ENV
++            conceal(driver)
++        }
++    }
++
+     suspend fun turnOn() {
+         val driver = spec ?: return
+         if (state is JobState.Working) return
+         prefs.edit { putBoolean(WANTED, true) }
+         wanted = true
+-        stageMesaBundle()
++        if (driver.kind == GpuKind.XCLIPSE) stageXclipseBundle() else stageMesaBundle()
+         retireLegacyManifest(driver)
+         val script = GpuDrivers.installScript(driver) + " && " + GpuDrivers.probeScript(driver)
+         if (run(R.string.linux_job_installing, script, pacman.lock)) {
+@@ -112,9 +146,123 @@ class Gpu(
+         spec?.let(::conceal)
+     }
+ 
++    fun lavapipeAvailable(): Boolean = proot.hostFile(LAVAPIPE_ICD).isFile
++
++    fun drmRenderNodeAccessible(): Boolean {
++        val node = File("/dev/dri/renderD128")
++        return node.exists() && node.canRead() && node.canWrite()
++    }
++
++    fun xclipseSysfsPrepared(): Boolean = proot.xclipseSysfsPrepared()
++
+     private fun activate(driver: GpuDriver) {
+         active = true
+-        proot.graphicsEnv = driver.env
++        val existingLd = driver.env.firstOrNull { it.startsWith("LD_LIBRARY_PATH=") }?.substringAfter("=")
++        proot.graphicsEnv = driver.env +
++            GpuDrivers.zinkEnv(zinkWanted && driver.kind == GpuKind.XCLIPSE, existingLd)
++    }
++
++    fun zinkStaged(): Boolean =
++        spec?.kind == GpuKind.XCLIPSE &&
++            GpuDrivers.ZINK_ASSETS.all { name ->
++                val file = proot.hostFile("${GpuDrivers.ZINK_LIB}/$name")
++                file.isFile && file.length() > 0L && sha256(file) == GpuDrivers.ZINK_ASSET_SHA256[name]
++            }
++
++    suspend fun setZink(on: Boolean): Boolean = withContext(Dispatchers.IO) {
++        if (on) {
++            val driver = spec
++            if (driver?.kind != GpuKind.XCLIPSE || !xclipseIdentity() || !stageZinkBundle()) {
++                Log.w(TAG, "zink runtime not staged (identity/abi/glibc check failed)")
++                return@withContext false
++            }
++            prefs.edit { putBoolean(ZINK_WANTED, true) }
++            zinkWanted = true
++        } else {
++            prefs.edit { putBoolean(ZINK_WANTED, false) }
++            zinkWanted = false
++            runCatching {
++                LauncherData.deleteTree(proot.hostFile(GpuDrivers.ZINK_BUNDLE_DIR))
++                LauncherData.deleteTree(proot.hostFile("${GpuDrivers.ZINK_BUNDLE_DIR}.staging"))
++                LauncherData.deleteTree(proot.hostFile("${GpuDrivers.ZINK_BUNDLE_DIR}.backup"))
++            }
++                .onFailure { Log.w(TAG, "zink runtime unstage failed", it) }
++        }
++        if (active) spec?.let(::activate)
++        true
++    }
++
++    private fun stageZinkBundle(): Boolean {
++        if (Build.SUPPORTED_ABIS.none { it.startsWith("arm64") }) {
++            Log.w(TAG, "zink runtime requires arm64")
++            return false
++        }
++        val libc = runCatching {
++            proot.hostFile("/lib/libc.so.6").inputStream().use { it.readBytes() }
++        }.getOrNull()
++        if (libc == null || !libc.decodeToString().contains("GLIBC_${GpuDrivers.ZINK_GLIBC_MIN}")) {
++            Log.w(TAG, "zink runtime requires glibc >= ${GpuDrivers.ZINK_GLIBC_MIN} in the rootfs")
++            return false
++        }
++        val missingDep = GpuDrivers.ZINK_SYSTEM_DEPS.firstOrNull { !proot.hostFile(it).isFile }
++        if (missingDep != null) {
++            Log.w(TAG, "zink runtime requires $missingDep in the rootfs")
++            return false
++        }
++        val bundleDir = proot.hostFile(GpuDrivers.ZINK_BUNDLE_DIR)
++        val stagingDir = proot.hostFile("${GpuDrivers.ZINK_BUNDLE_DIR}.staging")
++        val backupDir = proot.hostFile("${GpuDrivers.ZINK_BUNDLE_DIR}.backup")
++        runCatching {
++            LauncherData.deleteTree(stagingDir)
++            LauncherData.deleteTree(backupDir)
++        }.onFailure { Log.w(TAG, "zink runtime staging cleanup failed", it) }
++        val stagingLib = File(stagingDir, "lib")
++        stagingLib.mkdirs()
++        for (name in GpuDrivers.ZINK_ASSETS) {
++            val dest = File(stagingLib, name)
++            dest.parentFile?.mkdirs()
++            val input = try {
++                context.assets.open("${GpuDrivers.ZINK_ASSET_DIR}/$name")
++            } catch (_: FileNotFoundException) {
++                Log.w(TAG, "zink runtime asset missing: $name")
++                runCatching { LauncherData.deleteTree(stagingDir) }
++                return false
++            }
++            input.use { src -> dest.outputStream().use { src.copyTo(it) } }
++            if (sha256(dest) != GpuDrivers.ZINK_ASSET_SHA256[name]) {
++                Log.w(TAG, "zink runtime asset hash mismatch: $name")
++                runCatching { LauncherData.deleteTree(stagingDir) }
++                return false
++            }
++        }
++        bundleDir.parentFile?.mkdirs()
++        if (bundleDir.exists() && !bundleDir.renameTo(backupDir)) {
++            Log.w(TAG, "zink runtime staging swap failed")
++            runCatching { LauncherData.deleteTree(stagingDir) }
++            return false
++        }
++        if (!stagingDir.renameTo(bundleDir)) {
++            Log.w(TAG, "zink runtime staging swap failed")
++            if (backupDir.exists()) backupDir.renameTo(bundleDir)
++            runCatching { LauncherData.deleteTree(stagingDir) }
++            return false
++        }
++        runCatching { LauncherData.deleteTree(backupDir) }
++            .onFailure { Log.w(TAG, "zink runtime backup cleanup failed", it) }
++        return true
++    }
++
++    private fun sha256(file: File): String {
++        val digest = MessageDigest.getInstance("SHA-256")
++        file.inputStream().use { input ->
++            val buffer = ByteArray(8192)
++            while (true) {
++                val read = input.read(buffer)
++                if (read < 0) break
++                digest.update(buffer, 0, read)
++            }
++        }
++        return digest.digest().joinToString("") { "%02x".format(it) }
+     }
+ 
+     private fun conceal(driver: GpuDriver) {
+@@ -135,11 +283,28 @@ class Gpu(
+         input.use { src -> dest.outputStream().use { src.copyTo(it) } }
+     }
+ 
++    private fun stageXclipseBundle() {
++        val dest = proot.hostFile(GpuDrivers.XCLIPSE_BUNDLE)
++        val input = try {
++            context.assets.open("xclipse/libvulkan_radeon.so")
++        } catch (_: FileNotFoundException) {
++            Log.w(TAG, "xclipse driver asset missing")
++            return
++        }
++        dest.parentFile?.mkdirs()
++        input.use { src -> dest.outputStream().use { src.copyTo(it) } }
++    }
++
+     private suspend fun run(
+         @StringRes action: Int,
+         script: String,
+         lock: Mutex? = null,
+     ): Boolean {
++        withContext(Dispatchers.IO) { shellSyntaxError(script) }?.let { error ->
++            Log.e(TAG, "refusing a script that sh -n rejects: $error")
++            state = JobState.Failed(listOf(error))
++            return false
++        }
+         val (ok, tail) = proot.trackedJob(action, script, lock) { state = it }
+         val name = tail.toList().firstNotNullOfOrNull { DEVICE_NAME.find(it)?.groupValues?.get(1) }
+         Log.i(TAG, "${context.getString(action)}: ${if (ok) "ok, $name" else "failed"}")
+@@ -155,6 +320,7 @@ class Gpu(
+         private const val WANTED = "gpu_wanted"
+         private const val CHECKED_BUILD = "gpu_checked_build"
+         private const val DEVICE = "gpu_device"
++        private const val ZINK_WANTED = "gpu_zink_wanted"
+ 
+         private val DEVICE_NAME = Regex("""deviceName\s*=\s*(.+)""")
+     }
+diff --git a/app/src/main/kotlin/dev/omalauncher/linux/GpuDrivers.kt b/app/src/main/kotlin/dev/omalauncher/linux/GpuDrivers.kt
+index 84844f8a..2317b5bd 100644
+--- a/app/src/main/kotlin/dev/omalauncher/linux/GpuDrivers.kt
++++ b/app/src/main/kotlin/dev/omalauncher/linux/GpuDrivers.kt
+@@ -11,7 +11,8 @@ import java.nio.file.LinkOption
+  * to DRM and would not see that node. Older Adreno GPUs are not offered:
+  * Turnip cannot pass its probe there, and the install would still download.
+  */
+-internal enum class GpuKind { MALI, TURNIP }
++/* Samsung Xclipse (Exynos 2400 / S926B) uses a RADV glibc build with a validated SHM WSI fix. */
++internal enum class GpuKind { MALI, TURNIP, XCLIPSE }
+ 
+ internal sealed interface DriverPayload {
+     data class RawLibrary(val sha256: String) : DriverPayload
+@@ -47,13 +48,13 @@ internal data class GpuDriver(
+         "LIBGL_DRIVERS_PATH=/usr/local/omalauncher-mesa/lib/dri",
+         "__EGL_VENDOR_LIBRARY_FILENAMES=/usr/local/share/glvnd/egl_vendor.d/50_mesa.json",
+     ),
++    val extraEnv: List<String> = listOf("MESA_VK_WSI_DEBUG=sw"),
+ ) {
+     val env: List<String> =
+         listOf(
+             "VK_ICD_FILENAMES=$icdPath",
+             "VK_DRIVER_FILES=$icdPath",
+-            "MESA_VK_WSI_DEBUG=sw",
+-        ) + openGlEnv
++        ) + extraEnv + openGlEnv
+ 
+     val librarySha256: String
+         get() = when (val payload = payload) {
+@@ -77,13 +78,34 @@ internal val SOFTWARE_ENV = listOf(
+     "VK_DRIVER_FILES=$LAVAPIPE_ICD",
+ )
+ 
++internal fun xclipseIdentity(
++    renderNode: File = File("/dev/dri/renderD128"),
++    vendorFile: File = File("/sys/class/drm/renderD128/device/vendor"),
++    deviceFile: File = File("/sys/class/drm/renderD128/device/device"),
++    hardware: String? = android.os.Build.HARDWARE,
++    board: String? = android.os.Build.BOARD,
++    socModel: String? = runCatching { android.os.Build.SOC_MODEL }.getOrNull(),
++): Boolean {
++    if (!renderNode.exists()) return false
++    val vendor = runCatching { vendorFile.readText().trim().lowercase() }.getOrNull()
++    val device = runCatching { deviceFile.readText().trim().lowercase() }.getOrNull()
++    // Samsung vendor 0x144d and device 0x73a0 are the real Xclipse 940 identity.
++    if (vendor == "0x144d" && device == "0x73a0") return true
++    // Samsung Exynos 2400 / S926B markers are the fallback when sysfs identity is unreadable.
++    val blob = listOfNotNull(hardware, board, socModel).joinToString(" ").lowercase()
++    val exynos2400 = blob.contains("s5e9945") || blob.contains("exynos2400") || blob.contains("erd9945")
++    return exynos2400 && vendor == null && device == null
++}
++
+ internal fun gpuKind(
+     hasMali: Boolean,
+     hasKgsl: Boolean,
+     kgslModel: String? = null,
++    hasXclipse: Boolean = false,
+ ): GpuKind? = when {
+     hasMali -> GpuKind.MALI
+     hasKgsl && turnipSupports(kgslModel) -> GpuKind.TURNIP
++    hasXclipse -> GpuKind.XCLIPSE
+     else -> null
+ }
+ 
+@@ -101,7 +123,8 @@ internal fun turnipSupports(model: String?): Boolean {
+ }
+ 
+ internal object GpuDrivers {
+-    private val basePackages = listOf("mesa", "vulkan-icd-loader", "vulkan-tools", "mesa-utils")
++    private val basePackages =
++        listOf("mesa", "vulkan-icd-loader", "vulkan-tools", "mesa-utils", "vulkan-swrast")
+ 
+     /** Removed on the way out. A previous install wrote Mali's manifest on pacman's path. */
+     const val LEGACY_MALI_ICD = "/usr/share/vulkan/icd.d/panfrost_icd.aarch64.json"
+@@ -132,6 +155,53 @@ internal object GpuDrivers {
+     const val MESA_ZINK_LIB = "/usr/local/omalauncher-mesa/lib/libEGL_mesa.so"
+     const val MESA_EGL_JSON = "/usr/local/share/glvnd/egl_vendor.d/50_mesa.json"
+     const val MESA_ZINK_TAR_SHA256 = "2f9a58343997e972bd2c82bb78c6a30fbbda342ac3e0df4ad148732ced541f93"
++
++    // Mesa RADV (experimental, local asset). See assets/xclipse/METADATA.txt.
++    const val XCLIPSE_BUNDLE = "/usr/local/share/omalauncher/xclipse/libvulkan_radeon.so"
++
++    const val ZINK_BUNDLE_DIR = "/usr/local/share/omalauncher/ruraam-zink"
++    const val ZINK_LIB = "$ZINK_BUNDLE_DIR/lib"
++    const val ZINK_GBM_BACKENDS = "$ZINK_LIB/gbm"
++    const val ZINK_GLIBC_MIN = "2.43"
++    const val ZINK_ASSET_DIR = "xclipse-zink"
++    val ZINK_ASSETS = listOf(
++        "libEGL.so.1",
++        "libGLESv2.so.2",
++        "libgallium-27.0.0-devel.so",
++        "libgbm.so.1",
++        "gbm/dri_gbm.so",
++    )
++    val ZINK_ASSET_SHA256 = mapOf(
++        "libEGL.so.1" to "d0915f95e294c45a9e19a956ca34c1bcd417f32caf64453390c527344e70ee23",
++        "libGLESv2.so.2" to "c75075cae8ed8b90e28707c1ca3440d75aeac51b5e5e44ea8c2f91878295196b",
++        "libgallium-27.0.0-devel.so" to "0904513eff49c217b15fa1c0506995fa1deb62bd4ea1bcb788b7686b64f61f34",
++        "libgbm.so.1" to "83fe1f08073eb13dece884dac97c93758dbdbd0fe7173e09bde055ffec1d7060",
++        "gbm/dri_gbm.so" to "41c81b48f9afdfe5b1e7554700b66205212e0029a48e728c93d9b581906cd3ba",
++    )
++    val ZINK_SYSTEM_DEPS = listOf(
++        "/usr/lib/libSPIRV-Tools.so",
++        "/usr/lib/libdrm.so.2",
++        "/usr/lib/libwayland-client.so.0",
++    )
++
++    fun zinkEnv(
++        enabled: Boolean,
++        existingLdLibraryPath: String? = null,
++    ): List<String> =
++        if (!enabled) {
++            emptyList()
++        } else {
++            val kept = existingLdLibraryPath.orEmpty().split(':').map { it.trim() }.filter { it.isNotEmpty() && it != ZINK_LIB }
++            val ld = (listOf(ZINK_LIB) + kept).joinToString(":")
++            listOf(
++                "LD_LIBRARY_PATH=$ld",
++                "GBM_BACKENDS_PATH=$ZINK_GBM_BACKENDS",
++                "MESA_LOADER_DRIVER_OVERRIDE=zink",
++                "RURAAM_EGL_WAYLAND_SHM_FIX=1",
++                "RURAAM_EGL_RENDER_NODE=/dev/dri/renderD128",
++            )
++        }
++    const val XCLIPSE_SO_SHA256 = "a38bd5478344b37d352d6bf1fc40f00700f9342805ff42f5f1e1e2e9246ed9df"
+     /** libEGL_mesa.so after extract. sha256sum follows the symlink. */
+     const val MESA_ZINK_LIB_SHA256 = "bf9ea007f4babd55c86cfe87e8fd7b0cfa47e78fc34aa89b72fa60c7b84837e9"
+     /**
+@@ -173,13 +243,43 @@ internal object GpuDrivers {
+         apiVersion = "1.4.359",
+     )
+ 
++    private val xclipse = GpuDriver(
++        kind = GpuKind.XCLIPSE,
++        probeId = "DRIVER_ID_MESA_RADV",
++        label = "Xclipse 940 (experimental)",
++        packages = basePackages,
++        url = "asset://xclipse/libvulkan_radeon.so",
++        payload = DriverPayload.RawLibrary(
++            sha256 = "a38bd5478344b37d352d6bf1fc40f00700f9342805ff42f5f1e1e2e9246ed9df",
++        ),
++        driverPath = "/usr/local/lib64/libvulkan_radeon_xclipse.so",
++        icdPath = "/usr/local/share/vulkan/icd.d/radeon_xclipse_icd.aarch64.json",
++        apiVersion = "1.4.368",
++        // Vulkan keeps the validated native Wayland SHM path: no Zink and no forced WSI debug.
++        openGlEnv = emptyList(),
++        extraEnv = emptyList(),
++    )
++
+     fun of(kind: GpuKind): GpuDriver = when (kind) {
+         GpuKind.MALI -> mali
+         GpuKind.TURNIP -> turnip
++        GpuKind.XCLIPSE -> xclipse
+     }
+ 
+     fun installScript(driver: GpuDriver): String {
+-        return pacmanInstall(driver.packages) + " && " + fetch(driver) + " && " + mesaZinkScript()
++        val fallback = if (driver.kind == GpuKind.XCLIPSE) lavapipeProbe() + " && " else ""
++        val base = pacmanInstall(driver.packages, upgrade = false) + " && " + fallback + fetch(driver)
++        return when (driver.kind) {
++            GpuKind.XCLIPSE -> base + " && " + xclipseSysfsSetupScript()
++            else -> base + " && " + mesaZinkScript()
++        }
++    }
++
++    private fun lavapipeProbe(): String {
++        val icd = shellQuote(LAVAPIPE_ICD)
++        return "{ VK_ICD_FILENAMES=$icd VK_DRIVER_FILES=$icd LIBGL_ALWAYS_SOFTWARE=1 " +
++            "timeout 60 vulkaninfo --summary 2>/dev/null | grep -q 'DRIVER_ID_MESA_LLVMPIPE' || " +
++            "{ echo 'lavapipe: the software fallback did not load'; false; }; }"
+     }
+ 
+     fun mesaZinkScript(): String {
+@@ -215,15 +315,56 @@ internal object GpuDrivers {
+             "export $key=${shellQuote(value)};"
+         }
+         val failure = shellQuote("Vulkan: the ${driver.label} driver did not load")
+-        return "{ unset LIBGL_ALWAYS_SOFTWARE VK_ICD_FILENAMES VK_DRIVER_FILES; " + exports +
+-            " vk=\$(timeout 60 vulkaninfo --summary 2>/dev/null); echo \"\$vk\" | grep -E 'deviceName|driverID';" +
++        val lavapipeCheck = "{ [ -f $LAVAPIPE_ICD ] || echo 'WARNING: lavapipe ICD missing (software fallback unavailable)'; }"
++        val drmCheck = "{ [ -e /dev/dri/renderD128 ] && [ -r /dev/dri/renderD128 ] || { echo 'DRM: /dev/dri/renderD128 not accessible'; false; }; }"
++        val sysfs = if (driver.kind == GpuKind.XCLIPSE) xclipseSysfsSetupScript() + " && " else ""
++        val identityCheck = if (driver.kind == GpuKind.XCLIPSE) {
++            " { echo \"\$vk\" | grep -Eq '0x144[Dd]|144[Dd]' || true; } &&" +
++            " { echo \"\$vk\" | grep -Eq 'Xclipse|MAGELLAN|0x73A0|73A0' || { echo 'Vulkan: Xclipse identity not confirmed'; false; }; } &&"
++        } else ""
++        val glCheck = if (driver.kind == GpuKind.XCLIPSE) {
++            ""
++        } else {
++            " { timeout 60 eglinfo -B -p surfaceless 2>/dev/null | grep 'renderer: zink' || { echo 'OpenGL: zink did not start on the GPU'; false; }; } &&"
++        }
++        return "{ $lavapipeCheck && $drmCheck && $sysfs unset LIBGL_ALWAYS_SOFTWARE VK_ICD_FILENAMES VK_DRIVER_FILES; " + exports +
++            " vk=\$(timeout 60 vulkaninfo --summary 2>/dev/null); echo \"\$vk\" | grep -E 'deviceName|driverID|vendorID|deviceID';" +
+             " { echo \"\$vk\" | grep -q ${shellQuote(driver.probeId)} || { echo $failure; false; }; } &&" +
+-            " { timeout 60 eglinfo -B -p surfaceless 2>/dev/null | grep 'renderer: zink' || { echo 'OpenGL: zink did not start on the GPU'; false; }; }; }"
++            identityCheck +
++            glCheck + " true; }"
+     }
+ 
+     fun manifestScript(driver: GpuDriver): String =
+         "{ echo '${driver.librarySha256}  ${driver.driverPath}' | sha256sum -c - && " + writeManifest(driver) + "; }"
+ 
++    /**
++     * Linux libdrm needs these synthetic sysfs nodes for Xclipse render node enumeration.
++     * proot's guest /sys is the app-private sysDir bind, not Android sysfs.
++     * Idempotent; no-op if entries already exist.
++     */
++    fun xclipseSysfsSetupScript(): String =
++        "{ XSYS=/sys; " +
++            "if [ ! -e \"\$XSYS/dev/char/226:128/device\" ] || " +
++            "[ ! -e \"\$XSYS/dev/char/226:0/device/subsystem\" ] || " +
++            "[ ! -d \"\$XSYS/dev/char/226:0/device/drm\" ] || " +
++            "! grep -q '^OF_COMPATIBLE_0=samsung,xclipse-940\$' \"\$XSYS/dev/char/226:0/device/uevent\" 2>/dev/null; then " +
++            "mkdir -p \"\$XSYS/dev/char/226:0/device/drm\" \"\$XSYS/dev/char/226:128\" \"\$XSYS/bus/platform\" 2>/dev/null || true; " +
++            "printf 'OF_FULLNAME=/sgpu\\nOF_COMPATIBLE_N=1\\nOF_COMPATIBLE_0=samsung,xclipse-940\\n' " +
++            "> \"\$XSYS/dev/char/226:0/device/uevent\" 2>/dev/null || true; " +
++            "ln -sfn /sys/bus/platform \"\$XSYS/dev/char/226:0/device/subsystem\" 2>/dev/null || true; " +
++            "ln -sfn /sys/dev/char/226:0/device \"\$XSYS/dev/char/226:128/device\" 2>/dev/null || true; " +
++            "printf 'omalauncher-xclipse-sysfs synthetic\\n' > \"\$XSYS/.omalauncher-xclipse-sysfs\" 2>/dev/null || true; " +
++            "fi; }"
++
++    fun xclipseSysfsCleanupScript(): String =
++        "{ XSYS=/sys; " +
++            "if [ -f \"\$XSYS/.omalauncher-xclipse-sysfs\" ]; then " +
++            "rm -f \"\$XSYS/dev/char/226:128/device\" \"\$XSYS/dev/char/226:0/device/subsystem\" " +
++            "\"\$XSYS/dev/char/226:0/device/uevent\" \"\$XSYS/.omalauncher-xclipse-sysfs\" 2>/dev/null || true; " +
++            "rmdir \"\$XSYS/dev/char/226:128\" \"\$XSYS/dev/char/226:0/device/drm\" " +
++            "\"\$XSYS/dev/char/226:0/device\" \"\$XSYS/dev/char/226:0\" 2>/dev/null || true; " +
++            "fi; }"
++
+     private fun fetch(driver: GpuDriver): String {
+         val download = when (val payload = driver.payload) {
+             is DriverPayload.RawLibrary -> rawDownload(driver, payload)
+@@ -243,8 +384,17 @@ internal object GpuDrivers {
+ 
+     private fun rawDownload(driver: GpuDriver, payload: DriverPayload.RawLibrary): String {
+         val tmp = "/tmp/omalauncher-gpu.so"
++        val source = if (driver.url.startsWith("asset://")) {
++            val staged = when (driver.kind) {
++                GpuKind.XCLIPSE -> XCLIPSE_BUNDLE
++                else -> XCLIPSE_BUNDLE
++            }
++            "cp ${shellQuote(staged)} $tmp"
++        } else {
++            "curl -fL --retry 3 -o $tmp ${driver.url}"
++        }
+         val body = """
+-            curl -fL --retry 3 -o $tmp ${driver.url} &&
++            $source &&
+             echo '${payload.sha256}  $tmp' | sha256sum -c - &&
+             install -Dm755 $tmp ${driver.driverPath}
+             """.trimIndent().replace("\n", " ")
+diff --git a/app/src/main/kotlin/dev/omalauncher/linux/Proot.kt b/app/src/main/kotlin/dev/omalauncher/linux/Proot.kt
+index df9da0bf..58d6d0cf 100644
+--- a/app/src/main/kotlin/dev/omalauncher/linux/Proot.kt
++++ b/app/src/main/kotlin/dev/omalauncher/linux/Proot.kt
+@@ -141,6 +141,7 @@ class Proot(
+             }
+         }
+         for (sub in listOf("devices/system/cpu", "class", "block", "bus", "dev", "fs", "kernel")) File(sysDir, sub).mkdirs()
++        prepareXclipseSysfs()
+         // The stand-in was bound over /usr/bin/bwrap, which left proot's empty mount point there; no package owned
+         // it, so pacman refused to install bubblewrap and everything needing it (glycin, so GTK apps). A real
+         // bwrap is never empty.
+@@ -148,6 +149,57 @@ class Proot(
+         File(filesDir, "bwrap-shim").delete()
+     }
+ 
++    /**
++     * proot's fake /sys needs these synthetic nodes for Xclipse DRM discovery.
++     * No Android sysfs is modified. Only created when the render node belongs to Xclipse.
++     */
++    private fun prepareXclipseSysfs() {
++        if (!xclipseIdentity()) {
++            clearXclipseSysfs()
++            return
++        }
++        runCatching {
++            val charDir = File(sysDir, "dev/char")
++            val d0 = File(charDir, "226:0")
++            val d128 = File(charDir, "226:128")
++            val dev = File(d0, "device")
++            File(dev, "drm").mkdirs()
++            d128.mkdirs()
++            File(sysDir, "bus/platform").mkdirs()
++            File(dev, "uevent").writeText(
++                "OF_FULLNAME=/sgpu\nOF_COMPATIBLE_N=1\nOF_COMPATIBLE_0=samsung,xclipse-940\n",
++            )
++            val subsystem = File(dev, "subsystem").toPath()
++            runCatching { java.nio.file.Files.deleteIfExists(subsystem) }
++            runCatching { java.nio.file.Files.createSymbolicLink(subsystem, java.nio.file.Paths.get("/sys/bus/platform")) }
++            val devLink = File(d128, "device").toPath()
++            runCatching { java.nio.file.Files.deleteIfExists(devLink) }
++            runCatching { java.nio.file.Files.createSymbolicLink(devLink, java.nio.file.Paths.get("/sys/dev/char/226:0/device")) }
++            File(sysDir, ".omalauncher-xclipse-sysfs").writeText("synthetic\n")
++        }.onFailure { Log.w("proot", "xclipse sysfs prep failed", it) }
++    }
++
++    private fun clearXclipseSysfs() {
++        val marker = File(sysDir, ".omalauncher-xclipse-sysfs")
++        if (!marker.isFile) return
++        runCatching {
++            File(sysDir, "dev/char/226:128/device").delete()
++            File(sysDir, "dev/char/226:0/device/subsystem").delete()
++            File(sysDir, "dev/char/226:0/device/uevent").delete()
++            marker.delete()
++            File(sysDir, "dev/char/226:128").delete()
++            File(sysDir, "dev/char/226:0/device/drm").delete()
++            File(sysDir, "dev/char/226:0/device").delete()
++            File(sysDir, "dev/char/226:0").delete()
++        }.onFailure { Log.w("proot", "xclipse sysfs cleanup failed", it) }
++    }
++
++    fun xclipseSysfsPrepared(): Boolean =
++        File(sysDir, ".omalauncher-xclipse-sysfs").isFile &&
++            runCatching { File(sysDir, "dev/char/226:0/device/uevent").readText() }
++                .getOrDefault("")
++                .contains("OF_COMPATIBLE_0=samsung,xclipse-940")
++
+     private fun releasePacman() {
+         File(rootfs, "var/lib/pacman/db.lck").delete()
+         Pacman.dropUnfinished(File(rootfs, "var/lib/pacman/local")).takeIf { it.isNotEmpty() }?.let { Log.w("proot", "unfinished pacman entries dropped: $it") }
+diff --git a/app/src/main/kotlin/dev/omalauncher/linux/Shell.kt b/app/src/main/kotlin/dev/omalauncher/linux/Shell.kt
+index f82c90cb..0923ff05 100644
+--- a/app/src/main/kotlin/dev/omalauncher/linux/Shell.kt
++++ b/app/src/main/kotlin/dev/omalauncher/linux/Shell.kt
+@@ -7,6 +7,7 @@ import kotlinx.coroutines.Dispatchers
+ import kotlinx.coroutines.sync.Mutex
+ import kotlinx.coroutines.sync.withLock
+ import kotlinx.coroutines.withContext
++import java.io.File
+ 
+ /** [s] as one single-quoted shell word; the owl language's `sh()` quotes the same way. */
+ fun shellQuote(s: String) = shQuote(s)
+@@ -18,7 +19,18 @@ fun shellQuote(s: String) = shQuote(s)
+ fun pacmanInstall(
+     packages: Collection<String>,
+     refresh: Boolean = false,
+-) = "pacman -Sy${if (refresh) "y" else ""}u --noconfirm --needed ${packages.joinToString(" ") { shellQuote(it) }} && $CLEAN_PACMAN_CACHE"
++    upgrade: Boolean = true,
++) = "pacman -S${if (refresh) "y" else ""}${if (upgrade) "yu" else "y"} --noconfirm --needed " +
++    "${packages.joinToString(" ") { shellQuote(it) }} && $CLEAN_PACMAN_CACHE"
++
++internal fun shellSyntaxError(script: String): String? {
++    val shell = if (File("/system/bin/sh").isFile) "/system/bin/sh" else "sh"
++    return runCatching {
++        val process = ProcessBuilder(shell, "-n", "-c", script).redirectErrorStream(true).start()
++        val output = process.inputStream.bufferedReader().use { it.readText() }.trim()
++        if (process.waitFor() == 0) null else output.ifEmpty { "$shell -n failed" }
++    }.getOrElse { "could not check the script with $shell -n: ${it.message}" }
++}
+ 
+ /** `pacman -Scc --noconfirm` answers its "remove all?" prompt with the default, No, so delete directly. */
+ const val CLEAN_PACMAN_CACHE = "rm -rf /var/cache/pacman/pkg/*"
+diff --git a/app/src/main/kotlin/dev/omalauncher/ui/settings/LinuxScreen.kt b/app/src/main/kotlin/dev/omalauncher/ui/settings/LinuxScreen.kt
+index ddf7bc29..5a4f76a9 100644
+--- a/app/src/main/kotlin/dev/omalauncher/ui/settings/LinuxScreen.kt
++++ b/app/src/main/kotlin/dev/omalauncher/ui/settings/LinuxScreen.kt
+@@ -238,6 +238,28 @@ private fun GpuRow(runtime: Runtime) {
+             }
+         }
+         JobLog(state)
++        if (gpu.isXclipseExperimental) {
++            val drm = if (gpu.drmRenderNodeAccessible()) stringResource(R.string.linux_xclipse_ok) else stringResource(R.string.linux_xclipse_missing)
++            val sysfs = if (gpu.xclipseSysfsPrepared()) stringResource(R.string.linux_xclipse_ok) else stringResource(R.string.linux_xclipse_missing)
++            val lavapipe = if (gpu.lavapipeAvailable()) stringResource(R.string.linux_xclipse_ok) else stringResource(R.string.linux_xclipse_missing)
++            BasicText(stringResource(R.string.linux_xclipse_warning), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
++            BasicText(stringResource(R.string.linux_xclipse_diag_summary, drm, sysfs, lavapipe), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
++            Row(verticalAlignment = Alignment.CenterVertically) {
++                Column(Modifier.weight(1f)) {
++                    BasicText(stringResource(R.string.linux_zink_title), style = Mono.copy(fontSize = TextSize.Item))
++                    BasicText(
++                        stringResource(if (gpu.zinkWanted) R.string.linux_zink_on else R.string.linux_zink_off),
++                        style = Mono.copy(color = if (gpu.zinkWanted) Palette.green else Palette.muted, fontSize = TextSize.Small),
++                    )
++                }
++                val zpassed = Modifier.takesPassedKeys().passesKeys()
++                if (gpu.zinkWanted) {
++                    BracketAction(stringResource(R.string.linux_gpu_turn_off), Palette.red, zpassed) { runtime.setZink(false) }
++                } else {
++                    BracketAction(stringResource(R.string.linux_gpu_turn_on), Palette.accent, zpassed) { runtime.setZink(true) }
++                }
++            }
++        }
+     }
+ }
+ 
+diff --git a/app/src/main/res/values-ar/strings_linux.xml b/app/src/main/res/values-ar/strings_linux.xml
+index 202e9837..04d494d1 100644
+--- a/app/src/main/res/values-ar/strings_linux.xml
++++ b/app/src/main/res/values-ar/strings_linux.xml
+@@ -308,4 +308,13 @@
+     <string name="link_paused">متوقف مؤقتا. لا يصل أي جهاز إلى هذا الجهاز ولا يتبع هو أي جهاز حتى تستأنف.</string>
+     <string name="link_activity">النشاط</string>
+     <string name="link_activity_none">لا شيء بعد</string>
++    <string name="linux_xclipse_title">Xclipse 940 (تجريبي)</string>
++    <string name="linux_xclipse_diag">التشخيص</string>
++    <string name="linux_xclipse_diag_summary">DRM: %1$s · sysfs: %2$s · lavapipe: %3$s</string>
++    <string name="linux_xclipse_ok">ok</string>
++    <string name="linux_xclipse_missing">مفقود</string>
++    <string name="linux_xclipse_warning">برنامج تشغيل RADV تجريبي لـ Xclipse 940. معطّل افتراضيًا. ICD لكل عملية فقط. بديل برمجي عند عدم التوفر.</string>
++    <string name="linux_zink_title">محرك zink (تجريبي، اختياري)</string>
++    <string name="linux_zink_on">يعمل · Mesa zink (تجريبي) · لكل عملية</string>
++    <string name="linux_zink_off">متوقف · Mesa النظام</string>
+ </resources>
+diff --git a/app/src/main/res/values-b+zh+Hant/strings_linux.xml b/app/src/main/res/values-b+zh+Hant/strings_linux.xml
+index 24396e48..01eb9651 100644
+--- a/app/src/main/res/values-b+zh+Hant/strings_linux.xml
++++ b/app/src/main/res/values-b+zh+Hant/strings_linux.xml
+@@ -228,4 +228,13 @@
+     <string name="link_paused">已暫停。恢復之前，任何裝置都無法存取此裝置，它也不跟隨任何裝置。</string>
+     <string name="link_activity">活動</string>
+     <string name="link_activity_none">暫無</string>
++    <string name="linux_xclipse_title">Xclipse 940（實驗性）</string>
++    <string name="linux_xclipse_diag">診斷</string>
++    <string name="linux_xclipse_diag_summary">DRM: %1$s · sysfs: %2$s · lavapipe: %3$s</string>
++    <string name="linux_xclipse_ok">ok</string>
++    <string name="linux_xclipse_missing">缺少</string>
++    <string name="linux_xclipse_warning">適用於 Xclipse 940 的實驗性 RADV 驅動程式。預設停用。僅按程序使用 ICD。若不可用則回退到軟體算繪。</string>
++    <string name="linux_zink_title">zink 執行環境（實驗性，可選）</string>
++    <string name="linux_zink_on">開 · zink Mesa（實驗性）· 按程序</string>
++    <string name="linux_zink_off">關 · 系統 Mesa</string>
+ </resources>
+diff --git a/app/src/main/res/values-de/strings_linux.xml b/app/src/main/res/values-de/strings_linux.xml
+index fdd4652b..11589dba 100644
+--- a/app/src/main/res/values-de/strings_linux.xml
++++ b/app/src/main/res/values-de/strings_linux.xml
+@@ -234,4 +234,13 @@
+     <string name="link_paused">pausiert. kein gerät erreicht dieses und es folgt keinem, bis du fortsetzt.</string>
+     <string name="link_activity">aktivität</string>
+     <string name="link_activity_none">noch nichts</string>
++    <string name="linux_xclipse_title">Xclipse 940 (experimentell)</string>
++    <string name="linux_xclipse_diag">diagnose</string>
++    <string name="linux_xclipse_diag_summary">DRM: %1$s · sysfs: %2$s · lavapipe: %3$s</string>
++    <string name="linux_xclipse_ok">ok</string>
++    <string name="linux_xclipse_missing">fehlt</string>
++    <string name="linux_xclipse_warning">Experimenteller RADV-Treiber für Xclipse 940. Standardmäßig deaktiviert. Nur ICD pro Prozess. Software-Fallback, falls nicht verfügbar.</string>
++    <string name="linux_zink_title">zink-runtime (experimentell, opt-in)</string>
++    <string name="linux_zink_on">an · zink Mesa (experimentell) · pro Prozess</string>
++    <string name="linux_zink_off">aus · System-Mesa</string>
+ </resources>
+diff --git a/app/src/main/res/values-es/strings_linux.xml b/app/src/main/res/values-es/strings_linux.xml
+index cfed7ddb..ad665932 100644
+--- a/app/src/main/res/values-es/strings_linux.xml
++++ b/app/src/main/res/values-es/strings_linux.xml
+@@ -239,4 +239,13 @@
+     <string name="link_paused">en pausa. ningún dispositivo llega a este y este no sigue a ninguno hasta que reanudes.</string>
+     <string name="link_activity">actividad</string>
+     <string name="link_activity_none">nada todavía</string>
++    <string name="linux_xclipse_title">Xclipse 940 (experimental)</string>
++    <string name="linux_xclipse_diag">diagnóstico</string>
++    <string name="linux_xclipse_diag_summary">DRM: %1$s · sysfs: %2$s · lavapipe: %3$s</string>
++    <string name="linux_xclipse_ok">ok</string>
++    <string name="linux_xclipse_missing">ausente</string>
++    <string name="linux_xclipse_warning">Controlador RADV experimental para Xclipse 940. Desactivado por defecto. ICD solo por proceso. Alternativa de software si no está disponible.</string>
++    <string name="linux_zink_title">runtime zink (experimental, opt-in)</string>
++    <string name="linux_zink_on">activado · Mesa zink (experimental) · por proceso</string>
++    <string name="linux_zink_off">desactivado · Mesa del sistema</string>
+ </resources>
+diff --git a/app/src/main/res/values-fa/strings_linux.xml b/app/src/main/res/values-fa/strings_linux.xml
+index 3287a544..7def37d8 100644
+--- a/app/src/main/res/values-fa/strings_linux.xml
++++ b/app/src/main/res/values-fa/strings_linux.xml
+@@ -288,4 +288,13 @@
+     <string name="link_paused">مکث شده. تا ادامه ندهید، هیچ دستگاهی به این دستگاه نمی‌رسد و این دستگاه هم از هیچ‌کدام پیروی نمی‌کند.</string>
+     <string name="link_activity">فعالیت</string>
+     <string name="link_activity_none">هنوز چیزی نیست</string>
++    <string name="linux_xclipse_title">Xclipse 940 (آزمایشی)</string>
++    <string name="linux_xclipse_diag">تشخیص</string>
++    <string name="linux_xclipse_diag_summary">DRM: %1$s · sysfs: %2$s · lavapipe: %3$s</string>
++    <string name="linux_xclipse_ok">ok</string>
++    <string name="linux_xclipse_missing">غایب</string>
++    <string name="linux_xclipse_warning">درایور آزمایشی RADV برای Xclipse 940. به‌طور پیش‌فرض غیرفعال است. ICD فقط برای هر فرایند. جایگزین نرم‌افزاری در صورت نبودن.</string>
++    <string name="linux_zink_title">محیط اجرایی zink (آزمایشی، اختیاری)</string>
++    <string name="linux_zink_on">روشن · Mesa zink (آزمایشی) · به‌ازای هر فرایند</string>
++    <string name="linux_zink_off">خاموش · Mesa سیستم</string>
+ </resources>
+diff --git a/app/src/main/res/values-fr/strings_linux.xml b/app/src/main/res/values-fr/strings_linux.xml
+index f4e70866..7b992134 100644
+--- a/app/src/main/res/values-fr/strings_linux.xml
++++ b/app/src/main/res/values-fr/strings_linux.xml
+@@ -238,4 +238,13 @@
+     <string name="link_paused">en pause. aucun appareil n\'atteint celui-ci et il n\'en suit aucun tant que tu ne reprends pas.</string>
+     <string name="link_activity">activité</string>
+     <string name="link_activity_none">rien pour l\'instant</string>
++    <string name="linux_xclipse_title">Xclipse 940 (expérimental)</string>
++    <string name="linux_xclipse_diag">diagnostic</string>
++    <string name="linux_xclipse_diag_summary">DRM: %1$s · sysfs: %2$s · lavapipe: %3$s</string>
++    <string name="linux_xclipse_ok">ok</string>
++    <string name="linux_xclipse_missing">manquant</string>
++    <string name="linux_xclipse_warning">Pilote RADV expérimental pour Xclipse 940. Désactivé par défaut. ICD par processus uniquement. Repli logiciel si indisponible.</string>
++    <string name="linux_zink_title">runtime zink (expérimental, opt-in)</string>
++    <string name="linux_zink_on">activé · Mesa zink (expérimental) · par processus</string>
++    <string name="linux_zink_off">désactivé · Mesa système</string>
+ </resources>
+diff --git a/app/src/main/res/values-in/strings_linux.xml b/app/src/main/res/values-in/strings_linux.xml
+index a0f5c9fe..271ce8bb 100644
+--- a/app/src/main/res/values-in/strings_linux.xml
++++ b/app/src/main/res/values-in/strings_linux.xml
+@@ -229,4 +229,13 @@
+     <string name="link_paused">dijeda. tidak ada perangkat yang bisa menjangkau perangkat ini dan perangkat ini tidak mengikuti yang lain sampai kamu melanjutkan.</string>
+     <string name="link_activity">aktivitas</string>
+     <string name="link_activity_none">belum ada</string>
++    <string name="linux_xclipse_title">Xclipse 940 (eksperimental)</string>
++    <string name="linux_xclipse_diag">diagnostik</string>
++    <string name="linux_xclipse_diag_summary">DRM: %1$s · sysfs: %2$s · lavapipe: %3$s</string>
++    <string name="linux_xclipse_ok">ok</string>
++    <string name="linux_xclipse_missing">tidak ada</string>
++    <string name="linux_xclipse_warning">Driver RADV eksperimental untuk Xclipse 940. Nonaktif secara default. ICD hanya per proses. Cadangan perangkat lunak jika tidak tersedia.</string>
++    <string name="linux_zink_title">runtime zink (eksperimental, opt-in)</string>
++    <string name="linux_zink_on">nyala · Mesa zink (eksperimental) · per proses</string>
++    <string name="linux_zink_off">mati · Mesa sistem</string>
+ </resources>
+diff --git a/app/src/main/res/values-it/strings_linux.xml b/app/src/main/res/values-it/strings_linux.xml
+index 0e3be280..a2d1ff43 100644
+--- a/app/src/main/res/values-it/strings_linux.xml
++++ b/app/src/main/res/values-it/strings_linux.xml
+@@ -238,4 +238,13 @@
+     <string name="link_paused">in pausa. nessun dispositivo raggiunge questo e questo non ne segue nessuno finché non riprendi.</string>
+     <string name="link_activity">attività</string>
+     <string name="link_activity_none">ancora niente</string>
++    <string name="linux_xclipse_title">Xclipse 940 (sperimentale)</string>
++    <string name="linux_xclipse_diag">diagnostica</string>
++    <string name="linux_xclipse_diag_summary">DRM: %1$s · sysfs: %2$s · lavapipe: %3$s</string>
++    <string name="linux_xclipse_ok">ok</string>
++    <string name="linux_xclipse_missing">mancante</string>
++    <string name="linux_xclipse_warning">Driver RADV sperimentale per Xclipse 940. Disabilitato per impostazione predefinita. ICD solo per processo. Fallback software se non disponibile.</string>
++    <string name="linux_zink_title">runtime zink (sperimentale, opt-in)</string>
++    <string name="linux_zink_on">attivo · Mesa zink (sperimentale) · per processo</string>
++    <string name="linux_zink_off">disattivo · Mesa di sistema</string>
+ </resources>
+diff --git a/app/src/main/res/values-ja/strings_linux.xml b/app/src/main/res/values-ja/strings_linux.xml
+index 35ce74db..cea5d06d 100644
+--- a/app/src/main/res/values-ja/strings_linux.xml
++++ b/app/src/main/res/values-ja/strings_linux.xml
+@@ -228,4 +228,13 @@
+     <string name="link_paused">一時停止中。再開するまで、どのデバイスもこのデバイスに接続できず、このデバイスも他のデバイスに従いません。</string>
+     <string name="link_activity">アクティビティ</string>
+     <string name="link_activity_none">まだありません</string>
++    <string name="linux_xclipse_title">Xclipse 940（実験的）</string>
++    <string name="linux_xclipse_diag">診断</string>
++    <string name="linux_xclipse_diag_summary">DRM: %1$s · sysfs: %2$s · lavapipe: %3$s</string>
++    <string name="linux_xclipse_ok">ok</string>
++    <string name="linux_xclipse_missing">なし</string>
++    <string name="linux_xclipse_warning">Xclipse 940 向け実験的 RADV ドライバー。デフォルトでは無効です。ICD はプロセス単位のみ。利用できない場合はソフトウェアフォールバック。</string>
++    <string name="linux_zink_title">zinkランタイム（実験的、オプトイン）</string>
++    <string name="linux_zink_on">オン · zink Mesa（実験的）· プロセスごと</string>
++    <string name="linux_zink_off">オフ · システム Mesa</string>
+ </resources>
+diff --git a/app/src/main/res/values-ko/strings_linux.xml b/app/src/main/res/values-ko/strings_linux.xml
+index 46585775..b0021cbe 100644
+--- a/app/src/main/res/values-ko/strings_linux.xml
++++ b/app/src/main/res/values-ko/strings_linux.xml
+@@ -283,4 +283,13 @@
+     <string name="link_paused">일시중지됨. 재개할 때까지 어떤 기기도 이 기기에 접근하지 않으며, 이 기기도 다른 기기를 따르지 않습니다.</string>
+     <string name="link_activity">활동</string>
+     <string name="link_activity_none">아직 없음</string>
++    <string name="linux_xclipse_title">Xclipse 940 (실험적)</string>
++    <string name="linux_xclipse_diag">진단</string>
++    <string name="linux_xclipse_diag_summary">DRM: %1$s · sysfs: %2$s · lavapipe: %3$s</string>
++    <string name="linux_xclipse_ok">ok</string>
++    <string name="linux_xclipse_missing">없음</string>
++    <string name="linux_xclipse_warning">Xclipse 940용 실험적 RADV 드라이버입니다. 기본적으로 비활성화되어 있습니다. ICD는 프로세스별로만 적용됩니다. 사용할 수 없으면 소프트웨어 대체를 사용합니다.</string>
++    <string name="linux_zink_title">zink 런타임 (실험적, 선택)</string>
++    <string name="linux_zink_on">켜짐 · zink Mesa (실험적) · 프로세스별</string>
++    <string name="linux_zink_off">꺼짐 · 시스템 Mesa</string>
+ </resources>
+diff --git a/app/src/main/res/values-pl/strings_linux.xml b/app/src/main/res/values-pl/strings_linux.xml
+index 9ca6f5c5..b05bf555 100644
+--- a/app/src/main/res/values-pl/strings_linux.xml
++++ b/app/src/main/res/values-pl/strings_linux.xml
+@@ -298,4 +298,13 @@
+     <string name="link_paused">wstrzymano. żadne urządzenie nie łączy się z tym, a to nie śledzi żadnego, dopóki nie wznowisz.</string>
+     <string name="link_activity">aktywność</string>
+     <string name="link_activity_none">jeszcze nic</string>
++    <string name="linux_xclipse_title">Xclipse 940 (eksperymentalny)</string>
++    <string name="linux_xclipse_diag">diagnostyka</string>
++    <string name="linux_xclipse_diag_summary">DRM: %1$s · sysfs: %2$s · lavapipe: %3$s</string>
++    <string name="linux_xclipse_ok">ok</string>
++    <string name="linux_xclipse_missing">brak</string>
++    <string name="linux_xclipse_warning">Eksperymentalny sterownik RADV dla Xclipse 940. Domyślnie wyłączony. ICD tylko per proces. Zastępstwo programowe, gdy niedostępny.</string>
++    <string name="linux_zink_title">runtime zink (eksperymentalny, opcjonalny)</string>
++    <string name="linux_zink_on">wł. · Mesa zink (eksperymentalny) · per proces</string>
++    <string name="linux_zink_off">wył. · Mesa systemowa</string>
+ </resources>
+diff --git a/app/src/main/res/values-pt/strings_linux.xml b/app/src/main/res/values-pt/strings_linux.xml
+index bff13efc..adddb1a2 100644
+--- a/app/src/main/res/values-pt/strings_linux.xml
++++ b/app/src/main/res/values-pt/strings_linux.xml
+@@ -239,4 +239,13 @@
+     <string name="link_paused">em pausa. nenhum dispositivo alcança este e este não segue nenhum até você retomar.</string>
+     <string name="link_activity">atividade</string>
+     <string name="link_activity_none">nada ainda</string>
++    <string name="linux_xclipse_title">Xclipse 940 (experimental)</string>
++    <string name="linux_xclipse_diag">diagnóstico</string>
++    <string name="linux_xclipse_diag_summary">DRM: %1$s · sysfs: %2$s · lavapipe: %3$s</string>
++    <string name="linux_xclipse_ok">ok</string>
++    <string name="linux_xclipse_missing">em falta</string>
++    <string name="linux_xclipse_warning">Driver RADV experimental para Xclipse 940. Desativado por predefinição. ICD apenas por processo. Alternativa de software se não estiver disponível.</string>
++    <string name="linux_zink_title">runtime zink (experimental, opcional)</string>
++    <string name="linux_zink_on">ligado · Mesa zink (experimental) · por processo</string>
++    <string name="linux_zink_off">desligado · Mesa do sistema</string>
+ </resources>
+diff --git a/app/src/main/res/values-ru/strings_linux.xml b/app/src/main/res/values-ru/strings_linux.xml
+index ef4cd54b..bd7cd7ca 100644
+--- a/app/src/main/res/values-ru/strings_linux.xml
++++ b/app/src/main/res/values-ru/strings_linux.xml
+@@ -244,4 +244,13 @@
+     <string name="link_paused">на паузе. ни одно устройство не достанет до этого, и оно ни за кем не следует, пока не возобновишь.</string>
+     <string name="link_activity">активность</string>
+     <string name="link_activity_none">пока ничего</string>
++    <string name="linux_xclipse_title">Xclipse 940 (экспериментально)</string>
++    <string name="linux_xclipse_diag">диагностика</string>
++    <string name="linux_xclipse_diag_summary">DRM: %1$s · sysfs: %2$s · lavapipe: %3$s</string>
++    <string name="linux_xclipse_ok">ok</string>
++    <string name="linux_xclipse_missing">отсутствует</string>
++    <string name="linux_xclipse_warning">Экспериментальный драйвер RADV для Xclipse 940. По умолчанию отключён. ICD только для каждого процесса. Программная замена, если недоступен.</string>
++    <string name="linux_zink_title">среда zink (экспериментально, опционально)</string>
++    <string name="linux_zink_on">вкл. · Mesa zink (экспериментально) · по процессам</string>
++    <string name="linux_zink_off">выкл. · системная Mesa</string>
+ </resources>
+diff --git a/app/src/main/res/values-tr/strings_linux.xml b/app/src/main/res/values-tr/strings_linux.xml
+index d8a609e2..9061a223 100644
+--- a/app/src/main/res/values-tr/strings_linux.xml
++++ b/app/src/main/res/values-tr/strings_linux.xml
+@@ -233,4 +233,13 @@
+     <string name="link_paused">duraklatıldı. sen sürdürene kadar hiçbir cihaz buna ulaşamaz ve bu cihaz hiçbirini izlemez.</string>
+     <string name="link_activity">etkinlik</string>
+     <string name="link_activity_none">henüz yok</string>
++    <string name="linux_xclipse_title">Xclipse 940 (deneysel)</string>
++    <string name="linux_xclipse_diag">tanılama</string>
++    <string name="linux_xclipse_diag_summary">DRM: %1$s · sysfs: %2$s · lavapipe: %3$s</string>
++    <string name="linux_xclipse_ok">ok</string>
++    <string name="linux_xclipse_missing">yok</string>
++    <string name="linux_xclipse_warning">Xclipse 940 için deneysel RADV sürücüsü. Varsayılan olarak devre dışı. ICD yalnızca süreç başına. Kullanılamazsa yazılım yedeği.</string>
++    <string name="linux_zink_title">zink çalışma zamanı (deneysel, isteğe bağlı)</string>
++    <string name="linux_zink_on">açık · zink Mesa (deneysel) · süreç başına</string>
++    <string name="linux_zink_off">kapalı · sistem Mesa</string>
+ </resources>
+diff --git a/app/src/main/res/values-uk/strings_linux.xml b/app/src/main/res/values-uk/strings_linux.xml
+index 9a244978..befd17a1 100644
+--- a/app/src/main/res/values-uk/strings_linux.xml
++++ b/app/src/main/res/values-uk/strings_linux.xml
+@@ -243,4 +243,13 @@
+     <string name="link_paused">на паузі. жоден пристрій не дістанеться до цього, і він ні за ким не стежить, доки не відновиш.</string>
+     <string name="link_activity">активність</string>
+     <string name="link_activity_none">поки нічого</string>
++    <string name="linux_xclipse_title">Xclipse 940 (експериментально)</string>
++    <string name="linux_xclipse_diag">діагностика</string>
++    <string name="linux_xclipse_diag_summary">DRM: %1$s · sysfs: %2$s · lavapipe: %3$s</string>
++    <string name="linux_xclipse_ok">ok</string>
++    <string name="linux_xclipse_missing">відсутній</string>
++    <string name="linux_xclipse_warning">Експериментальний драйвер RADV для Xclipse 940. Вимкнено за замовчуванням. ICD лише для кожного процесу. Програмна заміна, якщо недоступний.</string>
++    <string name="linux_zink_title">середовище zink (експериментально, необов\'язково)</string>
++    <string name="linux_zink_on">увімк. · Mesa zink (експериментально) · за процесами</string>
++    <string name="linux_zink_off">вимк. · системна Mesa</string>
+ </resources>
+diff --git a/app/src/main/res/values-vi/strings_linux.xml b/app/src/main/res/values-vi/strings_linux.xml
+index 883c2e28..d3d78b71 100644
+--- a/app/src/main/res/values-vi/strings_linux.xml
++++ b/app/src/main/res/values-vi/strings_linux.xml
+@@ -243,4 +243,13 @@
+     <string name="link_paused">đang tạm dừng. không thiết bị nào truy cập được thiết bị này và nó không theo thiết bị nào cho đến khi bạn tiếp tục.</string>
+     <string name="link_activity">hoạt động</string>
+     <string name="link_activity_none">chưa có gì</string>
++    <string name="linux_xclipse_title">Xclipse 940 (thực nghiệm)</string>
++    <string name="linux_xclipse_diag">chẩn đoán</string>
++    <string name="linux_xclipse_diag_summary">DRM: %1$s · sysfs: %2$s · lavapipe: %3$s</string>
++    <string name="linux_xclipse_ok">ok</string>
++    <string name="linux_xclipse_missing">thiếu</string>
++    <string name="linux_xclipse_warning">Trình điều khiển RADV thực nghiệm cho Xclipse 940. Mặc định tắt. ICD chỉ theo tiến trình. Dự phòng phần mềm nếu không có.</string>
++    <string name="linux_zink_title">runtime zink (thực nghiệm, tùy chọn)</string>
++    <string name="linux_zink_on">bật · Mesa zink (thực nghiệm) · theo tiến trình</string>
++    <string name="linux_zink_off">tắt · Mesa hệ thống</string>
+ </resources>
+diff --git a/app/src/main/res/values-zh/strings_linux.xml b/app/src/main/res/values-zh/strings_linux.xml
+index 29c60d0a..a680ad14 100644
+--- a/app/src/main/res/values-zh/strings_linux.xml
++++ b/app/src/main/res/values-zh/strings_linux.xml
+@@ -229,4 +229,13 @@
+     <string name="link_paused">已暂停。恢复之前，任何设备都无法访问此设备，它也不跟随任何设备。</string>
+     <string name="link_activity">活动</string>
+     <string name="link_activity_none">暂无</string>
++    <string name="linux_xclipse_title">Xclipse 940（实验性）</string>
++    <string name="linux_xclipse_diag">诊断</string>
++    <string name="linux_xclipse_diag_summary">DRM: %1$s · sysfs: %2$s · lavapipe: %3$s</string>
++    <string name="linux_xclipse_ok">ok</string>
++    <string name="linux_xclipse_missing">缺失</string>
++    <string name="linux_xclipse_warning">适用于 Xclipse 940 的实验性 RADV 驱动。默认禁用。仅按进程使用 ICD。若不可用则回退到软件渲染。</string>
++    <string name="linux_zink_title">zink 运行时（实验性，可选）</string>
++    <string name="linux_zink_on">开 · zink Mesa（实验性）· 按进程</string>
++    <string name="linux_zink_off">关 · 系统 Mesa</string>
+ </resources>
+diff --git a/app/src/main/res/values/strings_linux.xml b/app/src/main/res/values/strings_linux.xml
+index cfca60e2..7f3351f5 100644
+--- a/app/src/main/res/values/strings_linux.xml
++++ b/app/src/main/res/values/strings_linux.xml
+@@ -288,4 +288,13 @@
+     <string name="link_paused">paused. no device reaches this one and it follows none until you resume.</string>
+     <string name="link_activity">activity</string>
+     <string name="link_activity_none">nothing yet</string>
++    <string name="linux_xclipse_title">Xclipse 940 (experimental)</string>
++    <string name="linux_xclipse_diag">diagnostic</string>
++    <string name="linux_xclipse_diag_summary">DRM: %1$s · sysfs: %2$s · lavapipe: %3$s</string>
++    <string name="linux_xclipse_ok">ok</string>
++    <string name="linux_xclipse_missing">missing</string>
++    <string name="linux_xclipse_warning">Experimental RADV driver for Xclipse 940. Disabled by default. Per-process ICD only. Software fallback if unavailable.</string>
++    <string name="linux_zink_title">zink runtime (experimental, opt-in)</string>
++    <string name="linux_zink_on">on · zink Mesa (experimental) · per-process</string>
++    <string name="linux_zink_off">off · system Mesa</string>
+ </resources>
+diff --git a/app/src/test/kotlin/dev/omalauncher/linux/GpuTest.kt b/app/src/test/kotlin/dev/omalauncher/linux/GpuTest.kt
+index 3a569a27..8fe5fe0e 100644
+--- a/app/src/test/kotlin/dev/omalauncher/linux/GpuTest.kt
++++ b/app/src/test/kotlin/dev/omalauncher/linux/GpuTest.kt
+@@ -2,6 +2,8 @@ package dev.omalauncher.linux
+ 
+ import org.junit.Assert.assertEquals
+ import org.junit.Assert.assertFalse
++import org.junit.Assert.assertNotNull
++import org.junit.Assert.assertNull
+ import org.junit.Assert.assertTrue
+ import org.junit.Test
+ import java.io.File
+@@ -132,6 +134,112 @@ class GpuTest {
+         assertEquals("Adreno", driver.label)
+     }
+ 
++    @Test fun everyGeneratedGpuScriptParsesWithSh() {
++        for (kind in GpuKind.values()) {
++            val driver = GpuDrivers.of(kind)
++            assertParses(GpuDrivers.installScript(driver))
++            assertParses(GpuDrivers.manifestScript(driver))
++            assertParses(GpuDrivers.probeScript(driver))
++            assertParses(GpuDrivers.installScript(driver) + " && " + GpuDrivers.probeScript(driver))
++        }
++        assertParses(GpuDrivers.mesaZinkScript())
++        assertParses(GpuDrivers.xclipseSysfsSetupScript())
++        assertParses(GpuDrivers.xclipseSysfsCleanupScript())
++    }
++
++    @Test fun theOldOneLineAssignmentWouldStillBeRejected() {
++        assertNotNull(shellSyntaxError("{ XSYS=/sys if [ -e /sys ]; then true; fi; }"))
++        assertNull(shellSyntaxError("{ XSYS=/sys; if [ -e /sys ]; then true; fi; }"))
++    }
++
++    @Test fun xclipseSysfsMatchesTheValidatedFixture() {
++        val script = GpuDrivers.xclipseSysfsSetupScript()
++        for (field in listOf("OF_FULLNAME=/sgpu", "OF_COMPATIBLE_N=1", "OF_COMPATIBLE_0=samsung,xclipse-940")) {
++            assertTrue("$field missing from $script", script.contains(field))
++        }
++        assertTrue(script.contains("XSYS=/sys;"))
++        assertTrue(script.contains("dev/char/226:128/device"))
++        assertTrue(script.contains("ln -sfn /sys/dev/char/226:0/device"))
++        assertFalse(script.contains("XSYS=/sys if"))
++    }
++
++    @Test fun gpuActivationInstallsLavapipeWithoutUpgradingTheRootfs() {
++        val script = GpuDrivers.installScript(GpuDrivers.of(GpuKind.XCLIPSE))
++        assertTrue(script.startsWith("pacman -Sy --noconfirm --needed"))
++        assertFalse(script.contains("pacman -Syu"))
++        assertTrue(script.contains("'vulkan-swrast'"))
++        assertTrue(script.contains("DRIVER_ID_MESA_LLVMPIPE"))
++        assertTrue(script.contains("lvp_icd.json"))
++    }
++
++    @Test fun maliAndTurnipKeepTheirDriverScripts() {
++        for (kind in listOf(GpuKind.MALI, GpuKind.TURNIP)) {
++            val script = GpuDrivers.installScript(GpuDrivers.of(kind))
++            assertFalse(script.contains("omalauncher-xclipse-sysfs"))
++            assertFalse(script.contains("DRIVER_ID_MESA_LLVMPIPE"))
++            assertTrue(script.contains("'vulkan-swrast'"))
++            assertFalse(script.contains("pacman -Syu"))
++        }
++    }
++
++    @Test fun xclipseKeepsTheValidatedRadvAndShmWsi() {
++        val driver = GpuDrivers.of(GpuKind.XCLIPSE)
++        assertEquals("a38bd5478344b37d352d6bf1fc40f00700f9342805ff42f5f1e1e2e9246ed9df", driver.librarySha256)
++        assertEquals("/usr/local/lib64/libvulkan_radeon_xclipse.so", driver.driverPath)
++        assertFalse(driver.env.any { it.startsWith("MESA_VK_WSI_DEBUG") })
++        assertFalse(driver.env.any { it.startsWith("GALLIUM_DRIVER") })
++        val probe = GpuDrivers.probeScript(driver)
++        assertTrue(probe.contains("DRIVER_ID_MESA_RADV"))
++        assertFalse(probe.contains("eglinfo"))
++    }
++
++    @Test fun zinkEnvIsOptInAndXclipseOnly() {
++        assertEquals(emptyList<String>(), GpuDrivers.zinkEnv(enabled = false))
++        assertEquals(
++            listOf(
++                "LD_LIBRARY_PATH=/usr/local/share/omalauncher/ruraam-zink/lib",
++                "GBM_BACKENDS_PATH=/usr/local/share/omalauncher/ruraam-zink/lib/gbm",
++                "MESA_LOADER_DRIVER_OVERRIDE=zink",
++                "RURAAM_EGL_WAYLAND_SHM_FIX=1",
++                "RURAAM_EGL_RENDER_NODE=/dev/dri/renderD128",
++            ),
++            GpuDrivers.zinkEnv(enabled = true),
++        )
++        val xclipse = GpuDrivers.of(GpuKind.XCLIPSE)
++        assertFalse(xclipse.env.any { it.startsWith("LD_LIBRARY_PATH") || it.contains("RURAAM_") })
++        assertFalse(xclipse.env.any { it.startsWith("MESA_LOADER_DRIVER_OVERRIDE") })
++        assertEquals("2.43", GpuDrivers.ZINK_GLIBC_MIN)
++    }
++
++    @Test fun zinkStagingAndLaunchPathsAreTheSameDirectory() {
++        assertEquals("/usr/local/share/omalauncher/ruraam-zink", GpuDrivers.ZINK_BUNDLE_DIR)
++        assertEquals("${GpuDrivers.ZINK_BUNDLE_DIR}/lib", GpuDrivers.ZINK_LIB)
++        assertEquals("${GpuDrivers.ZINK_LIB}/gbm", GpuDrivers.ZINK_GBM_BACKENDS)
++        for (name in GpuDrivers.ZINK_ASSETS) {
++            val staged = "${GpuDrivers.ZINK_BUNDLE_DIR}/lib/$name"
++            assertTrue("$name is staged outside the launch library path", staged.startsWith("${GpuDrivers.ZINK_LIB}/"))
++            assertEquals(64, GpuDrivers.ZINK_ASSET_SHA256[name]?.length)
++        }
++        assertEquals(GpuDrivers.ZINK_ASSETS.toSet(), GpuDrivers.ZINK_ASSET_SHA256.keys)
++        assertTrue(GpuDrivers.ZINK_SYSTEM_DEPS.contains("/usr/lib/libSPIRV-Tools.so"))
++        for (kind in listOf(GpuKind.MALI, GpuKind.TURNIP)) {
++            val env = GpuDrivers.of(kind).env
++            assertFalse(env.any { it.contains("RURAAM_") || it.startsWith("GBM_BACKENDS_PATH") })
++        }
++    }
++
++    @Test fun zinkEnvPreservesTheExistingLibraryPathBehindTheValidatedRuntime() {
++        val env = GpuDrivers.zinkEnv(enabled = true, existingLdLibraryPath = "/home/user/lib:/opt/lib")
++        assertEquals("LD_LIBRARY_PATH=${GpuDrivers.ZINK_LIB}:/home/user/lib:/opt/lib", env.first())
++        val repeated = GpuDrivers.zinkEnv(enabled = true, existingLdLibraryPath = "${GpuDrivers.ZINK_LIB}:/home/user/lib")
++        assertEquals("LD_LIBRARY_PATH=${GpuDrivers.ZINK_LIB}:/home/user/lib", repeated.first())
++        assertEquals(emptyList<String>(), GpuDrivers.zinkEnv(enabled = false, existingLdLibraryPath = "/home/user/lib"))
++    }
++
++    private fun assertParses(script: String) {
++        assertNull("sh -n rejects:\n$script", shellSyntaxError(script))
++    }
++
+     private fun trapCoversCurl(script: String): Boolean {
+         val trap = script.indexOf("trap 'rm -rf /tmp/omalauncher-gpu.so /tmp/omalauncher-gpu.pkg.tar.xz /tmp/omalauncher-gpu-extract' EXIT")
+         val curl = script.indexOf("curl -fL")
+diff --git a/app/src/test/kotlin/dev/omalauncher/linux/ShellTest.kt b/app/src/test/kotlin/dev/omalauncher/linux/ShellTest.kt
+new file mode 100644
+index 00000000..1f868a4e
+--- /dev/null
++++ b/app/src/test/kotlin/dev/omalauncher/linux/ShellTest.kt
+@@ -0,0 +1,13 @@
++package dev.omalauncher.linux
++
++import org.junit.Assert.assertTrue
++import org.junit.Test
++
++class ShellTest {
++    @Test
++    fun pacmanInstallKeepsItsFullUpgradeUnlessTheCallerOptsOut() {
++        assertTrue(pacmanInstall(listOf("mesa")).startsWith("pacman -Syu --noconfirm --needed 'mesa'"))
++        assertTrue(pacmanInstall(listOf("mesa"), refresh = true).startsWith("pacman -Syyu --noconfirm --needed 'mesa'"))
++        assertTrue(pacmanInstall(listOf("mesa"), upgrade = false).startsWith("pacman -Sy --noconfirm --needed 'mesa'"))
++    }
++}
