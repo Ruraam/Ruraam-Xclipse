@@ -4,8 +4,10 @@ These two patches apply to the **system Mesa 26.2.4** build that the
 launcher stages under `/usr/local/omalauncher-mesa` for its built-in
 Zink path (Mali/Turnip and the Xclipse Vulkan-only mode). They are
 **not** part of the pinned Mesa 27.0.0-devel Xclipse runtime under
-`patches/zink/` and are not covered by `scripts/verify-patches.sh`
-(different upstream pin):
+`patches/zink/`. Pin: tag `mesa-26.2.4`, peeled commit
+`96cb43121031992b85767f9c1be8f3f48e22b1d2`; both patches are verified
+apply/reverse against it by `scripts/verify-patches.sh` (CI
+patch-apply job, `MESA26_GIT_DIR` override for offline use):
 
 - `0001-egl-wayland-keep-zink-on-shm.patch` — keep the swrast loader
   while Zink remains selected on a wl_shm-only compositor, so Kopper

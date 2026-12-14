@@ -34,7 +34,7 @@ done
 mkprefix "$TMP/direct-prefix" direct
 ZINK_MANIFEST="$TMP/direct-prefix/SHA256SUMS" sh "$STAGE" "$TMP/direct-prefix" "" "$ROOTFS" > "$TMP/direct.out" 2>&1
 DLIB="$ROOTFS/usr/local/share/omalauncher/ruraam-zink/lib"
-[ -f "$DLIB/libEGL.so.1" ] && [ -f "$DLIB/libgallium-27.0.0-devel.so" ] || { echo "FAIL direct layout"; cat "$TMP/direct.out"; exit 1; }
+if ! [ -f "$DLIB/libEGL.so.1" ] || ! [ -f "$DLIB/libgallium-27.0.0-devel.so" ]; then echo "FAIL direct layout"; cat "$TMP/direct.out"; exit 1; fi
 [ "$(readlink "$DLIB/libEGL.so")" = "libEGL.so.1" ] || { echo "FAIL direct libEGL alias"; exit 1; }
 [ "$(readlink "$DLIB/libGLESv2.so")" = "libGLESv2.so.2" ] || { echo "FAIL direct libGLESv2 alias"; exit 1; }
 echo "ok direct staging"
@@ -42,7 +42,7 @@ echo "ok direct staging"
 mkprefix "$TMP/glvnd-prefix" glvnd
 RURAAM_STAGE_MODE=glvnd ZINK_MANIFEST="$TMP/glvnd-prefix/SHA256SUMS" sh "$STAGE" "$TMP/glvnd-prefix" "" "$ROOTFS" > "$TMP/glvnd.out" 2>&1
 GLIB="$ROOTFS/usr/local/share/omalauncher/ruraam-glvnd/lib"
-[ -f "$GLIB/libEGL_mesa.so.0" ] && [ -f "$GLIB/libgbm.so.1" ] || { echo "FAIL glvnd layout"; cat "$TMP/glvnd.out"; exit 1; }
+if ! [ -f "$GLIB/libEGL_mesa.so.0" ] || ! [ -f "$GLIB/libgbm.so.1" ]; then echo "FAIL glvnd layout"; cat "$TMP/glvnd.out"; exit 1; fi
 [ "$(readlink "$GLIB/libEGL_mesa.so")" = "libEGL_mesa.so.0" ] || { echo "FAIL glvnd vendor alias"; exit 1; }
 grep -q 'ruraam-glvnd/lib/libEGL_mesa.so.0' "$ROOTFS/usr/local/share/omalauncher/ruraam-glvnd/share/glvnd/egl_vendor.d/50_ruraam.json" || { echo "FAIL glvnd vendor json"; exit 1; }
 echo "ok glvnd staging"

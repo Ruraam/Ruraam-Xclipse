@@ -139,6 +139,42 @@ RURAAM_STAGE_MODE=glvnd scripts/install/stage-runtime.sh <glvnd-prefix> [<radv.s
 The launcher's native identity probe (`app/src/main/cpp/xclipseprobe.c`
 in the integration files) is an Android NDK component: it is built by
 the app's CMake build (NDK 30, aarch64), not by `scripts/build/`.
+
+#### Native probe (xclipseprobe) — dependencies and JNI/CMake wiring
+
+- Source: `integration/omalauncher/files/app/src/main/cpp/xclipseprobe.c`
+  (single file, no other build inputs); Kotlin side:
+  `…/linux/XclipseVulkanProbe.kt`.
+- Headers/libraries (Android NDK sysroot only): `<jni.h>`,
+  `<drm/drm.h>`, `<drm/amdgpu_drm.h>`, `<dlfcn.h>`, `<sys/ioctl.h>`;
+  links `log` and `dl`. `Vulkan` is loaded at runtime with
+  `dlopen("libvulkan.so")` and resolved with `dlsym` (no link-time
+  Vulkan dependency); the kernel UAPI structs are pinned by
+  `_Static_assert`s in the source. It cannot be built with a plain
+  glibc toolchain — an NDK (or a sysroot carrying the Android kernel
+  headers) is required.
+- JNI exports (all `@JvmStatic external` in `XclipseVulkanProbe`):
+  `probe` (native Vulkan enumeration), `probeDrm`
+  (`DRM_IOCTL_VERSION` + `AMDGPU_INFO_DEV_INFO` on
+  `/dev/dri/renderD128`), `probeStageInfo`, `drmStageInfo`
+  (independent stage/canary diagnostics).
+- App CMake integration (app's `CMakeLists.txt`, not mirrored here —
+  only the probe target is relevant):
+
+  ```cmake
+  add_library(xclipseprobe SHARED xclipseprobe.c)
+  target_compile_options(xclipseprobe PRIVATE -O2 -Wall)
+  target_link_libraries(xclipseprobe log dl)
+  ```
+
+- Standalone reconstruction check (aarch64, NDK clang):
+  `aarch64-linux-android29-clang -shared -fPIC -O2 -Wall
+  -o libxclipseprobe.so xclipseprobe.c -llog -ldl` must succeed and
+  export the four `Java_dev_omalauncher_linux_XclipseVulkanProbe_*`
+  symbols (`nm -D`). Runtime dependencies on device: Android's
+  `/system/lib64/libvulkan.so` (dlopen) and access to
+  `/dev/dri/renderD128`; no other libraries.
+
 Reconstruction of the full app additionally needs the fetch scripts in
 the source tree (`fetch-proot.sh`, `fetch-ghostty-vt.sh`,
 `fetch-sherpa.sh` with JDK 17) and Temurin 25 for Gradle; the keystore

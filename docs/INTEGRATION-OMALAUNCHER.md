@@ -132,3 +132,8 @@ Simon's agreement**, and the v0.2.4 patch file
 intentionally unchanged: `scripts/verify-integration-patch.sh` still
 verifies that historical patch. A future rebase of the v0.3
 integration onto PR #525 is a separate, maintainer-reviewed step.
+
+| Artefact | Revision it represents | Status |
+|---|---|---|
+| `omalauncher-xclipse-graphics.patch` | v0.2.4 integration on public base `f63c5322…` (PR #525 as opened) | **unchanged by v0.3**, CI-verified apply/reverse |
+| `files/…` copies | vc66 experimental tree (`780ba030`, local branch) | review copies for the v0.3 graphics layer; **not** yet generated as a patch against the public base, and **not** proposed to PR #525 |

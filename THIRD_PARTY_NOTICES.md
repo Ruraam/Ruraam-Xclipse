@@ -24,9 +24,10 @@ and keep their own licenses (MIT / Zlib); their full texts are in
 Licensed under the MIT license in `LICENSE` (Ruraam-Xclipse contributors):
 
 - the WSI patch in `patches/wsi/` (against RADV-for-Xclipse), the Zink
-  patches in `patches/zink/` (against Mesa), and the diagnostic-only
-  `patches/zink/history/` (not shipped in the runtime); each patch header
-  states its purpose and constraints,
+  patches in `patches/zink/` (against Mesa), the system-Mesa patches in
+  `patches/mesa-system/` (against Mesa 26.2.4, separate pin), and the
+  diagnostic-only `patches/zink/history/` (not shipped in the runtime);
+  each patch header states its purpose and constraints,
 - `scripts/` (cleaned, parameterised build/install/verification scripts),
 - `runtime/` configuration (ICD manifest, environment snippet, metadata),
 - `tests/` probe sources and CPU-side pixel verifiers written for

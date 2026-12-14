@@ -50,13 +50,14 @@ if [ -r "$UEVENT" ] \
     && grep -qx 'OF_FULLNAME=/sgpu@22200000' "$UEVENT" \
     && grep -qx 'OF_COMPATIBLE_N=1' "$UEVENT"; then
     compat=$(grep '^OF_COMPATIBLE_0=' "$UEVENT" | head -n 1 | cut -d '=' -f 2-)
-    _oldIFS=$IFS
-    IFS=,
-    set -- $compat
-    IFS=$_oldIFS
     _all_sgpu=1
-    [ "$#" -gt 0 ] || _all_sgpu=0
-    for _tok in "$@"; do
+    [ -n "$compat" ] || _all_sgpu=0
+    _rest=$compat
+    while [ -n "$_rest" ]; do
+        case "$_rest" in
+            *,*) _tok=${_rest%%,*}; _rest=${_rest#*,} ;;
+            *) _tok=$_rest; _rest= ;;
+        esac
         [ "$_tok" = "samsung-sgpu" ] || _all_sgpu=0
     done
     if [ "$_all_sgpu" = "1" ]; then
