@@ -159,3 +159,25 @@ with the working copy, not committed as raw logs here):
 - secret scan over the new tree and history: clean (see `docs/PROVENANCE.md`)
 - CPU reference self-tests, including corrupted-buffer negative cases:
   PASS (`tests/gles/selftest.py`)
+
+## v0.3.0-glvnd (vc66) hardware validation — summary
+
+Validated on Galaxy S24+ SM-S926B with the signed vc66 build:
+native DRM/Vulkan identity (`hardware-identity=true` after a real
+process restart), GPU menu restored with OFF/DIRECT/GLVND selectable
+in settings, synthetic sysfs prepared automatically, hardened
+`probeScript` (vendor and device both blocking) green, Mesa 27 Zink
+in DIRECT and GLVND modes, per-mode environments captured in fresh
+terminals, 423 pacman packages preserved at every transition.
+
+Presentation fluidity is **not** fully validated: measured
+`wl_callback` intervals are irregular in every backend including
+software rendering (8–14 % ≥25 ms; Beetle max 59 ms), the Vulkan
+surface is 3× the GL surface (output scale), and the compositor
+exposes no `wp_presentation` — see `docs/PRESENTATION-WAYLAND.md`.
+Framebuffers are verified (P7/Z2–Z5, RA, Qt, glmark2); smoothness is a
+separate, open workstream. RetroArch nightly `d691b5b01f28…`
+(fix series #20301): DIRECT glcore no longer segfaults and renders
+Nestopia correctly (GPU strings still `(null)` on that stack);
+the same nightly fails GLVND context selection (`gl_sdl`) where the
+Arch/local builds pass — tracked separately from the fix.

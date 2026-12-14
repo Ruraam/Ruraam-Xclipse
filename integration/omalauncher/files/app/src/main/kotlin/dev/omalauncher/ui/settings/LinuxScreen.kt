@@ -37,6 +37,7 @@ import dev.omalauncher.R
 import dev.omalauncher.linux.AGENTS
 import dev.omalauncher.linux.JobState
 import dev.omalauncher.linux.LinuxState
+import dev.omalauncher.linux.ZinkMode
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -244,19 +245,38 @@ private fun GpuRow(runtime: Runtime) {
             val lavapipe = if (gpu.lavapipeAvailable()) stringResource(R.string.linux_xclipse_ok) else stringResource(R.string.linux_xclipse_missing)
             BasicText(stringResource(R.string.linux_xclipse_warning), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
             BasicText(stringResource(R.string.linux_xclipse_diag_summary, drm, sysfs, lavapipe), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column {
                     BasicText(stringResource(R.string.linux_zink_title), style = Mono.copy(fontSize = TextSize.Item))
                     BasicText(
-                        stringResource(if (gpu.zinkWanted) R.string.linux_zink_on else R.string.linux_zink_off),
-                        style = Mono.copy(color = if (gpu.zinkWanted) Palette.green else Palette.muted, fontSize = TextSize.Small),
+                        stringResource(
+                            when (gpu.zinkMode) {
+                                ZinkMode.OFF -> R.string.linux_zink_off
+                                ZinkMode.DIRECT -> R.string.linux_zink_on
+                                ZinkMode.GLVND -> R.string.linux_zink_glvnd_on
+                            },
+                        ),
+                        style = Mono.copy(
+                            color = if (gpu.zinkMode != ZinkMode.OFF) Palette.green else Palette.muted,
+                            fontSize = TextSize.Small,
+                        ),
                     )
                 }
                 val zpassed = Modifier.takesPassedKeys().passesKeys()
-                if (gpu.zinkWanted) {
-                    BracketAction(stringResource(R.string.linux_gpu_turn_off), Palette.red, zpassed) { runtime.setZink(false) }
-                } else {
-                    BracketAction(stringResource(R.string.linux_gpu_turn_on), Palette.accent, zpassed) { runtime.setZink(true) }
+                if (gpu.zinkMode != ZinkMode.OFF) {
+                    BracketAction(stringResource(R.string.linux_gpu_turn_off), Palette.red, zpassed) {
+                        runtime.setZinkMode(ZinkMode.OFF)
+                    }
+                }
+                if (gpu.zinkMode != ZinkMode.DIRECT) {
+                    BracketAction(stringResource(R.string.linux_zink_use_direct), Palette.accent, zpassed) {
+                        runtime.setZinkMode(ZinkMode.DIRECT)
+                    }
+                }
+                if (gpu.zinkMode != ZinkMode.GLVND) {
+                    BracketAction(stringResource(R.string.linux_zink_use_glvnd), Palette.accent, zpassed) {
+                        runtime.setZinkMode(ZinkMode.GLVND)
+                    }
                 }
             }
         }

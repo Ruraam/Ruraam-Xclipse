@@ -36,6 +36,13 @@ jobs:
           python3 tests/gles/selftest.py
       - name: Secret scan (tree and history)
         run: scripts/scan-secrets.sh
+      - name: No binaries in repository
+        run: |
+          test -z "$(find . -path ./.git -prune -o -type f \( -name '*.so' -o -name '*.apk' \) -print)"
+      - name: Runtime fixture tests (detect + staging)
+        run: |
+          sh tests/runtime/detect-xclipse-test.sh
+          sh tests/runtime/stage-runtime-test.sh
 
   patch-apply:
     runs-on: ubuntu-24.04-arm

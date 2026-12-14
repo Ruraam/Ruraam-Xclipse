@@ -114,3 +114,17 @@ the corresponding sources + notices (checklist in
 private-key / token-shaped hits; no personal absolute paths in authored
 files). Git history of this new repository starts at extraction — no
 baseline history was imported.
+
+## v0.3.0-glvnd experimental chain
+
+The v0.3 graphics layer derives from the local experimental branch
+(`integration/v0.3-glvnd-exp`, not pushed): GLVND runtime
+(`f450e379`), hardware diagnostic series (`89decf01`, `1fbae767`) and
+native-identity activation (`780ba030`), on top of the v0.1.0/v0.2.4
+lineage above. RADV (`cc87fdf` + WSI patch, `a38bd547…`) and Mesa
+27.0.0-devel (`f390577db1…`) pins are unchanged; GLVND bundle pins are
+in `runtime/validated-artifacts.sha256`. The RetroArch upstream fix
+series for the DIRECT glcore crash (PR #20301 `8f930fe`, `90cc456`,
+`0ab0e97`) is **not** in the baseline image (stock Arch RetroArch
+1.22.2-6); it was validated with the 2026-12-14 nightly
+(`d691b5b01f28…`) — see `docs/VALIDATION.md`.

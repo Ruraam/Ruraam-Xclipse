@@ -7,9 +7,10 @@ Compiled drivers are built by `scripts/build/` and staged by
 ```
 runtime/
 ├── icd/radeon_xclipse_icd.aarch64.json   # installed ICD (library /usr/local/lib64/libvulkan_radeon_xclipse.so, api 1.4.368)
-├── env.sh                                 # per-process activation snippet
-├── zink-METADATA.txt                      # provenance of the validated Zink build
-└── validated-artifacts.sha256             # historical v0.2 reference hashes (comparison only)
+├── env.sh                                 # per-process activation snippet (RURAAM_XCLIPSE_MODE=direct|glvnd|off)
+├── zink-METADATA.txt                      # provenance of the validated direct Zink build
+├── glvnd-METADATA.txt                     # provenance of the validated GLVND-vendor build (v0.3)
+└── validated-artifacts.sha256             # v0.2 reference hashes + v0.3 GLVND pins (comparison only)
 ```
 
 Staged layout inside the guest rootfs (created by the staging script and
@@ -21,6 +22,8 @@ by the launcher toggle — **one canonical path**):
 /usr/local/share/omalauncher/ruraam-zink/lib/libgallium-27.0.0-devel.so
 /usr/local/share/omalauncher/ruraam-zink/lib/libgbm.so.1
 /usr/local/share/omalauncher/ruraam-zink/lib/gbm/dri_gbm.so
+/usr/local/share/omalauncher/ruraam-glvnd/lib/libEGL_mesa.so.0     (GLVND mode, v0.3; + libgallium/libgbm/gbm)
+/usr/local/share/omalauncher/ruraam-glvnd/share/glvnd/egl_vendor.d/50_ruraam.json
 /usr/local/lib64/libvulkan_radeon_xclipse.so          (RADV, WSI-patched)
 /usr/local/share/vulkan/icd.d/radeon_xclipse_icd.aarch64.json
 ```

@@ -1,6 +1,6 @@
 # Architecture
 
-How Ruraam-Xclipse v0.2.3-zink fits together, bottom to top.
+How Ruraam-Xclipse v0.3.0-glvnd (vc66) fits together, bottom to top.
 
 ```
 Android (no root, no /vendor changes)
@@ -9,7 +9,9 @@ Android (no root, no /vendor changes)
     ├── Vulkan loader ── VK_DRIVER_FILES=<absolute RADV ICD>
     │     └── RADV-for-Xclipse (JimVulkan @cc87fdf) + WSI wl_shm patch
     │           └── Xclipse 940 (/dev/dri/renderD128, amdgpu)
-    └── (opt-in) Zink runtime staged under /usr/local/share/omalauncher/ruraam-zink
+    ├── (opt-in) Zink runtime staged under /usr/local/share/omalauncher/ruraam-zink
+    └── (opt-in, v0.3) GLVND vendor runtime staged under /usr/local/share/omalauncher/ruraam-glvnd
+          └── system libEGL dispatcher + Mesa vendor (libEGL_mesa.so.0) via 50_ruraam.json
           ├── libEGL / libGLESv2 / libgbm (Mesa @f390577d, patched)
           ├── libgallium (Zink/Kopper) ── talks Vulkan to the same RADV ICD
           └── activation: LD_LIBRARY_PATH + MESA_LOADER_DRIVER_OVERRIDE=zink
@@ -58,19 +60,23 @@ Both fixes are inert unless explicitly enabled per process.
 
 Selection is by environment only, inherited by the guest process tree:
 
-| Variable | Vulkan-only | + Zink runtime |
-|---|---|---|
-| `VK_DRIVER_FILES` / `VK_ICD_FILENAMES` | absolute path to `runtime/icd/radeon_xclipse_icd.aarch64.json` | same (unchanged) |
-| `LD_LIBRARY_PATH` | — | `/usr/local/share/omalauncher/ruraam-zink/lib` |
-| `MESA_LOADER_DRIVER_OVERRIDE` | — | `zink` |
-| `RURAAM_EGL_WAYLAND_SHM_FIX` | — | `1` |
-| `RURAAM_EGL_RENDER_NODE` | — | `/dev/dri/renderD128` |
+| Variable | OFF (Vulkan-only) | DIRECT | GLVND (v0.3) |
+|---|---|---|---|
+| `VK_DRIVER_FILES` / `VK_ICD_FILENAMES` | absolute path to `runtime/icd/radeon_xclipse_icd.aarch64.json` | same | same |
+| `LD_LIBRARY_PATH` | — | `/usr/local/share/omalauncher/ruraam-zink/lib` | `/usr/local/share/omalauncher/ruraam-glvnd/lib:/usr/lib` |
+| `__EGL_VENDOR_LIBRARY_FILENAMES` | — | — | `…/ruraam-glvnd/share/glvnd/egl_vendor.d/50_ruraam.json` |
+| `GBM_BACKENDS_PATH` | — | `…/ruraam-zink/lib/gbm` | `…/ruraam-glvnd/lib/gbm` |
+| `MESA_LOADER_DRIVER_OVERRIDE` | — | `zink` | `zink` |
+| `RURAAM_EGL_WAYLAND_SHM_FIX` | — | `1` | `1` |
+| `RURAAM_EGL_RENDER_NODE` | — | `/dev/dri/renderD128` | `/dev/dri/renderD128` |
 
-`runtime/env.sh` is the snippet form of the Zink column. The system Mesa
-under `/usr/lib` is never overwritten. Two different controls exist:
-`setZink(false)` deletes the staged Zink directory, while turning the GPU
-driver itself off removes the ICD and leaves the bundle on disk. Manual
-staging and `stage-runtime.sh --remove` mirror the same canonical path.
+`runtime/env.sh` (`RURAAM_XCLIPSE_MODE=direct|glvnd|off`) is the snippet form
+of the three columns. The system Mesa under `/usr/lib` is never
+modified (GLVND sits beside it: the system dispatcher loads the bundle
+vendor). Setting Zink mode OFF deletes both staged bundle directories;
+turning the GPU driver itself off removes the ICD and leaves the bundles
+on disk. Manual staging and `stage-runtime.sh --remove` mirror the same
+canonical paths.
 
 ## Synthetic sysfs fixture
 
@@ -86,10 +92,11 @@ ioctl before trusting the node.
 
 ## Activation / deactivation
 
-1. Toggle on (Linux settings): identity re-checked, ABI (arm64) and
-   `GLIBC_2.43` presence in the rootfs checked, runtime assets staged to
-   `/usr/local/share/omalauncher/ruraam-zink` (launcher and manual staging
-   use this same path). Previous `gpu_zink_wanted=false` default keeps it off.
+1. Toggle on (Linux settings): native DRM/Vulkan identity re-checked,
+   assets presence verified, ABI (arm64) and `GLIBC_2.43` presence in the
+   rootfs checked, and the selected runtime (DIRECT or GLVND) staged to
+   its canonical path. Previous preferences are preserved; nothing forces
+   GLVND.
 2. Processes launched afterwards get the Zink environment; already-running
    processes are unaffected.
 3. Toggle off: staged directory deleted, environment reverts to Vulkan-only

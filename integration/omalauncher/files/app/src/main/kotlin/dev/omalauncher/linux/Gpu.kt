@@ -10,7 +10,11 @@ import androidx.compose.runtime.setValue
 import androidx.core.content.edit
 import dev.omalauncher.storage.LauncherData
 import dev.omalauncher.R
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -28,14 +32,129 @@ class Gpu(
 ) {
     private val prefs = LauncherData.prefs(context)
 
-    private val spec: GpuDriver? = gpuKind(
-        File("/dev/mali0").exists(),
-        File("/dev/kgsl-3d0").exists(),
-        runCatching { File("/sys/class/kgsl/kgsl-3d0/gpu_model").readText() }.getOrNull(),
-        hasXclipse = xclipseIdentity(),
-    )?.let(GpuDrivers::of)
+    private val probeScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val probesDone = CompletableDeferred<Unit>()
 
-    val supported = spec != null
+    @Volatile
+    private var hardwareIdentity = false
+
+    private var spec by mutableStateOf<GpuDriver?>(null)
+        private set
+
+    private fun xclipseAssetsBundled(): Boolean =
+        runCatching {
+            val zink = mutableSetOf<String>()
+            context.assets.list(GpuDrivers.ZINK_ASSET_DIR)?.forEach { name ->
+                if (name == "gbm") {
+                    context.assets.list("${GpuDrivers.ZINK_ASSET_DIR}/gbm")?.forEach { zink += "gbm/$it" }
+                } else {
+                    zink += name
+                }
+            }
+            val radvBundled = context.assets.list("xclipse")?.contains("libvulkan_radeon.so") == true
+            GpuDrivers.xclipseBundled(zink, radvBundled)
+        }.getOrDefault(false)
+
+    private fun glvndAssetsBundled(): Boolean =
+        runCatching {
+            val glvnd = mutableSetOf<String>()
+            context.assets.list(GpuDrivers.GLVND_ASSET_DIR)?.forEach { name ->
+                if (name == "gbm") {
+                    context.assets.list("${GpuDrivers.GLVND_ASSET_DIR}/gbm")?.forEach { glvnd += "gbm/$it" }
+                } else {
+                    glvnd += name
+                }
+            }
+            GpuDrivers.glvndBundled(glvnd)
+        }.getOrDefault(false)
+
+    init {
+        probeScope.launch { detectHardware() }
+    }
+
+    private suspend fun detectHardware() {
+        try {
+            XclipseHardware.detect()
+            hardwareIdentity = XclipseHardware.identity
+            spec = gpuKind(
+                File("/dev/mali0").exists(),
+                File("/dev/kgsl-3d0").exists(),
+                runCatching { File("/sys/class/kgsl/kgsl-3d0/gpu_model").readText() }.getOrNull(),
+                hasXclipse = hardwareIdentity && xclipseAssetsBundled(),
+            )?.let(GpuDrivers::of)
+            if (!hardwareIdentity) {
+                Log.w(
+                    TAG,
+                    "xclipse hardware identity not confirmed drmVersion=${XclipseHardware.drmVersionOk} " +
+                        "drmDevInfo=${XclipseHardware.drmDevInfoOk} nativeVulkan=${XclipseHardware.nativeVulkanOk}",
+                )
+            }
+            writeXclipseDiagnostic(
+                XclipseHardware.loadError, XclipseHardware.vulkanText, XclipseHardware.vulkanStageText,
+                XclipseHardware.drmText, XclipseHardware.drmStageText,
+                XclipseHardware.drmVersionOk, XclipseHardware.drmDevInfoOk, XclipseHardware.nativeVulkanOk,
+            )
+        } catch (t: Throwable) {
+            Log.w(TAG, "xclipse hardware detection failed", t)
+        } finally {
+            probesDone.complete(Unit)
+        }
+    }
+
+    private fun writeXclipseDiagnostic(
+        loadError: Throwable?,
+        vulkanText: String,
+        vulkanStageText: String,
+        drmText: String,
+        drmStageText: String,
+        drmVersionOk: Boolean,
+        drmDevInfoOk: Boolean,
+        nativeVulkanOk: Boolean,
+    ) {
+        runCatching {
+            val sections = mutableListOf(xclipseIdentityDiagnostic())
+            sections += "hardware-identity=$hardwareIdentity drm-version-identity=$drmVersionOk " +
+                "drm-dev-info-identity=$drmDevInfoOk native-vulkan-identity=$nativeVulkanOk"
+            sections += installedLibraryDiagnostic(
+                "installed-libxclipseprobe",
+                context.applicationInfo.nativeLibraryDir?.let { File(it, "libxclipseprobe.so") },
+            )
+            sections += installedLibraryDiagnostic("system-libvulkan", File("/system/lib64/libvulkan.so"))
+            sections += if (loadError == null) {
+                "vulkan-probe-load=ok"
+            } else {
+                "vulkan-probe-load=error ${loadError.javaClass.simpleName}: ${loadError.message}"
+            }
+            if (loadError == null) {
+                sections += formatProbeSection("vulkan-android", vulkanText, vulkanStageText)
+                sections += formatProbeSection("drm-android", drmText, drmStageText)
+            } else {
+                sections += "vulkan-android:\n$vulkanText"
+                sections += "drm-android:\n$drmText"
+            }
+            val text = sections.joinToString("\n") + "\n"
+            val dest = proot.hostFile("/var/log/omalauncher-xclipse-diagnostic.txt")
+            dest.parentFile?.mkdirs()
+            dest.writeText(text)
+            Log.i(TAG, "xclipse diagnostic written to ${dest.path}")
+        }.onFailure { Log.w(TAG, "xclipse diagnostic failed", it) }
+    }
+
+    private fun formatProbeSection(label: String, text: String, stageText: String): String =
+        "$label:\n$text\n$label-length=${text.length}\n$label-stage:\n$stageText"
+
+    private fun installedLibraryDiagnostic(label: String, file: File?): String {
+        if (file == null) return "$label: path=unavailable"
+        return runCatching {
+            if (!file.isFile) {
+                "$label: path=${file.path} exists=false"
+            } else {
+                "$label: path=${file.path} exists=true length=${file.length()} sha256=${sha256(file)}"
+            }
+        }.getOrElse { "$label: path=${file.path} error=${it.javaClass.simpleName}: ${it.message}" }
+    }
+
+    val supported: Boolean get() = spec != null
 
     val driverLabel: String get() = spec?.label ?: ""
     val isXclipseExperimental: Boolean get() = spec?.kind == GpuKind.XCLIPSE
@@ -43,8 +162,12 @@ class Gpu(
     var wanted by mutableStateOf(prefs.getBoolean(WANTED, false))
         private set
 
-    var zinkWanted by mutableStateOf(prefs.getBoolean(ZINK_WANTED, false))
+    var zinkMode by mutableStateOf(
+        zinkModeFromPrefs(prefs.getString(ZINK_MODE, null), prefs.getBoolean(ZINK_WANTED, false)),
+    )
         private set
+
+    val zinkWanted: Boolean get() = zinkMode != ZinkMode.OFF
 
     var active by mutableStateOf(false)
         private set
@@ -59,6 +182,7 @@ class Gpu(
     private val build get() = Build.FINGERPRINT + " " + System.getProperty("os.version")
 
     suspend fun recheck() {
+        probesDone.await()
         val driver = spec ?: return
         if (!wanted || active || state is JobState.Working) return
         if (!proot.hostFile(driver.driverPath).isFile) return turnOff()
@@ -99,14 +223,14 @@ class Gpu(
         val installed = proot.hostFile(driver.driverPath)
         val current = installed.isFile && installed.length() > 0L
         if (current && prefs.getString(CHECKED_BUILD, null) == build && proot.hostFile(driver.icdPath).isFile) {
-            if (zinkWanted && !zinkStaged()) stageZinkBundle()
+            ensureZinkStaged()
             val ok = run(R.string.linux_job_checking, GpuDrivers.probeScript(driver))
             if (ok) { activate(driver) } else { proot.graphicsEnv = SOFTWARE_ENV; conceal(driver) }
             return
         }
         Log.i(TAG, "xclipse driver missing/stale or system changed, installing/checking again")
         stageXclipseBundle()
-        if (zinkWanted) stageZinkBundle()
+        ensureZinkStaged()
         val script = GpuDrivers.installScript(driver) + " && " + GpuDrivers.probeScript(driver)
         val ok = run(R.string.linux_job_installing, script)
         if (ok) {
@@ -118,6 +242,7 @@ class Gpu(
     }
 
     suspend fun turnOn() {
+        probesDone.await()
         val driver = spec ?: return
         if (state is JobState.Working) return
         prefs.edit { putBoolean(WANTED, true) }
@@ -158,8 +283,24 @@ class Gpu(
     private fun activate(driver: GpuDriver) {
         active = true
         val existingLd = driver.env.firstOrNull { it.startsWith("LD_LIBRARY_PATH=") }?.substringAfter("=")
-        proot.graphicsEnv = driver.env +
-            GpuDrivers.zinkEnv(zinkWanted && driver.kind == GpuKind.XCLIPSE, existingLd)
+        val requested = if (driver.kind == GpuKind.XCLIPSE) zinkMode else ZinkMode.OFF
+        val effective = resolveZinkMode(
+            requested,
+            directStaged = requested != ZinkMode.OFF && zinkStaged(),
+            glvndStaged = requested != ZinkMode.OFF && glvndStaged(),
+        )
+        if (requested == ZinkMode.GLVND && effective == ZinkMode.DIRECT) {
+            Log.w(TAG, "glvnd bundle missing or invalid, falling back to direct v0.2.4")
+        } else if (requested != ZinkMode.OFF && effective == ZinkMode.OFF) {
+            Log.w(TAG, "requested zink bundle missing or invalid, activating without a zink bundle")
+        }
+        proot.graphicsEnv = driver.env + GpuDrivers.zinkModeEnv(effective, existingLd)
+    }
+
+    private fun ensureZinkStaged(): Boolean = when (zinkMode) {
+        ZinkMode.OFF -> true
+        ZinkMode.DIRECT -> if (zinkStaged()) true else stageZinkBundle()
+        ZinkMode.GLVND -> if (glvndStaged()) true else stageGlvndBundle()
     }
 
     fun zinkStaged(): Boolean =
@@ -172,24 +313,63 @@ class Gpu(
                 GpuDrivers.zinkAliasOk(proot.hostFile(GpuDrivers.ZINK_LIB), alias, target)
             }
 
-    suspend fun setZink(on: Boolean): Boolean = withContext(Dispatchers.IO) {
-        if (on) {
-            val driver = spec
-            if (driver?.kind != GpuKind.XCLIPSE || !xclipseIdentity() || !stageZinkBundle()) {
-                Log.w(TAG, "zink runtime not staged (identity/abi/glibc check failed)")
-                return@withContext false
+    fun glvndStaged(): Boolean {
+        if (spec?.kind != GpuKind.XCLIPSE) return false
+        val libDir = proot.hostFile(GpuDrivers.GLVND_LIB)
+        val assetsOk = GpuDrivers.GLVND_ASSETS.all { name ->
+            val file = File(libDir, name)
+            file.isFile && file.length() > 0L && sha256(file) == GpuDrivers.GLVND_ASSET_SHA256[name]
+        }
+        if (!assetsOk) return false
+        val aliasesOk = GpuDrivers.GLVND_ALIASES.all { (alias, target) ->
+            GpuDrivers.zinkAliasOk(libDir, alias, target)
+        }
+        if (!aliasesOk) return false
+        val forbiddenPresent = GpuDrivers.GLVND_FORBIDDEN_LIBS.any { name ->
+            val path = File(libDir, name).toPath()
+            java.nio.file.Files.exists(path, java.nio.file.LinkOption.NOFOLLOW_LINKS)
+        }
+        if (forbiddenPresent) return false
+        val json = runCatching { proot.hostFile(GpuDrivers.GLVND_VENDOR_JSON).readText() }.getOrNull()
+        return json != null && GpuDrivers.glvndVendorJsonOk(json)
+    }
+
+    suspend fun setZink(on: Boolean): Boolean = setZinkMode(if (on) ZinkMode.DIRECT else ZinkMode.OFF)
+
+    suspend fun setZinkMode(mode: ZinkMode): Boolean = withContext(Dispatchers.IO) {
+        probesDone.await()
+        when (mode) {
+            ZinkMode.OFF -> {
+                prefs.edit { putString(ZINK_MODE, mode.name).putBoolean(ZINK_WANTED, false) }
+                zinkMode = ZinkMode.OFF
+                runCatching {
+                    LauncherData.deleteTree(proot.hostFile(GpuDrivers.ZINK_BUNDLE_DIR))
+                    LauncherData.deleteTree(proot.hostFile("${GpuDrivers.ZINK_BUNDLE_DIR}.staging"))
+                    LauncherData.deleteTree(proot.hostFile("${GpuDrivers.ZINK_BUNDLE_DIR}.backup"))
+                    LauncherData.deleteTree(proot.hostFile(GpuDrivers.GLVND_BUNDLE_DIR))
+                    LauncherData.deleteTree(proot.hostFile("${GpuDrivers.GLVND_BUNDLE_DIR}.staging"))
+                    LauncherData.deleteTree(proot.hostFile("${GpuDrivers.GLVND_BUNDLE_DIR}.backup"))
+                }
+                    .onFailure { Log.w(TAG, "zink runtime unstage failed", it) }
             }
-            prefs.edit { putBoolean(ZINK_WANTED, true) }
-            zinkWanted = true
-        } else {
-            prefs.edit { putBoolean(ZINK_WANTED, false) }
-            zinkWanted = false
-            runCatching {
-                LauncherData.deleteTree(proot.hostFile(GpuDrivers.ZINK_BUNDLE_DIR))
-                LauncherData.deleteTree(proot.hostFile("${GpuDrivers.ZINK_BUNDLE_DIR}.staging"))
-                LauncherData.deleteTree(proot.hostFile("${GpuDrivers.ZINK_BUNDLE_DIR}.backup"))
+            ZinkMode.DIRECT -> {
+                val driver = spec
+                if (driver?.kind != GpuKind.XCLIPSE || !hardwareIdentity || !stageZinkBundle()) {
+                    Log.w(TAG, "direct zink runtime not staged (identity/abi/glibc check failed)")
+                    return@withContext false
+                }
+                prefs.edit { putString(ZINK_MODE, mode.name).putBoolean(ZINK_WANTED, true) }
+                zinkMode = ZinkMode.DIRECT
             }
-                .onFailure { Log.w(TAG, "zink runtime unstage failed", it) }
+            ZinkMode.GLVND -> {
+                val driver = spec
+                if (driver?.kind != GpuKind.XCLIPSE || !hardwareIdentity || !glvndAssetsBundled() || !stageGlvndBundle()) {
+                    Log.w(TAG, "glvnd runtime not staged (identity/assets/abi/glibc check failed)")
+                    return@withContext false
+                }
+                prefs.edit { putString(ZINK_MODE, mode.name).putBoolean(ZINK_WANTED, true) }
+                zinkMode = ZinkMode.GLVND
+            }
         }
         if (active) spec?.let(::activate)
         true
@@ -258,6 +438,86 @@ class Gpu(
         runCatching { LauncherData.deleteTree(backupDir) }
             .onFailure { Log.w(TAG, "zink runtime backup cleanup failed", it) }
         return true
+    }
+
+    private fun stageGlvndBundle(): Boolean {
+        if (Build.SUPPORTED_ABIS.none { it.startsWith("arm64") }) {
+            Log.w(TAG, "glvnd runtime requires arm64")
+            return false
+        }
+        val libc = runCatching {
+            proot.hostFile("/lib/libc.so.6").inputStream().use { it.readBytes() }
+        }.getOrNull()
+        if (libc == null || !libc.decodeToString().contains("GLIBC_${GpuDrivers.GLVND_GLIBC_MIN}")) {
+            Log.w(TAG, "glvnd runtime requires glibc >= ${GpuDrivers.GLVND_GLIBC_MIN} in the rootfs")
+            return false
+        }
+        val missingDep = GpuDrivers.GLVND_SYSTEM_DEPS.firstOrNull { !proot.hostFile(it).isFile }
+        if (missingDep != null) {
+            Log.w(TAG, "glvnd runtime requires $missingDep in the rootfs")
+            return false
+        }
+        val bundleDir = proot.hostFile(GpuDrivers.GLVND_BUNDLE_DIR)
+        val stagingDir = proot.hostFile("${GpuDrivers.GLVND_BUNDLE_DIR}.staging")
+        val backupDir = proot.hostFile("${GpuDrivers.GLVND_BUNDLE_DIR}.backup")
+        runCatching {
+            LauncherData.deleteTree(stagingDir)
+            LauncherData.deleteTree(backupDir)
+        }.onFailure { Log.w(TAG, "glvnd runtime staging cleanup failed", it) }
+        val stagingLib = File(stagingDir, "lib")
+        stagingLib.mkdirs()
+        for (name in GpuDrivers.GLVND_ASSETS) {
+            val dest = File(stagingLib, name)
+            dest.parentFile?.mkdirs()
+            val input = try {
+                context.assets.open("${GpuDrivers.GLVND_ASSET_DIR}/$name")
+            } catch (_: FileNotFoundException) {
+                Log.w(TAG, "glvnd runtime asset missing: $name")
+                runCatching { LauncherData.deleteTree(stagingDir) }
+                return false
+            }
+            input.use { src -> dest.outputStream().use { src.copyTo(it) } }
+            if (sha256(dest) != GpuDrivers.GLVND_ASSET_SHA256[name]) {
+                Log.w(TAG, "glvnd runtime asset hash mismatch: $name")
+                runCatching { LauncherData.deleteTree(stagingDir) }
+                return false
+            }
+        }
+        if (GpuDrivers.GLVND_FORBIDDEN_LIBS.any { File(stagingLib, it).exists() }) {
+            Log.w(TAG, "glvnd runtime staging holds a dispatcher library")
+            runCatching { LauncherData.deleteTree(stagingDir) }
+            return false
+        }
+        if (!GpuDrivers.createGlvndAliases(stagingLib)) {
+            Log.w(TAG, "glvnd runtime alias staging failed")
+            runCatching { LauncherData.deleteTree(stagingDir) }
+            return false
+        }
+        val vendorDir = File(stagingDir, "share/glvnd/egl_vendor.d")
+        vendorDir.mkdirs()
+        val vendorFile = File(vendorDir, "50_ruraam.json")
+        vendorFile.writeText(GpuDrivers.glvndVendorJson() + "\n")
+        val vendorText = runCatching { vendorFile.readText() }.getOrNull()
+        if (vendorText == null || !GpuDrivers.glvndVendorJsonOk(vendorText)) {
+            Log.w(TAG, "glvnd runtime vendor manifest staging failed")
+            runCatching { LauncherData.deleteTree(stagingDir) }
+            return false
+        }
+        bundleDir.parentFile?.mkdirs()
+        if (bundleDir.exists() && !bundleDir.renameTo(backupDir)) {
+            Log.w(TAG, "glvnd runtime staging swap failed")
+            runCatching { LauncherData.deleteTree(stagingDir) }
+            return false
+        }
+        if (!stagingDir.renameTo(bundleDir)) {
+            Log.w(TAG, "glvnd runtime staging swap failed")
+            if (backupDir.exists()) backupDir.renameTo(bundleDir)
+            runCatching { LauncherData.deleteTree(stagingDir) }
+            return false
+        }
+        runCatching { LauncherData.deleteTree(backupDir) }
+            .onFailure { Log.w(TAG, "glvnd runtime backup cleanup failed", it) }
+        return glvndStaged()
     }
 
     private fun sha256(file: File): String {
@@ -329,6 +589,7 @@ class Gpu(
         private const val CHECKED_BUILD = "gpu_checked_build"
         private const val DEVICE = "gpu_device"
         private const val ZINK_WANTED = "gpu_zink_wanted"
+        private const val ZINK_MODE = "gpu_zink_mode"
 
         private val DEVICE_NAME = Regex("""deviceName\s*=\s*(.+)""")
     }

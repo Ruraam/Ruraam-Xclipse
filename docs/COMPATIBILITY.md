@@ -49,3 +49,16 @@ Applications that `dlopen("libEGL.so")` / `dlopen("libGLESv2.so")`
 before the versioned names (glmark2) are covered since v0.2.4 by the
 unversioned links staged inside the bundle (`libEGL.so`,
 `libGLESv2.so`); no application-specific handling is needed.
+
+## v0.3.0-glvnd modes and reserves
+
+Validated on the same SM-S926B hardware (vc66): three launcher modes —
+OFF (Vulkan RADV only, GL from the system Mesa), DIRECT (direct Mesa
+EGL bundle) and GLVND (system EGL dispatcher + Mesa vendor bundle) —
+selectable in Linux settings, with per-mode environments verified in
+freshly opened terminals. Presentation reserves (see
+`docs/PRESENTATION-WAYLAND.md`): frame-callback cadence is irregular
+in all backends including software rendering, so visual smoothness is
+**not** claimed as fully validated even though framebuffer rendering
+is verified bit-exact in offscreen/content captures. N64 hardware
+cores, GLX contexts and DMA-BUF transport remain reserves as below.

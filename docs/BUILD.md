@@ -122,6 +122,29 @@ dependencies (`libelf`, `libxcb-*`, `libdisplay-info`, `libudev`, …).
 Then activate per process with `runtime/env.sh` (see
 `docs/ARCHITECTURE.md`). Check `scripts/install/detect-xclipse.sh` first.
 
+## 4a. GLVND vendor variant (v0.3)
+
+The GLVND runtime is a second build of the same Mesa 27.0.0-devel
+lineage, staged beside the direct bundle (pinned hashes in
+`runtime/validated-artifacts.sha256`, `runtime/glvnd-METADATA.txt`):
+
+```sh
+RURAAM_STAGE_MODE=glvnd scripts/install/stage-runtime.sh <glvnd-prefix> [<radv.so>] [<rootfs-prefix>]
+# lays out: <rootfs>/usr/local/share/omalauncher/ruraam-glvnd/lib/libEGL_mesa.so.0 (+ gallium/gbm/gbm)
+#          <rootfs>/usr/local/share/omalauncher/ruraam-glvnd/share/glvnd/egl_vendor.d/50_ruraam.json
+# Activate per process with RURAAM_XCLIPSE_MODE=glvnd (see runtime/env.sh).
+# --remove deletes both bundle trees.
+```
+
+The launcher's native identity probe (`app/src/main/cpp/xclipseprobe.c`
+in the integration files) is an Android NDK component: it is built by
+the app's CMake build (NDK 30, aarch64), not by `scripts/build/`.
+Reconstruction of the full app additionally needs the fetch scripts in
+the source tree (`fetch-proot.sh`, `fetch-ghostty-vt.sh`,
+`fetch-sherpa.sh` with JDK 17) and Temurin 25 for Gradle; the keystore
+is never part of a rebuild here (unsigned builds only, signing happens
+in the maintainer's environment — see the v0.3 freeze inventory).
+
 ## CI
 
 `.github/workflows/ci.yml` runs, on ARM64 runners: shell/python static

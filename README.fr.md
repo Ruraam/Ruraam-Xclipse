@@ -7,7 +7,7 @@ Linux glibc (Arch Linux ARM64) en PRoot dans le lanceur Android OmaLauncher
 — sans root Android, sans Weston, sans X11.
 
 Ce dépôt publie **uniquement la couche graphique** de Ruraam-Xclipse
-v0.2.4-zink (basée sur OmaLauncher 1.20.0 ; proposition amont : PR #525,
+v0.3.0-glvnd (vc66 expérimentale ; proposition amont : PR #525,
 en brouillon, plus le correctif Pacman indépendant PR #524) : correctifs,
 scripts de compilation/installation reconstructibles, sélection du runtime
 par processus, sondes matérielles et résumés de preuves de validation
@@ -23,8 +23,10 @@ ni APK) ni aucune configuration personnelle du lanceur.
 ## Résultats confirmés (validés matériellement)
 
 Validés sur **Samsung Galaxy S24+ (SM-S926B), Exynos 2400 / Xclipse 940
-(`0x144d:0x73a0`)**, Arch Linux ARM64 sous PRoot, rejeu post-installation
-de la baseline v0.2.4 figée. Le développement, les compilations et la
+(`0x144d:0x73a0`)**, Arch Linux ARM64 sous PRoot, sur la build signée vc66 :
+l’activation matérielle est identifiée nativement via DRM/Vulkan (et non
+les fichiers PCI sysfs, absents sur ce device plateforme), et le menu GPU
+avec les modes OFF / DIRECT / GLVND est restauré. Le développement, les compilations et la
 validation matérielle ont été réalisés intégralement sur le smartphone,
 sans PC :
 
@@ -35,6 +37,8 @@ sans PC :
 | OpenGL Desktop | 4.6 Core (GLSL 4.60) | Zink, aucune version forcée |
 | EGL | 1.5 | Mesa EGL/Wayland (Kopper) + correctifs wl_shm |
 | Présentation | Wayland native, transport `wl_shm` | compositeur OmaLauncher, séquences de 120 images rejouées |
+| Modes runtime | OFF / DIRECT / GLVND, par processus | paramètres du lanceur ; envs de nouveaux terminaux vérifiées par mode |
+| Pile vendor GLVND | EGL 1.5, vendor `libEGL_mesa` | dispatcher système + manifeste vendor du bundle (v0.3) |
 
 Les sondes hors écran, texture, cycle de vie et présentation ont passé des
 comparaisons de pixels bit-exactes contre des références CPU indépendantes.
@@ -65,9 +69,16 @@ affirmation générale).
 - **Redimensionnement effectif non validé** (le compositeur a conservé sa
   surface initiale 480×997 face aux demandes 360×640 des sondes) ; le cycle
   destruction/recréation de surface, lui, a été validé.
-- Une anomalie isolée de callback d'image (gate B1) a été observée une fois,
-  **jamais reproduite** ; aucune conclusion n'est avancée dans un sens ni
-  dans l'autre.
+- **La fluidité de présentation n’est pas entièrement validée** : la cadence
+  mesurée des callbacks d’image est irrégulière dans tous les backends, y
+  compris le rendu logiciel (8–14 % d’intervalles ≥25 ms ; Beetle jusqu’à
+  59 ms), la surface Vulkan fait 3× la surface GL, et le compositeur
+  n’expose pas `wp_presentation` — voir
+  [docs/PRESENTATION-WAYLAND.md](docs/PRESENTATION-WAYLAND.md). Le rendu
+  framebuffer est vérifié ; la régularité est un chantier séparé encore ouvert.
+- RetroArch stock de l’image baseline segfaulte toujours en glcore DIRECT
+  (chaînes GPU nulles sur la pile EGL non-GLVND) ; le correctif amont
+  (#20301) est validé dans la nightly du 2026-12-14 — voir `docs/VALIDATION.md`.
 - `libgallium` exige **GLIBC 2.43** (satisfaite, sans marge, par le rootfs
   validé).
 - **Aucune conformité exhaustive revendiquée** : le pilote rapporte
@@ -132,13 +143,16 @@ GPU d'Android.
   graphique minimal proposé en amont, et ce qui en a été délibérément exclu.
 - [Provenance](docs/PROVENANCE.md) — chaîne de la baseline v0.2 figée vers ce
   dépôt et inventaire des contributions.
+- [Présentation Wayland](docs/PRESENTATION-WAYLAND.md) — audit du pacing,
+  des buffers/échelles/damage et feuille de route du chantier présentation.
 
 Sécurité : voir [SECURITY.md](SECURITY.md). Contribution : [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Statut
 
-Publication publique des sources, extraite de la baseline expérimentale
-figée `ruraam-xclipse-v0.2.4-zink` (2026-12-12). Aucun binaire de release
+Publication publique des sources, synchronisée depuis la baseline
+expérimentale vc66 figée (`ruraam-xclipse-v0.3.0-vc66-exp`, 2026-12-14)
+par-dessus la lignée v0.2.4. Aucun binaire de release
 n'est publié depuis ce dépôt ; le mainteneur d'OmaLauncher reste
 responsable de la compilation, de la signature et de la distribution de
 tout APK officiel.

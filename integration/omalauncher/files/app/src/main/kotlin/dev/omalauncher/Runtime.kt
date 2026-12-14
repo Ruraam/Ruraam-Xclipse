@@ -27,6 +27,7 @@ import dev.omalauncher.linux.FILES_COMMAND
 import dev.omalauncher.linux.TERMINAL_COMMAND
 import dev.omalauncher.linux.VOICE_COMMAND
 import dev.omalauncher.linux.Gpu
+import dev.omalauncher.linux.ZinkMode
 import dev.omalauncher.linux.LinuxApp
 import dev.omalauncher.linux.LinuxDns
 import dev.omalauncher.linux.LinuxState
@@ -466,6 +467,11 @@ class Runtime(
     fun setZink(on: Boolean) {
         if (!linux) return
         scope.launch { gpu.setZink(on) }
+    }
+
+    fun setZinkMode(mode: ZinkMode) {
+        if (!linux) return
+        scope.launch { gpu.setZinkMode(mode) }
     }
 
     fun checkUpdates() {

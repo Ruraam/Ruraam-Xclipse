@@ -118,3 +118,17 @@ corresponding source.
       untouched.
 - [ ] Keep `applicationId`, `versionCode/Name` and release signing entirely
       on the maintainer side.
+
+## v0.3.0-glvnd update (experimental — not part of PR #525)
+
+The `files/` integration copies in this tree track the experimental
+vc66 tree (commit `780ba030`, local experimental branch): native
+DRM/Vulkan hardware identification (replacing the sysfs PCI check as
+the activation gate), the hardened RADV `probeScript`, GLVND staging
+and mode selection, and the synthetic-sysfs gating on the native
+identity. **None of the GLVND work is proposed to PR #525 without
+Simon's agreement**, and the v0.2.4 patch file
+(`omalauncher-xclipse-graphics.patch`, public base `f63c5322…`) is
+intentionally unchanged: `scripts/verify-integration-patch.sh` still
+verifies that historical patch. A future rebase of the v0.3
+integration onto PR #525 is a separate, maintainer-reviewed step.

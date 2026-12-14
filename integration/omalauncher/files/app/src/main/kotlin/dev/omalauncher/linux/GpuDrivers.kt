@@ -1,6 +1,11 @@
 package dev.omalauncher.linux
 
 import dev.omalauncher.system.readUpTo
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import java.io.File
 import java.nio.file.Files
 import java.nio.file.LinkOption
@@ -78,23 +83,253 @@ internal val SOFTWARE_ENV = listOf(
     "VK_DRIVER_FILES=$LAVAPIPE_ICD",
 )
 
-internal fun xclipseIdentity(
+internal fun sysfsPciIdentity(
     renderNode: File = File("/dev/dri/renderD128"),
     vendorFile: File = File("/sys/class/drm/renderD128/device/vendor"),
     deviceFile: File = File("/sys/class/drm/renderD128/device/device"),
-    hardware: String? = android.os.Build.HARDWARE,
-    board: String? = android.os.Build.BOARD,
-    socModel: String? = runCatching { android.os.Build.SOC_MODEL }.getOrNull(),
 ): Boolean {
     if (!renderNode.exists()) return false
     val vendor = runCatching { vendorFile.readText().trim().lowercase() }.getOrNull()
     val device = runCatching { deviceFile.readText().trim().lowercase() }.getOrNull()
     // Samsung vendor 0x144d and device 0x73a0 are the real Xclipse 940 identity.
-    if (vendor == "0x144d" && device == "0x73a0") return true
-    // Samsung Exynos 2400 / S926B markers are the fallback when sysfs identity is unreadable.
-    val blob = listOfNotNull(hardware, board, socModel).joinToString(" ").lowercase()
-    val exynos2400 = blob.contains("s5e9945") || blob.contains("exynos2400") || blob.contains("erd9945")
-    return exynos2400 && vendor == null && device == null
+    // Unreadable sysfs never counts as Xclipse.
+    return vendor == "0x144d" && device == "0x73a0"
+}
+
+internal fun sysfsProbeValueText(text: String): String =
+    text.trim().map { ch ->
+        when (ch) {
+            '\n', '\r', '\u0000' -> ' '
+            else -> if (ch.code < 0x20 || ch.code == 0x7f) '.' else ch
+        }
+    }.joinToString("")
+
+internal fun probeSysfsFile(
+    file: File,
+    read: Boolean = true,
+): String {
+    val exists = runCatching { file.exists() }.getOrDefault(false)
+    val readable = runCatching { file.canRead() }.getOrDefault(false)
+    if (!read) {
+        return "${file.path} exists=$exists canRead=$readable status=not-read value=not-read"
+    }
+    if (!exists) {
+        return "${file.path} exists=$exists canRead=$readable status=absent value=error FileNotFoundException: ${file.path}: ENOENT (No such file or directory)"
+    }
+    return runCatching { file.readText() }
+        .fold(
+            onSuccess = { "${file.path} exists=$exists canRead=$readable status=read value=${sysfsProbeValueText(it)}" },
+            onFailure = { "${file.path} exists=$exists canRead=$readable status=read-error value=error ${it.javaClass.simpleName}: ${it.message}" },
+        )
+}
+
+internal fun probeSysfsIdentifier(
+    file: File,
+    expected: String,
+): String {
+    val exists = runCatching { file.exists() }.getOrDefault(false)
+    if (!exists) {
+        return "${file.path} identifier-expected=$expected status=absent value="
+    }
+    return runCatching { file.readText() }
+        .fold(
+            onFailure = { "${file.path} identifier-expected=$expected status=read-error value=error ${it.javaClass.simpleName}: ${it.message}" },
+            onSuccess = { text ->
+                val value = text.trim().lowercase()
+                val status = when {
+                    value.isEmpty() -> "empty"
+                    value == expected.trim().lowercase() -> "match"
+                    else -> "contradictory"
+                }
+                "${file.path} identifier-expected=$expected status=$status value=$value"
+            },
+        )
+}
+
+internal fun parseUeventLines(text: String): List<String> =
+    text.lineSequence().map { it.trimEnd('\r') }.filter { it.isNotEmpty() }.toList()
+
+internal fun sgpuUeventMarkersPresent(lines: Collection<String>): Boolean {
+    val compatible = lines.firstOrNull { it.startsWith("OF_COMPATIBLE_0=") }
+        ?.substringAfter("OF_COMPATIBLE_0=")
+        ?.trim()
+        ?.split(",")
+        ?.map { it.trim() }
+        ?: return false
+    return compatible.isNotEmpty() &&
+        compatible.all { it == "samsung-sgpu" } &&
+        lines.contains("OF_COMPATIBLE_N=1") &&
+        lines.contains("DRIVER=sgpu") &&
+        lines.contains("OF_NAME=sgpu") &&
+        lines.contains("OF_FULLNAME=/sgpu@22200000")
+}
+
+internal fun ueventDiagnosticLines(file: File): List<String> {
+    val exists = runCatching { file.exists() }.getOrDefault(false)
+    if (!exists) {
+        return listOf("${file.path} uevent-status=absent uevent-sgpu-markers-present=false")
+    }
+    return runCatching { file.readText() }
+        .fold(
+            onFailure = {
+                listOf("${file.path} uevent-status=read-error error=${it.javaClass.simpleName}: ${it.message} uevent-sgpu-markers-present=false")
+            },
+            onSuccess = { text ->
+                val lines = parseUeventLines(text)
+                listOf("${file.path} uevent-status=read lines=${lines.size} uevent-sgpu-markers-present=${sgpuUeventMarkersPresent(lines)}") +
+                    lines.map { "${file.path} uevent-line $it" }
+            },
+        )
+}
+
+internal fun xclipseSysfsProbeFiles(
+    vendorFile: File = File("/sys/class/drm/renderD128/device/vendor"),
+    deviceFile: File = File("/sys/class/drm/renderD128/device/device"),
+): List<File> {
+    val files = mutableListOf(vendorFile, deviceFile)
+    runCatching { vendorFile.canonicalFile }.getOrNull()?.let { files += it }
+    runCatching { deviceFile.canonicalFile }.getOrNull()?.let { files += it }
+    files += File("/sys/dev/char/226:128/device/vendor")
+    files += File("/sys/dev/char/226:128/device/device")
+    files += File("/sys/class/drm/renderD128/device/uevent")
+    files += File("/sys/dev/char/226:128/device/uevent")
+    files += File("/sys/class/drm/renderD128/device/modalias")
+    files += File("/sys/class/drm/renderD128/device/of_node/compatible")
+    files += File("/sys/class/drm/renderD128/device/of_node/name")
+    return files.distinctBy { it.path }
+}
+
+internal fun xclipseIdentityDiagnostic(
+    renderNode: File = File("/dev/dri/renderD128"),
+    vendorFile: File = File("/sys/class/drm/renderD128/device/vendor"),
+    deviceFile: File = File("/sys/class/drm/renderD128/device/device"),
+): String {
+    val lines = mutableListOf(probeSysfsFile(renderNode, read = false))
+    lines += xclipseSysfsProbeFiles(vendorFile, deviceFile).map { probeSysfsFile(it) }
+    lines += probeSysfsIdentifier(vendorFile, "0x144d")
+    lines += probeSysfsIdentifier(deviceFile, "0x73a0")
+    lines += ueventDiagnosticLines(File("/sys/class/drm/renderD128/device/uevent"))
+    lines += ueventDiagnosticLines(File("/sys/dev/char/226:128/device/uevent"))
+    lines += "sysfs-pci-identity=${sysfsPciIdentity(renderNode, vendorFile, deviceFile)}"
+    return lines.joinToString("\n")
+}
+
+private fun intToken(line: String, key: String): Int? =
+    Regex("""\b${Regex.escape(key)}=(-?\d+)""").find(line)?.groupValues?.get(1)?.toIntOrNull()
+
+private fun hexToken(line: String, key: String): Int? =
+    Regex("""\b${Regex.escape(key)}=0x([0-9a-fA-F]+)""").find(line)?.groupValues?.get(1)?.toIntOrNull(16)
+
+internal fun drmVersionIdentityOk(text: String): Boolean {
+    val line = text.lineSequence().firstOrNull { it.startsWith("drm-version ") } ?: return false
+    val name = Regex("""\bname=(\S+)""").find(line)?.groupValues?.get(1)
+    return intToken(line, "ioctl-result") == 0 && name == "amdgpu"
+}
+
+internal fun drmDevInfoIdentityOk(text: String): Boolean {
+    val line = text.lineSequence().firstOrNull { it.startsWith("amdgpu-dev-info ") } ?: return false
+    return intToken(line, "ioctl-result") == 0 &&
+        intToken(line, "errno") == 0 &&
+        hexToken(line, "device-id") == 0x73a0 &&
+        hexToken(line, "chip-rev") == 0x2600200
+}
+
+internal fun nativeVulkanIdentityOk(text: String): Boolean =
+    text.lineSequence().filter { it.startsWith("device ") }.any { line ->
+        hexToken(line, "vendorID") == 0x144d && hexToken(line, "deviceID") == 0x2600200
+    }
+
+internal fun xclipseHardwareIdentity(drmText: String, vulkanText: String): Boolean =
+    drmVersionIdentityOk(drmText) && drmDevInfoIdentityOk(drmText) && nativeVulkanIdentityOk(vulkanText)
+
+internal object XclipseHardware {
+    private val mutex = Mutex()
+    private val done = CompletableDeferred<Unit>()
+
+    @Volatile
+    var identity = false
+        private set
+
+    @Volatile
+    var loadError: Throwable? = null
+        private set
+
+    @Volatile
+    var vulkanText = ""
+        private set
+
+    @Volatile
+    var vulkanStageText = ""
+        private set
+
+    @Volatile
+    var drmText = ""
+        private set
+
+    @Volatile
+    var drmStageText = ""
+        private set
+
+    @Volatile
+    var drmVersionOk = false
+        private set
+
+    @Volatile
+    var drmDevInfoOk = false
+        private set
+
+    @Volatile
+    var nativeVulkanOk = false
+        private set
+
+    suspend fun detect(): Boolean {
+        if (done.isCompleted) return identity
+        return mutex.withLock {
+            if (done.isCompleted) return@withLock identity
+            withContext(Dispatchers.IO) { runProbes() }
+            identity
+        }
+    }
+
+    private fun runProbes() {
+        try {
+            loadError = runCatching { System.loadLibrary("xclipseprobe") }.exceptionOrNull()
+            val unavailable = loadError?.let { "unavailable ${it.javaClass.simpleName}: ${it.message}" }
+            vulkanText = unavailable ?: runCatching { XclipseVulkanProbe.probe() }
+                .getOrElse { "unavailable ${it.javaClass.simpleName}: ${it.message}" }
+            vulkanStageText = unavailable ?: runCatching { XclipseVulkanProbe.probeStageInfo() }
+                .getOrElse { "unavailable ${it.javaClass.simpleName}: ${it.message}" }
+            drmText = unavailable ?: runCatching { XclipseVulkanProbe.probeDrm() }
+                .getOrElse { "unavailable ${it.javaClass.simpleName}: ${it.message}" }
+            drmStageText = unavailable ?: runCatching { XclipseVulkanProbe.drmStageInfo() }
+                .getOrElse { "unavailable ${it.javaClass.simpleName}: ${it.message}" }
+            drmVersionOk = drmVersionIdentityOk(drmText)
+            drmDevInfoOk = drmDevInfoIdentityOk(drmText)
+            nativeVulkanOk = nativeVulkanIdentityOk(vulkanText)
+            identity = drmVersionOk && drmDevInfoOk && nativeVulkanOk
+        } finally {
+            done.complete(Unit)
+        }
+    }
+}
+
+enum class ZinkMode { OFF, DIRECT, GLVND }
+
+internal fun zinkModeFromPrefs(stored: String?, legacyWanted: Boolean): ZinkMode = when (stored) {
+    ZinkMode.DIRECT.name -> ZinkMode.DIRECT
+    ZinkMode.GLVND.name -> ZinkMode.GLVND
+    ZinkMode.OFF.name -> ZinkMode.OFF
+    else -> if (legacyWanted) ZinkMode.DIRECT else ZinkMode.OFF
+}
+
+internal fun resolveZinkMode(requested: ZinkMode, directStaged: Boolean, glvndStaged: Boolean): ZinkMode = when (requested) {
+    ZinkMode.OFF -> ZinkMode.OFF
+    ZinkMode.DIRECT -> if (directStaged) ZinkMode.DIRECT else ZinkMode.OFF
+    ZinkMode.GLVND -> when {
+        glvndStaged -> ZinkMode.GLVND
+        directStaged -> ZinkMode.DIRECT
+        else -> ZinkMode.OFF
+    }
 }
 
 internal fun gpuKind(
@@ -124,7 +359,7 @@ internal fun turnipSupports(model: String?): Boolean {
 
 internal object GpuDrivers {
     private val basePackages =
-        listOf("mesa", "vulkan-icd-loader", "vulkan-tools", "mesa-utils", "vulkan-swrast")
+        listOf("mesa", "vulkan-icd-loader", "vulkan-tools", "mesa-utils")
 
     /** Removed on the way out. A previous install wrote Mali's manifest on pacman's path. */
     const val LEGACY_MALI_ICD = "/usr/share/vulkan/icd.d/panfrost_icd.aarch64.json"
@@ -188,6 +423,52 @@ internal object GpuDrivers {
         "/usr/lib/libwayland-client.so.0",
     )
 
+    const val GLVND_BUNDLE_DIR = "/usr/local/share/omalauncher/ruraam-glvnd"
+    const val GLVND_LIB = "$GLVND_BUNDLE_DIR/lib"
+    const val GLVND_GBM_BACKENDS = "$GLVND_LIB/gbm"
+    const val GLVND_VENDOR_JSON = "$GLVND_BUNDLE_DIR/share/glvnd/egl_vendor.d/50_ruraam.json"
+    const val GLVND_GLIBC_MIN = "2.43"
+    const val GLVND_ASSET_DIR = "xclipse-glvnd"
+    val GLVND_ASSETS = listOf(
+        "libEGL_mesa.so.0",
+        "libgallium-27.0.0-devel.so",
+        "libgbm.so.1",
+        "gbm/dri_gbm.so",
+    )
+    val GLVND_ASSET_SHA256 = mapOf(
+        "libEGL_mesa.so.0" to "2ebf3122bfe027da58bc32e750a1927c2078661dd2f5d88cd551a7a8316fcf06",
+        "libgallium-27.0.0-devel.so" to "ad4a429046e5c995be7309cb2872649618762776de4c48bd9e24a631f2cadc6b",
+        "libgbm.so.1" to "9d030e9c9500700a006ff3ac989f9e6f4ca4e1e795c3001871210e4b146f5f3b",
+        "gbm/dri_gbm.so" to "932a99ad80e22158500cde49a25775637e4a46777bf2966fb086d4bd47441a57",
+    )
+    val GLVND_ALIASES = mapOf(
+        "libEGL_mesa.so" to "libEGL_mesa.so.0",
+        "libgbm.so" to "libgbm.so.1",
+    )
+    val GLVND_FORBIDDEN_LIBS = listOf(
+        "libEGL.so",
+        "libEGL.so.1",
+        "libGL.so",
+        "libGL.so.1",
+        "libGLESv2.so",
+        "libGLESv2.so.2",
+    )
+    val GLVND_SYSTEM_DEPS = ZINK_SYSTEM_DEPS + listOf(
+        "/usr/lib/libEGL.so.1",
+        "/usr/lib/libGLESv2.so.2",
+    )
+
+    fun xclipseBundled(zinkAssets: Collection<String>, radvBundled: Boolean): Boolean =
+        radvBundled && ZINK_ASSETS.all { it in zinkAssets }
+
+    fun glvndBundled(glvndAssets: Collection<String>): Boolean =
+        GLVND_ASSETS.all { it in glvndAssets }
+
+    fun glvndVendorJson(): String =
+        """{"file_format_version":"1.0.0","ICD":{"library_path":"$GLVND_LIB/libEGL_mesa.so.0"}}"""
+
+    fun glvndVendorJsonOk(text: String): Boolean = text.trim() == glvndVendorJson()
+
     fun zinkAliasOk(libDir: File, alias: String, target: String): Boolean {
         val link = File(libDir, alias).toPath()
         if (!Files.isSymbolicLink(link)) return false
@@ -197,8 +478,12 @@ internal object GpuDrivers {
         return resolved.isFile && resolved.parentFile?.canonicalFile == libDir.canonicalFile
     }
 
-    fun createZinkAliases(libDir: File): Boolean =
-        ZINK_ALIASES.all { (alias, target) ->
+    fun createZinkAliases(libDir: File): Boolean = createAliases(libDir, ZINK_ALIASES)
+
+    fun createGlvndAliases(libDir: File): Boolean = createAliases(libDir, GLVND_ALIASES)
+
+    fun createAliases(libDir: File, aliases: Map<String, String>): Boolean =
+        aliases.all { (alias, target) ->
             val link = File(libDir, alias)
             runCatching { Files.createSymbolicLink(link.toPath(), File(target).toPath()) }.isSuccess &&
                 zinkAliasOk(libDir, alias, target)
@@ -211,7 +496,8 @@ internal object GpuDrivers {
         if (!enabled) {
             emptyList()
         } else {
-            val kept = existingLdLibraryPath.orEmpty().split(':').map { it.trim() }.filter { it.isNotEmpty() && it != ZINK_LIB }
+            val kept = existingLdLibraryPath.orEmpty().split(':').map { it.trim() }
+                .filter { it.isNotEmpty() && it != ZINK_LIB && it != GLVND_LIB }
             val ld = (listOf(ZINK_LIB) + kept).joinToString(":")
             listOf(
                 "LD_LIBRARY_PATH=$ld",
@@ -221,6 +507,26 @@ internal object GpuDrivers {
                 "RURAAM_EGL_RENDER_NODE=/dev/dri/renderD128",
             )
         }
+
+    fun glvndEnv(existingLdLibraryPath: String? = null): List<String> {
+        val kept = existingLdLibraryPath.orEmpty().split(':').map { it.trim() }
+            .filter { it.isNotEmpty() && it != ZINK_LIB && it != GLVND_LIB && it != "/usr/lib" }
+        val ld = (listOf(GLVND_LIB, "/usr/lib") + kept).joinToString(":")
+        return listOf(
+            "LD_LIBRARY_PATH=$ld",
+            "GBM_BACKENDS_PATH=$GLVND_GBM_BACKENDS",
+            "__EGL_VENDOR_LIBRARY_FILENAMES=$GLVND_VENDOR_JSON",
+            "MESA_LOADER_DRIVER_OVERRIDE=zink",
+            "RURAAM_EGL_WAYLAND_SHM_FIX=1",
+            "RURAAM_EGL_RENDER_NODE=/dev/dri/renderD128",
+        )
+    }
+
+    fun zinkModeEnv(mode: ZinkMode, existingLdLibraryPath: String? = null): List<String> = when (mode) {
+        ZinkMode.OFF -> emptyList()
+        ZinkMode.DIRECT -> zinkEnv(enabled = true, existingLdLibraryPath = existingLdLibraryPath)
+        ZinkMode.GLVND -> glvndEnv(existingLdLibraryPath = existingLdLibraryPath)
+    }
     const val XCLIPSE_SO_SHA256 = "a38bd5478344b37d352d6bf1fc40f00700f9342805ff42f5f1e1e2e9246ed9df"
     /** libEGL_mesa.so after extract. sha256sum follows the symlink. */
     const val MESA_ZINK_LIB_SHA256 = "bf9ea007f4babd55c86cfe87e8fd7b0cfa47e78fc34aa89b72fa60c7b84837e9"
@@ -267,7 +573,7 @@ internal object GpuDrivers {
         kind = GpuKind.XCLIPSE,
         probeId = "DRIVER_ID_MESA_RADV",
         label = "Xclipse 940 (experimental)",
-        packages = basePackages,
+        packages = basePackages + listOf("vulkan-swrast"),
         url = "asset://xclipse/libvulkan_radeon.so",
         payload = DriverPayload.RawLibrary(
             sha256 = "a38bd5478344b37d352d6bf1fc40f00700f9342805ff42f5f1e1e2e9246ed9df",
@@ -339,8 +645,8 @@ internal object GpuDrivers {
         val drmCheck = "{ [ -e /dev/dri/renderD128 ] && [ -r /dev/dri/renderD128 ] || { echo 'DRM: /dev/dri/renderD128 not accessible'; false; }; }"
         val sysfs = if (driver.kind == GpuKind.XCLIPSE) xclipseSysfsSetupScript() + " && " else ""
         val identityCheck = if (driver.kind == GpuKind.XCLIPSE) {
-            " { echo \"\$vk\" | grep -Eq '0x144[Dd]|144[Dd]' || true; } &&" +
-            " { echo \"\$vk\" | grep -Eq 'Xclipse|MAGELLAN|0x73A0|73A0' || { echo 'Vulkan: Xclipse identity not confirmed'; false; }; } &&"
+            " { echo \"\$vk\" | grep -Eq '0x144[Dd]|144[Dd]' || { echo 'Vulkan: Xclipse vendor not confirmed'; false; }; } &&" +
+            " { echo \"\$vk\" | grep -Eq '0x73[Aa]0|73[Aa]0' || { echo 'Vulkan: Xclipse device not confirmed'; false; }; } &&"
         } else ""
         val glCheck = if (driver.kind == GpuKind.XCLIPSE) {
             ""

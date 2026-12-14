@@ -10,6 +10,7 @@ import dev.omalauncher.storage.LauncherData
 import dev.omalauncher.storage.PhoneStorage
 import dev.omalauncher.upgrade.Managed
 import dev.omalauncher.upgrade.Policy
+import kotlinx.coroutines.runBlocking
 import java.io.File
 import kotlin.concurrent.thread
 
@@ -154,7 +155,7 @@ class Proot(
      * No Android sysfs is modified. Only created when the render node belongs to Xclipse.
      */
     private fun prepareXclipseSysfs() {
-        if (!xclipseIdentity()) {
+        if (!runBlocking { XclipseHardware.detect() }) {
             clearXclipseSysfs()
             return
         }

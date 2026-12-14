@@ -22,6 +22,11 @@
 # trusted build that produced the libraries, then verify it against
 # runtime/validated-artifacts.sha256 only when reproducing the v0.2 baseline.
 #
+# RURAAM_STAGE_MODE=glvnd stages the GLVND-vendor bundle instead of the
+# direct bundle (same <zink-prefix> argument then points at a GLVND Mesa
+# build: libEGL_mesa.so.0, libgbm.so.1.0.0, libgallium, gbm/dri_gbm.so).
+# Default (direct) is unchanged from v0.2.x.
+#
 # Layout created under <rootfs-prefix> (same paths as the launcher toggle):
 #   usr/local/share/omalauncher/ruraam-zink/lib/<soname-named zink libs>
 #   usr/local/share/omalauncher/ruraam-zink/lib/libEGL.so -> libEGL.so.1
@@ -49,6 +54,7 @@ libudev.so.1 libSPIRV-Tools.so libstdc++.so.6 libgcc_s.so.1"
 staged_paths() { # rootfs-prefix
     printf '%s\n' \
         "$1/usr/local/share/omalauncher/ruraam-zink" \
+        "$1/usr/local/share/omalauncher/ruraam-glvnd" \
         "$1/usr/local/ruraam-zink" \
         "$1/usr/local/lib64/libvulkan_radeon_xclipse.so" \
         "$1/usr/local/share/vulkan/icd.d/radeon_xclipse_icd.aarch64.json"
@@ -143,6 +149,7 @@ require_deps() { # label deps...
 # shellcheck disable=SC2086  # intentional word splitting of the dependency list
 require_deps "libgallium/libEGL" $ZINK_DEPS
 
+if [ "${RURAAM_STAGE_MODE:-direct}" != "glvnd" ]; then
 DEST_LIB="$ROOTFS/usr/local/share/omalauncher/ruraam-zink/lib"
 mkdir -p "$DEST_LIB/gbm"
 # shellcheck disable=SC2086  # intentional word splitting of the library list
@@ -168,6 +175,37 @@ if [ "$(readlink "$DEST_LIB/libGLESv2.so")" != "libGLESv2.so.2" ] || [ ! -f "$DE
     echo "error: libGLESv2.so alias verification failed" >&2; exit 1
 fi
 echo "staged Zink runtime: $DEST_LIB ($ZINK_STAGED) + libEGL.so/libGLESv2.so aliases"
+fi
+
+if [ "${RURAAM_STAGE_MODE:-direct}" = "glvnd" ]; then
+    GLVND_DEST="$ROOTFS/usr/local/share/omalauncher/ruraam-glvnd/lib"
+    GLVND_LIBS="libEGL_mesa.so.0 libgbm.so.1.0.0"
+    mkdir -p "$GLVND_DEST/gbm"
+    for lib in $GLVND_LIBS; do
+        [ -f "$ZINK_PREFIX/lib/$lib" ] || { echo "error: missing $ZINK_PREFIX/lib/$lib" >&2; exit 1; }
+        check_hash "$ZINK_PREFIX/lib/$lib" "$(manifest_hash "$ZINK_MANIFEST" "$lib")" "$ZINK_MANIFEST" "$lib"
+    done
+    install -m755 "$ZINK_PREFIX/lib/libEGL_mesa.so.0" "$GLVND_DEST/libEGL_mesa.so.0"
+    check_hash "$GALLIUM" "$(manifest_hash "$ZINK_MANIFEST" "$(basename -- "$GALLIUM")")" "$ZINK_MANIFEST" "$(basename -- "$GALLIUM")"
+    install -m755 "$ZINK_PREFIX"/lib/libgallium-*.so "$GLVND_DEST/"
+    install -m755 "$ZINK_PREFIX/lib/libgbm.so.1.0.0" "$GLVND_DEST/libgbm.so.1"
+    if [ -f "$ZINK_PREFIX/lib/gbm/dri_gbm.so" ]; then
+        check_hash "$ZINK_PREFIX/lib/gbm/dri_gbm.so" "$(manifest_hash "$ZINK_MANIFEST" "gbm/dri_gbm.so")" "$ZINK_MANIFEST" "gbm/dri_gbm.so"
+        install -m755 "$ZINK_PREFIX/lib/gbm/dri_gbm.so" "$GLVND_DEST/gbm/dri_gbm.so"
+    fi
+    rm -f "$GLVND_DEST/libEGL_mesa.so" "$GLVND_DEST/libgbm.so"
+    ln -s libEGL_mesa.so.0 "$GLVND_DEST/libEGL_mesa.so"
+    ln -s libgbm.so.1 "$GLVND_DEST/libgbm.so"
+    if [ "$(readlink "$GLVND_DEST/libEGL_mesa.so")" != "libEGL_mesa.so.0" ] || [ ! -f "$GLVND_DEST/libEGL_mesa.so" ]; then
+        echo "error: libEGL_mesa.so alias verification failed" >&2; exit 1
+    fi
+    mkdir -p "$ROOTFS/usr/local/share/omalauncher/ruraam-glvnd/share/glvnd/egl_vendor.d"
+    printf '%s\n' '{"file_format_version":"1.0.0","ICD":{"library_path":"/usr/local/share/omalauncher/ruraam-glvnd/lib/libEGL_mesa.so.0"}}' \
+        > "$ROOTFS/usr/local/share/omalauncher/ruraam-glvnd/share/glvnd/egl_vendor.d/50_ruraam.json"
+    echo "staged GLVND runtime: $GLVND_DEST + vendor manifest (activate with RURAAM_XCLIPSE_MODE=glvnd)"
+elif [ "${RURAAM_STAGE_MODE:-direct}" != "direct" ]; then
+    echo "error: unknown RURAAM_STAGE_MODE '${RURAAM_STAGE_MODE}' (direct|glvnd)" >&2; exit 1
+fi
 
 if [ -n "$RADV_SO" ]; then
     [ -f "$RADV_SO" ] || { echo "error: RADV .so not found: $RADV_SO" >&2; exit 1; }

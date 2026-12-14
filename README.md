@@ -9,7 +9,7 @@ glibc Linux (Arch Linux ARM64) under PRoot inside the OmaLauncher Android
 launcher — without Android root, without Weston, without X11.
 
 This repository publishes the *graphics layer only* of Ruraam-Xclipse
-v0.2.4-zink (OmaLauncher 1.20.0-based; upstream proposal: PR #525, draft,
+v0.3.0-glvnd (vc66 experimental; upstream proposal: PR #525, draft,
 plus the unrelated Pacman fix PR #524): the patches, reconstructible
 build/install scripts, per-process
 runtime selection, hardware probes and validation evidence summaries needed
@@ -25,8 +25,10 @@ personal launcher configuration.
 ## Confirmed results (hardware-validated)
 
 Validated on a **Samsung Galaxy S24+ (SM-S926B), Exynos 2400 / Xclipse 940
-(`0x144d:0x73a0`)**, Arch Linux ARM64 under PRoot, post-installation replay
-of the frozen v0.2.4 baseline. Development, builds and hardware validation
+(`0x144d:0x73a0`)**, Arch Linux ARM64 under PRoot, on the signed vc66 build:
+hardware activation is identified natively over DRM/Vulkan (not sysfs PCI
+files, which this platform device does not expose), and the GPU menu with
+OFF / DIRECT / GLVND modes is restored. Development, builds and hardware validation
 were performed entirely on the smartphone — no PC was involved:
 
 | API | Reported version | Path |
@@ -36,6 +38,8 @@ were performed entirely on the smartphone — no PC was involved:
 | OpenGL Desktop | 4.6 Core (GLSL 4.60) | Zink, no version override forced |
 | EGL | 1.5 | Mesa EGL/Wayland (Kopper) + wl_shm patches |
 | Presentation | native Wayland, `wl_shm` transport | OmaLauncher compositor, then replayed 120-frame sequences |
+| Runtime modes | OFF / DIRECT / GLVND, per-process | launcher settings; fresh-terminal environments verified per mode |
+| GLVND vendor stack | EGL 1.5, `libEGL_mesa` vendor | system dispatcher + bundle vendor manifest (v0.3) |
 
 Offscreen, texture, lifecycle and presentation probes passed with
 bit-exact pixel comparisons against independent CPU references. The
@@ -65,8 +69,15 @@ general claim).
 - **Effective resize was not validated** (the compositor kept its initial
   480×997 surface against the probes' 360×640 requests); surface
   destroy/recreate lifecycle was.
-- One isolated frame-callback anomaly (gate B1) was observed once and
-  **never reproduced**; no conclusion is claimed either way.
+- **Presentation fluidity is not fully validated**: measured frame-callback
+  cadence is irregular in every backend including software rendering
+  (8–14 % of intervals ≥25 ms; Beetle up to 59 ms), the Vulkan surface is
+  3× the GL surface, and the compositor exposes no `wp_presentation` —
+  see [docs/PRESENTATION-WAYLAND.md](docs/PRESENTATION-WAYLAND.md). Framebuffer
+  rendering is verified; smoothness is a separate open workstream.
+- Stock RetroArch in the baseline image still segfaults in DIRECT glcore
+  (null GPU strings on the non-GLVND EGL stack); the upstream fix series
+  (#20301) is validated in the 2026-12-14 nightly — see `docs/VALIDATION.md`.
 - `libgallium` requires **GLIBC 2.43** (satisfied, with zero margin, by the
   validated rootfs).
 - **No exhaustive conformance claim**: the driver reports
@@ -131,13 +142,16 @@ own GPU stack.
   graphics-only diff proposed upstream, and what was deliberately excluded.
 - [Provenance](docs/PROVENANCE.md) — chain from the frozen v0.2 baseline to
   this repository, contribution inventory.
+- [Wayland presentation](docs/PRESENTATION-WAYLAND.md) — pacing audit,
+  buffer/scale/damage findings and the presentation workstream roadmap.
 
 Security: see [SECURITY.md](SECURITY.md). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Status
 
-Public source release, extracted from the frozen experimental baseline
-`ruraam-xclipse-v0.2.4-zink` (2026-12-12). No release binaries are
+Public source release, synced from the frozen experimental vc66 baseline
+(`ruraam-xclipse-v0.3.0-vc66-exp`, 2026-12-14) on top of the v0.2.4 lineage.
+No release binaries are
 published from this repository; the maintainer of OmaLauncher remains
 responsible for building, signing and distributing any official APK.
 

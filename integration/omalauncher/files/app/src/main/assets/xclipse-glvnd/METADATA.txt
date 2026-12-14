@@ -1,0 +1,35 @@
+Ruraam-Xclipse GLVND runtime (experimental v0.3, opt-in, per-process only)
+Source: Mesa f390577db1be8de4f694254f558a8ec6a48ab38e, -Dglvnd=enabled,
+-Dgallium-va=disabled, gallium-drivers=zink, platforms=wayland, llvm disabled,
+same patches as the validated direct v0.2.4 build. RADV is not rebuilt here.
+Validated in validation-phase2-glvnd-20261213 (double build bit-identical,
+Z2/Z3/Z4/P7 hashes identical to the v0.2.4 references).
+Files (SONAME-named copies of the validated build):
+  libEGL_mesa.so.0              sha256 2ebf3122bfe027da58bc32e750a1927c2078661dd2f5d88cd551a7a8316fcf06
+  libgallium-27.0.0-devel.so   sha256 ad4a429046e5c995be7309cb2872649618762776de4c48bd9e24a631f2cadc6b
+  libgbm.so.1                   sha256 9d030e9c9500700a006ff3ac989f9e6f4ca4e1e795c3001871210e4b146f5f3b
+  gbm/dri_gbm.so                sha256 932a99ad80e22158500cde49a25775637e4a46777bf2966fb086d4bd47441a57
+Aliases created at staging time (relative symlinks inside the bundle):
+  libEGL_mesa.so -> libEGL_mesa.so.0
+  libgbm.so -> libgbm.so.1
+This bundle deliberately contains no libEGL.so.1, libGLESv2.so.2 or libGL:
+the system GLVND dispatcher in /usr/lib stays in charge and loads the vendor
+library named by the staged manifest below. Putting disk names of the direct
+v0.2.4 bundle here would shadow that dispatcher.
+Requirements: aarch64, glibc >= 2.43 (libgallium), Xclipse 940 only, and the
+system dispatcher libraries /usr/lib/libEGL.so.1 and /usr/lib/libGLESv2.so.2.
+Staged atomically (temporary sibling directory, SHA-256 of every asset
+verified before the swap) to /usr/local/share/omalauncher/ruraam-glvnd,
+including share/glvnd/egl_vendor.d/50_ruraam.json generated at staging time
+with the absolute production library_path. A missing/invalid manifest or a
+missing library refuses activation; there is no silent fallback.
+Activation (per guest process tree, mode in Linux settings):
+  LD_LIBRARY_PATH=/usr/local/share/omalauncher/ruraam-glvnd/lib:/usr/lib:<kept existing entries, both bundle libs removed>
+  __EGL_VENDOR_LIBRARY_FILENAMES=/usr/local/share/omalauncher/ruraam-glvnd/share/glvnd/egl_vendor.d/50_ruraam.json
+  GBM_BACKENDS_PATH=/usr/local/share/omalauncher/ruraam-glvnd/lib/gbm
+  MESA_LOADER_DRIVER_OVERRIDE=zink
+  RURAAM_EGL_WAYLAND_SHM_FIX=1
+  RURAAM_EGL_RENDER_NODE=/dev/dri/renderD128
+The /usr/lib entry right after the bundle lib keeps the system dispatcher
+ahead of any stale RUNPATH a third-party binary may carry. System Mesa in
+/usr/lib is never replaced. Rollback: select the direct v0.2.4 mode, or off.

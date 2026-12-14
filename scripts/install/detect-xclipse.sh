@@ -4,9 +4,13 @@
 # via PCI sysfs ids, or via the equivalent uevent compatible where a
 # PRoot guest does not expose /sys/class/drm (see below).
 #
-# This mirrors the launcher's xclipseIdentity() checks that are reachable
-# from Linux (sysfs vendor/device). The Board/SOC fallbacks used inside
-# Android (Build.HARDWARE etc.) are not available here by design.
+# This mirrors the guest-visible signals only. The definitive launcher
+# identification (v0.3) is the native DRM/Vulkan probe in Android
+# (DRM_IOCTL_VERSION name "amdgpu" + AMDGPU_INFO_DEV_INFO device_id
+# 0x73a0 / chip_rev 0x2600200, corroborated by native Vulkan vendor
+# 0x144d / device 0x2600200 — see docs/ARCHITECTURE.md). The uevent
+# branch below reads the guest-visible fixture and is corroboration
+# for staging/manual use, not hardware proof by itself.
 #
 # Overrides: RENDER_NODE (default /dev/dri/renderD128)
 #            SYSFS_ROOT   (default /sys, for fixture testing)
@@ -32,17 +36,44 @@ if [ "$(lower "$vendor")" = "0x144d" ] && [ "$(lower "$device")" = "0x73a0" ]; t
     exit 0
 fi
 
-# Fallback for PRoot guests whose sysfs does not expose /sys/class/drm:
-# in the validated launcher guest the DRM device appears through the
-# synthesized /sys/dev/char/226:128/device/uevent, carrying the
-# device-tree compatible. This is the same signal the in-guest probes
-# verify before touching the GPU.
+# Corroboration for PRoot guests whose sysfs does not expose
+# /sys/class/drm: the validated launcher guest carries the device-tree
+# compatible in /sys/dev/char/226:128/device/uevent. DT compatibles are
+# a comma-separated string list: every token must be exactly
+# "samsung-sgpu" (the real node lists it twice), with
+# OF_COMPATIBLE_N=1. The guest-visible fixture alone is not hardware
+# proof — identity must come from the DRM/Vulkan probe in Android.
 UEVENT="$SYSFS/dev/char/226:128/device/uevent"
+if [ -r "$UEVENT" ] \
+    && grep -qx 'DRIVER=sgpu' "$UEVENT" \
+    && grep -qx 'OF_NAME=sgpu' "$UEVENT" \
+    && grep -qx 'OF_FULLNAME=/sgpu@22200000' "$UEVENT" \
+    && grep -qx 'OF_COMPATIBLE_N=1' "$UEVENT"; then
+    compat=$(grep '^OF_COMPATIBLE_0=' "$UEVENT" | head -n 1 | cut -d '=' -f 2-)
+    _oldIFS=$IFS
+    IFS=,
+    set -- $compat
+    IFS=$_oldIFS
+    _all_sgpu=1
+    [ "$#" -gt 0 ] || _all_sgpu=0
+    for _tok in "$@"; do
+        [ "$_tok" = "samsung-sgpu" ] || _all_sgpu=0
+    done
+    if [ "$_all_sgpu" = "1" ]; then
+        echo "detect-xclipse: Xclipse 940 guest-visible uevent tokens match on $NODE (corroboration only; definitive ID is the native DRM/Vulkan probe)"
+        exit 0
+    fi
+fi
+
+# Launcher synthetic fixture (guest staging aid only, never hardware
+# proof): the validated guest carries OF_FULLNAME=/sgpu with the
+# synthetic compatible created by the launcher for Mesa/libdrm
+# discovery. Accept it for manual staging flows, clearly labelled.
 if [ -r "$UEVENT" ] \
     && grep -qx 'OF_COMPATIBLE_0=samsung,xclipse-940' "$UEVENT" \
     && grep -qx 'OF_FULLNAME=/sgpu' "$UEVENT"; then
-    echo "detect-xclipse: Xclipse 940 confirmed on $NODE (uevent compatible; PCI ids not exposed in this sysfs)"
+    echo "detect-xclipse: launcher synthetic fixture present on $NODE (staging corroboration only, NOT hardware proof; definitive ID is the native DRM/Vulkan probe)"
     exit 0
 fi
 
-fail "vendor '${vendor:-}' != 0x144d or device '${device:-}' != 0x73a0, and no xclipse-940 uevent compatible"
+fail "vendor '${vendor:-}' != 0x144d or device '${device:-}' != 0x73a0, and no exact samsung-sgpu uevent tokens"

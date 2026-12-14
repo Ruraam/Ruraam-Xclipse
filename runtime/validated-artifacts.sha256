@@ -8,3 +8,9 @@ c75075cae8ed8b90e28707c1ca3440d75aeac51b5e5e44ea8c2f91878295196b  libGLESv2.so.2
 83fe1f08073eb13dece884dac97c93758dbdbd0fe7173e09bde055ffec1d7060  libgbm.so.1.0.0
 41c81b48f9afdfe5b1e7554700b66205212e0029a48e728c93d9b581906cd3ba  gbm/dri_gbm.so
 7698ff3232227f3478ccfb5ae1414e09d16c9df68a697277f47d7a24577cc647  radeon_xclipse_icd.aarch64.json (installed)
+# v0.3.0-glvnd validated additions (same Mesa 27.0.0-devel lineage, GLVND vendor stack;
+# binaries not in this repository — verify a rebuild against these pins):
+2ebf3122bfe027da58bc32e750a1927c2078661dd2f5d88cd551a7a8316fcf06  libEGL_mesa.so.0
+ad4a429046e5c995be7309cb2872649618762776de4c48bd9e24a631f2cadc6b  libgallium-27.0.0-devel.so (GLVND bundle)
+9d030e9c9500700a006ff3ac989f9e6f4ca4e1e795c3001871210e4b146f5f3b  libgbm.so.1.0.0 (GLVND bundle)
+932a99ad80e22158500cde49a25775637e4a46777bf2966fb086d4bd47441a57  gbm/dri_gbm.so (GLVND bundle)
