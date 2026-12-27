@@ -1,0 +1,7 @@
+5556a0b4bb0bd6362db3467f68418017f450f42c HEAD
+5556a0b4bb0bd6362db3467f68418017f450f42c refs/heads/pr1-pacman-copy-fix
+
+=== verify ===
+
+STDERR:
+error: need a repository to verify a bundle

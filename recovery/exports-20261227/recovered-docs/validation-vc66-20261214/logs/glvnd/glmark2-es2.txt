@@ -1,0 +1,17 @@
+MESA-EGL: warning: ruraam wl_shm fallback: opened validated Xclipse render node /dev/dri/renderD128 (amdgpu 0x144d:0x73a0)
+amdgpu: DRM version is 3.42.0 (< 3.59); continuing.
+=======================================================
+    glmark2 2023.01
+=======================================================
+    OpenGL Information
+    GL_VENDOR:      Mesa
+    GL_RENDERER:    zink Vulkan 1.4(AMD Radeon Graphics (RADV MAGELLAN CARL) (MESA_RADV))
+    GL_VERSION:     OpenGL ES 3.2 Mesa 27.0.0-devel (git-f390577db1)
+    Surface Config: buf=32 r=8 g=8 b=8 a=8 depth=32 stencil=0 samples=0
+    Surface Size:   480x600 windowed
+=======================================================
+[terrain] duration=2: FPS: 74 FrameTime: 13.565 ms
+[build] duration=2: FPS: 202 FrameTime: 4.961 ms
+=======================================================
+                                  glmark2 Score: 137 
+=======================================================

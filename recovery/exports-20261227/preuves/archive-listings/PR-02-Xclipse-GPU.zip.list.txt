@@ -1,0 +1,56 @@
+Archive:  /root/work/xclipse-recovery-20261227/_tmp_hash/PR-02-Xclipse-GPU.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+     4955  2026-12-12 17:35   PR-02-Xclipse-GPU/BUILD.md
+     1886  2026-12-12 17:35   PR-02-Xclipse-GPU/COMPATIBILITY.md
+     3973  2026-12-12 18:22   PR-02-Xclipse-GPU/INTEGRATION.md
+     2623  2026-12-12 17:35   PR-02-Xclipse-GPU/KNOWN-LIMITATIONS.md
+     6561  2026-12-12 17:35   PR-02-Xclipse-GPU/PR-DESCRIPTION.md
+       79  2026-12-12 17:35   PR-02-Xclipse-GPU/PR-TITLE.txt
+     3324  2026-12-12 17:36   PR-02-Xclipse-GPU/README.md
+     5571  2026-12-12 18:23   PR-02-Xclipse-GPU/SHA256SUMS
+     3216  2026-12-12 17:35   PR-02-Xclipse-GPU/TEST-REPORT.md
+     2702  2026-12-12 17:35   PR-02-Xclipse-GPU/THIRD_PARTY_NOTICES.md
+     1410  2026-12-12 17:34   PR-02-Xclipse-GPU/build-scripts/build-mesa-zink.sh
+     1289  2026-12-12 17:34   PR-02-Xclipse-GPU/build-scripts/build-radv-xclipse.sh
+     2386  2026-12-12 17:35   PR-02-Xclipse-GPU/evidence/hardware-summary.txt
+     1148  2026-12-10 16:38   PR-02-Xclipse-GPU/licenses/MESA-RADV-XCLIPSE-LICENSE.txt
+    18884  2026-12-10 16:44   PR-02-Xclipse-GPU/licenses/RADV-XCLIPSE-NOTICE.txt
+     7412  2026-12-12 16:11   PR-02-Xclipse-GPU/mesa-patches/0001-egl-wayland-wl-shm-render-node-fallback.patch
+     2210  2026-12-12 16:11   PR-02-Xclipse-GPU/mesa-patches/0001-wsi-drm-no-implicit-sync-for-cpu-shm.recount-fixed.patch
+    10007  2026-12-12 16:11   PR-02-Xclipse-GPU/mesa-patches/0005-wlshmfix-plus-config-fix-functional.patch
+379499912  2026-12-12 18:22   PR-02-Xclipse-GPU/pr2-xclipse-gpu.bundle
+     2210  2026-12-12 17:15   PR-02-Xclipse-GPU/sources/app/src/main/assets/xclipse/0001-wsi-drm-no-implicit-sync-for-cpu-shm.patch
+     1816  2026-12-12 17:15   PR-02-Xclipse-GPU/sources/app/src/main/assets/xclipse/MESA-LICENSE.rst
+      752  2026-12-12 17:15   PR-02-Xclipse-GPU/sources/app/src/main/assets/xclipse/METADATA.txt
+       86  2026-12-12 17:15   PR-02-Xclipse-GPU/sources/app/src/main/assets/xclipse/SHA256SUMS
+     1717  2026-12-12 17:15   PR-02-Xclipse-GPU/sources/app/src/main/assets/xclipse-zink/METADATA.txt
+    28425  2026-12-12 17:15   PR-02-Xclipse-GPU/sources/app/src/main/kotlin/dev/omalauncher/Runtime.kt
+    13145  2026-12-12 17:15   PR-02-Xclipse-GPU/sources/app/src/main/kotlin/dev/omalauncher/linux/Gpu.kt
+    20753  2026-12-12 17:15   PR-02-Xclipse-GPU/sources/app/src/main/kotlin/dev/omalauncher/linux/GpuDrivers.kt
+    16286  2026-12-12 17:15   PR-02-Xclipse-GPU/sources/app/src/main/kotlin/dev/omalauncher/linux/Proot.kt
+     6199  2026-12-12 17:15   PR-02-Xclipse-GPU/sources/app/src/main/kotlin/dev/omalauncher/linux/Shell.kt
+    14659  2026-12-12 17:15   PR-02-Xclipse-GPU/sources/app/src/main/kotlin/dev/omalauncher/ui/settings/LinuxScreen.kt
+    21484  2026-12-12 17:15   PR-02-Xclipse-GPU/sources/app/src/main/res/values/strings_linux.xml
+    26544  2026-12-12 17:15   PR-02-Xclipse-GPU/sources/app/src/main/res/values-ar/strings_linux.xml
+    18044  2026-12-12 18:21   PR-02-Xclipse-GPU/sources/app/src/main/res/values-b+zh+Hant/strings_linux.xml
+    19028  2026-12-12 17:15   PR-02-Xclipse-GPU/sources/app/src/main/res/values-de/strings_linux.xml
+    19597  2026-12-12 17:15   PR-02-Xclipse-GPU/sources/app/src/main/res/values-es/strings_linux.xml
+    27616  2026-12-12 17:15   PR-02-Xclipse-GPU/sources/app/src/main/res/values-fa/strings_linux.xml
+    19841  2026-12-12 17:15   PR-02-Xclipse-GPU/sources/app/src/main/res/values-fr/strings_linux.xml
+    18231  2026-12-12 17:15   PR-02-Xclipse-GPU/sources/app/src/main/res/values-in/strings_linux.xml
+    19370  2026-12-12 17:15   PR-02-Xclipse-GPU/sources/app/src/main/res/values-it/strings_linux.xml
+    21585  2026-12-12 17:15   PR-02-Xclipse-GPU/sources/app/src/main/res/values-ja/strings_linux.xml
+    23733  2026-12-12 17:15   PR-02-Xclipse-GPU/sources/app/src/main/res/values-ko/strings_linux.xml
+    23204  2026-12-12 17:15   PR-02-Xclipse-GPU/sources/app/src/main/res/values-pl/strings_linux.xml
+    19457  2026-12-12 17:15   PR-02-Xclipse-GPU/sources/app/src/main/res/values-pt/strings_linux.xml
+    24894  2026-12-12 17:15   PR-02-Xclipse-GPU/sources/app/src/main/res/values-ru/strings_linux.xml
+    18954  2026-12-12 17:15   PR-02-Xclipse-GPU/sources/app/src/main/res/values-tr/strings_linux.xml
+    24620  2026-12-12 17:15   PR-02-Xclipse-GPU/sources/app/src/main/res/values-uk/strings_linux.xml
+    21066  2026-12-12 17:15   PR-02-Xclipse-GPU/sources/app/src/main/res/values-vi/strings_linux.xml
+    17883  2026-12-12 17:15   PR-02-Xclipse-GPU/sources/app/src/main/res/values-zh/strings_linux.xml
+    14186  2026-12-12 17:15   PR-02-Xclipse-GPU/sources/app/src/test/kotlin/dev/omalauncher/linux/GpuTest.kt
+      537  2026-12-12 17:15   PR-02-Xclipse-GPU/sources/app/src/test/kotlin/dev/omalauncher/linux/ShellTest.kt
+    72078  2026-12-12 18:22   PR-02-Xclipse-GPU/xclipse-gpu.patch
+---------                     -------
+380157548                     51 files

@@ -1,0 +1,142 @@
+== date ==
+2026-12-11T11:34:42+01:00
+{"version":"1.19.0-xclipse-exp","versionCode":55,"commands":["location","calendar","airpods","battery","notify","share","folders","ls","get","put","pick","devices","version"]}
+== archive 01 ==
+== archive 02 ==
+== archive 03 ==
+== git bundle v0.1.1 ==
+== inventaire linux ==
+== controles ==
+--- /root/backup-v011-pre-2026-12-11/01-workspace-sources-rapports.tar.zst
+-rw------- 1 root root 1.2G Dec 11 11:34 /root/backup-v011-pre-2026-12-11/01-workspace-sources-rapports.tar.zst
+/root/backup-v011-pre-2026-12-11/01-workspace-sources-rapports.tar.zst: 1553500160 bytes 
+zstd -t OK
+--- /root/backup-v011-pre-2026-12-11/02-toolchain-arm64.tar.zst
+-rw------- 1 root root 2.0G Dec 11 11:35 /root/backup-v011-pre-2026-12-11/02-toolchain-arm64.tar.zst
+/root/backup-v011-pre-2026-12-11/02-toolchain-arm64.tar.zst: 5073039360 bytes 
+zstd -t OK
+--- /root/backup-v011-pre-2026-12-11/03-config-omalauncher.tar.zst
+-rw------- 1 root root 260K Dec 11 11:35 /root/backup-v011-pre-2026-12-11/03-config-omalauncher.tar.zst
+/root/backup-v011-pre-2026-12-11/03-config-omalauncher.tar.zst: 983040 bytes 
+zstd -t OK
+== termine archives/inventaires ==
+/root/backup-v011-pre-2026-12-11:
+total 3.1G
+-rw------- 1 root root 1.2G Dec 11 11:34 01-workspace-sources-rapports.tar.zst
+-rw------- 1 root root 2.0G Dec 11 11:35 02-toolchain-arm64.tar.zst
+-rw------- 1 root root 260K Dec 11 11:35 03-config-omalauncher.tar.zst
+drwx------ 2 root root 3.4K Dec 11 11:35 04-linux-env
+drwx------ 5 root root 3.4K Dec 11 07:36 config-omalauncher-raw
+drwx------ 2 root root 3.4K Dec 11 11:35 git-bundles
+-rw------- 1 root root 1.2K Dec 11 11:35 make-backup.log
+-rwx------ 1 root root 7.8K Dec 11 11:34 make-backup.sh
+
+/root/backup-v011-pre-2026-12-11/04-linux-env:
+total 56K
+-rw------- 1 root root 5.6K Dec 11 07:36 AGENTS.md.home
+-rw------- 1 root root  304 Dec 11 11:35 archive-tars.txt
+-rw------- 1 root root  201 Dec 11 07:36 bashrc
+-rw------- 1 root root  862 Dec 11 11:35 disk-and-apk.txt
+-rw------- 1 root root  455 Dec 11 11:35 env-var-names.txt
+-rw------- 1 root root  12K Dec 11 11:35 git-inventory.txt
+-rw------- 1 root root   58 Dec 11 07:36 mise-config.toml
+-rw------- 1 root root  380 Dec 11 11:35 mise.txt
+-rw------- 1 root root   12 Dec 11 11:35 pacman-Q.txt
+-rw------- 1 root root 1.6K Dec 11 11:35 system.txt
+-rw------- 1 root root  806 Dec 11 11:35 tools-versions.txt
+
+/root/backup-v011-pre-2026-12-11/config-omalauncher-raw:
+total 23K
+-rw------- 1 root root 5.4K Dec 11 07:36 AGENTS.md
+-rw------- 1 root root    9 Dec 11 07:36 agent
+drwx------ 2 root root 3.4K Dec 11 07:33 home
+drwx------ 2 root root 3.4K Dec 11 07:33 style
+drwx------ 7 root root 3.4K Dec 11 07:33 widgets
+
+/root/backup-v011-pre-2026-12-11/config-omalauncher-raw/home:
+total 4.0K
+-rw------- 1 root root 1.4K Dec 11 07:33 layout.toml
+
+/root/backup-v011-pre-2026-12-11/config-omalauncher-raw/style:
+total 12K
+-rw------- 1 root root 7.4K Dec 11 07:33 defaults.toml
+-rw------- 1 root root  238 Dec 11 07:33 style.toml
+
+/root/backup-v011-pre-2026-12-11/config-omalauncher-raw/widgets:
+total 251K
+-rw------- 1 root root  73K Dec 11 07:33 10-today.owl
+-rw------- 1 root root  39K Dec 11 07:33 20-fetch.owl
+-rw------- 1 root root  205 Dec 11 07:33 45-terminal.owl
+-rw------- 1 root root  19K Dec 11 07:33 50-koi.owl
+-rw------- 1 root root  18K Dec 11 07:33 60-owl.owl
+-rw------- 1 root root  17K Dec 11 07:33 README.md
+-rw------- 1 root root  17K Dec 11 07:33 controls.owl
+drwx------ 2 root root 3.4K Dec 11 07:33 docs
+-rw------- 1 root root  27K Dec 11 07:33 drawer.owl
+drwx------ 2 root root 3.4K Dec 11 07:33 examples
+-rw------- 1 root root 7.7K Dec 11 07:33 keybar.owl
+-rw------- 1 root root 7.6K Dec 11 07:33 strip.owl
+
+/root/backup-v011-pre-2026-12-11/config-omalauncher-raw/widgets/docs:
+total 196K
+-rw------- 1 root root  25K Dec 11 07:33 android.md
+-rw------- 1 root root 7.5K Dec 11 07:33 apps.md
+-rw------- 1 root root 4.2K Dec 11 07:33 browser.md
+-rw------- 1 root root  17K Dec 11 07:33 declarations.md
+-rw------- 1 root root  11K Dec 11 07:33 drawing.md
+-rw------- 1 root root 8.6K Dec 11 07:33 expressions.md
+-rw------- 1 root root 5.9K Dec 11 07:33 faces.md
+-rw------- 1 root root  30K Dec 11 07:33 handlers.md
+-rw------- 1 root root 4.7K Dec 11 07:33 home.md
+-rw------- 1 root root 3.6K Dec 11 07:33 keybar.md
+-rw------- 1 root root  21K Dec 11 07:33 nodes.md
+-rw------- 1 root root 4.8K Dec 11 07:33 panels.md
+-rw------- 1 root root 1.8K Dec 11 07:33 screens.md
+-rw------- 1 root root 2.6K Dec 11 07:33 sharing.md
+-rw------- 1 root root 4.2K Dec 11 07:33 strip.md
+-rw------- 1 root root 5.3K Dec 11 07:33 versions.md
+
+/root/backup-v011-pre-2026-12-11/config-omalauncher-raw/widgets/examples:
+total 548K
+-rw------- 1 root root  12K Dec 11 07:33 00-start.owl
+-rw------- 1 root root 5.3K Dec 11 07:33 01-minimal.owl
+-rw------- 1 root root  18K Dec 11 07:33 02-pixel.owl
+-rw------- 1 root root  16K Dec 11 07:33 03-matrix.owl
+-rw------- 1 root root  526 Dec 11 07:33 10-clock.owl
+-rw------- 1 root root  770 Dec 11 07:33 20-system.owl
+-rw------- 1 root root  465 Dec 11 07:33 30-disk.owl
+-rw------- 1 root root  501 Dec 11 07:33 40-battery.owl
+-rw------- 1 root root 1.4K Dec 11 07:33 46-browser.owl
+-rw------- 1 root root 1.3K Dec 11 07:33 47-lock.owl
+-rw------- 1 root root  498 Dec 11 07:33 50-weather.owl
+-rw------- 1 root root  585 Dec 11 07:33 60-agents.owl
+-rw------- 1 root root 3.5K Dec 11 07:33 65-ai-bar.owl
+-rw------- 1 root root  835 Dec 11 07:33 70-processes.owl
+-rw------- 1 root root 1.1K Dec 11 07:33 75-live-price.owl
+-rw------- 1 root root  570 Dec 11 07:33 80-system-info.owl
+-rw------- 1 root root 1.2K Dec 11 07:33 85-quick.owl
+-rw------- 1 root root 3.2K Dec 11 07:33 86-whats-new.owl
+-rw------- 1 root root 3.7K Dec 11 07:33 87-breathe.owl
+-rw------- 1 root root  720 Dec 11 07:33 88-notes.owl
+-rw------- 1 root root 4.0K Dec 11 07:33 89-lava.owl
+-rw------- 1 root root 1012 Dec 11 07:33 90-analog-clock.owl
+-rw------- 1 root root 1.4K Dec 11 07:33 91-focus.owl
+-rw------- 1 root root  903 Dec 11 07:33 92-aurora.owl
+-rw------- 1 root root  793 Dec 11 07:33 93-latency.owl
+-rw------- 1 root root 1.9K Dec 11 07:33 94-scripts.owl
+-rw------- 1 root root 1.1K Dec 11 07:33 95-updates.owl
+-rw------- 1 root root 2.6K Dec 11 07:33 96-ai-usage.owl
+-rw------- 1 root root 7.3K Dec 11 07:33 97-now-playing.owl
+-rw------- 1 root root 1.8K Dec 11 07:33 98-notifications.owl
+-rw------- 1 root root  759 Dec 11 07:33 99-volume.owl
+-rw------- 1 root root  17K Dec 11 07:33 airpods.owl
+-rw------- 1 root root 1.9K Dec 11 07:33 calendar.owl
+-rw------- 1 root root 8.8K Dec 11 07:33 canyon-run.owl
+-rw------- 1 root root 3.2K Dec 11 07:33 github-inbox.owl
+-rw------- 1 root root 2.4K Dec 11 07:33 keybar-commands.owl
+-rw------- 1 root root 3.4K Dec 11 07:33 keybar-gamepad.owl
+-rw------- 1 root root 3.3K Dec 11 07:33 keybar-layers.owl
+-rw------- 1 root root 2.3K Dec 11 07:33 keybar-vim.owl
+-rw------- 1 root root 3.1K Dec 11 07:33 messages.owl
+-rw------- 1 root root 3.5K Dec 11 07:33 ntfy.owl
+-rw------- 1 root root  35K Dec 11 07:33 phone.owl

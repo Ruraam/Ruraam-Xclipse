@@ -1,0 +1,36 @@
+# du workspace (inventaire, avant sauvegarde)
+9.5G	/root/Ruraam-Xclipse-dev
+# df
+Filesystem           Size  Used Avail Use% Mounted on
+/dev/block/dm-63     463G  308G  156G  67% /
+/storage/emulated/0  463G  308G  156G  67% /sdcard
+# repertoire releases v0.1.1
+total 61208
+-rw------- 1 root root 62603330 Dec 11 11:11 Ruraam-Xclipse-v0.1.1-vulkan-unsigned.apk
+-rw------- 1 root root      108 Dec 11 11:11 SHA256SUMS
+290cbb292a5b71fee76d30b85c17c82756e02fe36bd20103445e0dc01e90a557  Ruraam-Xclipse-v0.1.1-vulkan-unsigned.apk
+# APK kit partage (controle)
+290cbb292a5b71fee76d30b85c17c82756e02fe36bd20103445e0dc01e90a557  /sdcard/Download/Ruraam-Xclipse/v0.1.1-vulkan/Ruraam-Xclipse-v0.1.1-vulkan-unsigned.apk
+290cbb292a5b71fee76d30b85c17c82756e02fe36bd20103445e0dc01e90a557  /root/Ruraam-Xclipse-dev/releases/v0.1.1-vulkan/Ruraam-Xclipse-v0.1.1-vulkan-unsigned.apk
+# du detail workspace
+7.2G	/root/Ruraam-Xclipse-dev/.tools
+1.7G	/root/Ruraam-Xclipse-dev/.work
+549M	/root/Ruraam-Xclipse-dev/v0.1.0-vulkan
+60M	/root/Ruraam-Xclipse-dev/releases
+119M	/root/Ruraam-Xclipse-dev/.venv-dev
+223K	/root/Ruraam-Xclipse-dev/docs-dev
+170K	/root/Ruraam-Xclipse-dev/toolchain-recovery
+# du .tools detail
+3.5K	/root/Ruraam-Xclipse-dev/.tools/arch-pkgs
+4.0K	/root/Ruraam-Xclipse-dev/.tools/env.sh
+7.5K	/root/Ruraam-Xclipse-dev/.tools/gradle-init
+16K	/root/Ruraam-Xclipse-dev/.tools/adapted-scripts
+264K	/root/Ruraam-Xclipse-dev/.tools/bin
+840K	/root/Ruraam-Xclipse-dev/.tools/home-isolated
+8.4M	/root/Ruraam-Xclipse-dev/.tools/aapt2-9.5.3-linux_arm64
+177M	/root/Ruraam-Xclipse-dev/.tools/pacman-cache
+311M	/root/Ruraam-Xclipse-dev/.tools/downloads
+437M	/root/Ruraam-Xclipse-dev/.tools/jdk
+923M	/root/Ruraam-Xclipse-dev/.tools/arch
+2.2G	/root/Ruraam-Xclipse-dev/.tools/gradle-home
+3.2G	/root/Ruraam-Xclipse-dev/.tools/android-sdk

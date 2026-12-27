@@ -1,0 +1,74 @@
+[WARN] [GameMode] GameMode cannot be enabled on this system ("dlopen failed - libgamemode.so: cannot open shared object file: No such file or directory.") https://github.com/FeralInteractive/gamemode needs to be installed.
+[WARN] [Config] GameMode unsupported - disabling...
+[INFO] RetroArch 1.22.2 (Git 69a4f0ea1e)
+[INFO] === Build =======================================
+[INFO] Capabilities: ASIMD 
+[INFO] Version: 1.22.2
+[INFO] Git: 69a4f0ea1e
+[INFO] Built: Nov 11 2026
+[INFO] =================================================
+[ERROR] Couldn't find any video driver named "glcore"
+[INFO] Available video drivers are:
+[INFO] 	vulkan
+[INFO] 	gl
+[INFO] 	sdl2
+[INFO] 	null
+[WARN] Going to default to first video driver...
+[INFO] [Input] Found input driver: "wayland".
+[INFO] [Environ] SET_PIXEL_FORMAT: RGB565.
+[INFO] [Core] Version of libretro API: 1, Compiled against API: 1
+[INFO] [Core] Geometry: 320x240, Aspect: 1.333, FPS: 60.00, Sample rate: 48000.00 Hz.
+[INFO] [Video] Set video size to: 960x720.
+[ERROR] Couldn't find any video driver named "glcore"
+[INFO] Available video drivers are:
+[INFO] 	vulkan
+[INFO] 	gl
+[INFO] 	sdl2
+[INFO] 	null
+[WARN] Going to default to first video driver...
+[INFO] [Wayland] Registered interface wl_compositor at version 4.
+[INFO] [Wayland] Registered interface wl_shm at version 1.
+[INFO] [Wayland] Registered interface wl_output at version 3.
+[INFO] [Wayland] Registered interface wl_seat at version 5.
+[INFO] [Wayland] Registered interface wl_data_device_manager at version 3.
+[INFO] [Wayland] Registered interface xdg_wm_base at version 3.
+[INFO] [Wayland] Registered interface zxdg_decoration_manager_v1 at version 1.
+[INFO] [Wayland] Compositor doesn't support the zwp_idle_inhibit_manager_v1 protocol.
+[INFO] [Wayland] Compositor doesn't support the wp_viewporter protocol.
+[INFO] [Wayland] Compositor doesn't support the wp_fractional_scale_manager_v1 protocol.
+[INFO] [Wayland] Compositor doesn't support the wp_cursor_shape_manager_v1 protocol.
+[INFO] [Wayland] Compositor doesn't support the wp_content_type_manager_v1 protocol.
+[INFO] [Wayland] Compositor doesn't support the zwp_pointer_constraints_v1 protocol.
+[INFO] [Wayland] Compositor doesn't support the zwp_relative_pointer_manager_v1 protocol.
+[INFO] [Wayland] Compositor doesn't support the wp_single_pixel_buffer_manager_v1 protocol.
+[INFO] [Wayland] Compositor doesn't support the xdg_toplevel_icon_manager_v1 protocol.
+Failed to load plugin: 'libgtk-3.so.0: cannot open shared object file: No such file or directory'
+[INFO] [Vulkan] Vulkan dynamic library loaded.
+amdgpu: DRM version is 3.42.0 (< 3.59); continuing.
+[INFO] [Vulkan] Found GPU at index 0: "AMD Radeon Graphics (RADV MAGELLAN CARL)".
+[INFO] [Vulkan] Using GPU index 0.
+[INFO] [Vulkan] Using semaphores for WSI acquire.
+[INFO] [Vulkan] Using GPU: "AMD Radeon Graphics (RADV MAGELLAN CARL)".
+[INFO] [Vulkan] Queue family 0 supports 1 sub-queues.
+[INFO] [Vulkan] Got 3 swapchain images.
+[INFO] [Vulkan] Using resolution 2880x2160.
+[INFO] [Vulkan] Using RGB565 format.
+[INFO] [Vulkan] Loading stock shader.
+[INFO] [Input] Found joypad driver: "udev".
+[ERROR] [DBus] Failed to suspend screensaver via DBus.
+[INFO] [Video] Found display server: "null".
+[INFO] [Audio] Set audio input rate to: 48000.00 Hz.
+[INFO] [PulseAudio] Requested 24576 bytes buffer, got 20480.
+[INFO] [Audio] Started synchronous audio driver.
+[INFO] [ALSA] Using ALSA version 1.2.16.1
+[INFO] [Microphone] Initialized microphone driver.
+[INFO] [Display] Found display driver: "vulkan".
+ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: Permission denied
+[ERROR] [MIDI] snd_seq_open failed with error -13.
+[ERROR] [MIDI] Initialization failed.
+[INFO] [NetCMD] bringing_up_command_interface_at_port 55355.
+[INFO] [Playlist] Loading favorites file: "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/playlists/builtin/content_favorites.lpl".
+[INFO] [Playlist] Loading history file: "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/playlists/builtin/content_history.lpl".
+[INFO] [Playlist] Loading history file: "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/playlists/builtin/content_image_history.lpl".
+[INFO] [Playlist] Loading history file: "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/playlists/builtin/content_music_history.lpl".
+[INFO] [Playlist] Loading history file: "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/playlists/builtin/content_video_history.lpl".

@@ -1,0 +1,36 @@
+# systeme
+Linux localhost 6.1.157-android14-11 #1 SMP PREEMPT Fri Jul  3 05:29:25 UTC 2026 aarch64 GNU/Linux
+NAME="Arch Linux ARM"
+PRETTY_NAME="Arch Linux ARM"
+ID=archarm
+ID_LIKE=arch
+BUILD_ID=rolling
+ANSI_COLOR="38;2;23;147;209"
+HOME_URL="https://archlinuxarm.org/"
+DOCUMENTATION_URL="https://archlinuxarm.org/wiki"
+SUPPORT_URL="https://archlinuxarm.org/forum"
+BUG_REPORT_URL="https://github.com/archlinuxarm/PKGBUILDs/issues"
+LOGO=archlinux-logo
+# omalauncher version (ce PRoot EXP)
+{"version":"1.19.0-xclipse-exp","versionCode":55,"commands":["location","calendar","airpods","battery","notify","share","folders","ls","get","put","pick","devices","version"]}
+# date inventaire
+2026-12-11T11:35:24+01:00
+# home (noms uniquement)
+total 70
+drwxr-x--- 13 root root 3452 Dec 11 11:34 .
+dr-xr-xr-x 16 root root 3452 Dec 11 07:34 ..
+drwx------  3 root root 3452 Dec 11 10:56 .android
+-rw-------  1 root root   42 Dec 11 07:48 .bash_history
+-rw-------  1 root root  201 Dec 11 07:36 .bashrc
+drwx------ 11 root root 3452 Dec 11 10:21 .cache
+drwx------ 11 root root 3452 Dec 11 08:53 .codex
+drwx------ 14 root root 3452 Dec 11 07:36 .config
+drwx------  5 root root 3452 Dec 11 07:35 .local
+drwx------  3 root root 3452 Dec 11 07:36 .pi
+drwx------  2 root root 3452 Dec 11 07:36 .qwen
+drwx------  2 root root 3452 Dec 11 07:33 .ssh
+-rw-------  1 root root 5704 Dec 11 07:36 AGENTS.md
+-rw-------  1 root root 5704 Dec 11 07:36 CLAUDE.md
+drwx------  2 root root 3452 Dec 11 09:49 Downloads
+drwx------ 11 root root 3452 Dec 11 11:11 Ruraam-Xclipse-dev
+drwx------  5 root root 3452 Dec 11 11:35 backup-v011-pre-2026-12-11

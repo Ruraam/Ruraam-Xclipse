@@ -1,0 +1,7 @@
+Final restore test 2026-12-14T20:44:38+01:00
+archive ruraam-xclipse-v0.3.0-vc66-exp.tar.zst sha256 794317e377332254dd15d64e246123a74884c8ea4d595bcda4b51167d4461782
+SHA256SUMS.sha256: OK (extracted)
+SHA256SUMS: 126 files OK, 0 failure
+signed apk restored sha256 8adb2d0bac3c3745705b433441eab5ab27b80c09f9e84a89034f46bfba847f42, cert bf8453e038ac524d45829065ceeb92b0b1c3afe428f8d9b28ee738cd657a02f2 v2 verified on restored copy
+unsigned apk restored sha256 b48a80f05c22bf70b2ecd151730444010f133884f83856f5b04011f45b6c0aa1
+superseded first archive aca170cfa102dfb64ae09283048136ec30d935e7abdf98e700278785de8e92f9 replaced by final archive above (signed apk added)

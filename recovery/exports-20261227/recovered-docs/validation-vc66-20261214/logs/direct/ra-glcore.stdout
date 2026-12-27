@@ -1,0 +1,87 @@
+[INFO] [GameMode] I/O priority raised to best-effort level 0.
+[INFO] [GameMode] No system bus; the performance profile is not held.
+[INFO] --libretro argument "nestopia" matches core file "/usr/lib/libretro/nestopia_libretro.so".
+[INFO] === Build =================================================
+[INFO] Capabilities: AES NEON ASIMD CRC32 SHA512 SHA1 SHA256 
+[INFO] Version: 1.22.2
+[INFO] Built: Dec 13 2026
+[INFO] ===========================================================
+[INFO] [Input] Found input driver: "wayland".
+[INFO] [Core] Loading dynamic libretro core from: "/usr/lib/libretro/nestopia_libretro.so".
+[INFO] [Config] Loading config: "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/config/retroarch-gl.cfg".
+[INFO] [Config] Appending config: "/root/Ruraam-Xclipse-dev/validation-phase4e-public-prep-20261213/notes/append-glcore-scale1.cfg".
+[INFO] [Override] Redirecting save file to "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/saves/Nestopia/240pee.srm".
+[INFO] [Override] Redirecting save state to "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/states/Nestopia/240pee.state".
+[INFO] [Environ] GET_CORE_OPTIONS_VERSION.
+[INFO] [Environ] GET_LANGUAGE: "0".
+[INFO] [Environ] SET_CORE_OPTIONS_V2_INTL.
+[INFO] [Environ] GET_VFS_INTERFACE. Core requested version >= V2, providing V7.
+[INFO] [Environ] SET_CONTROLLER_INFO.
+[INFO] [Environ] GET_LOG_INTERFACE.
+[INFO] [Content] Loading content file: "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/roms/240pee.nes".
+[INFO] [Environ] SET_INPUT_DESCRIPTORS.
+[INFO] [Environ] GET_SYSTEM_DIRECTORY: "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/system".
+[libretro INFO] Custom palette path: /root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/system/custom.pal
+[libretro INFO] custom.pal not found in system directory.
+[libretro INFO] NstDatabase.xml path: /root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/system/NstDatabase.xml
+[libretro INFO] Using baked in XML database
+[INFO] [Environ] SET_PIXEL_FORMAT: XRGB8888.
+[INFO] [Environ] GET_SAVE_DIRECTORY: "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/saves/Nestopia".
+[libretro INFO] [Nestopia]: memory map: CPU    $00000000  2048 bytes
+[libretro INFO] [Nestopia]: memory map: CPU    $00000800  2048 bytes
+[libretro INFO] [Nestopia]: memory map: CPU    $00001000  2048 bytes
+[libretro INFO] [Nestopia]: memory map: CPU    $00001800  2048 bytes
+[libretro INFO] [Nestopia]: memory map: CPU    $00006000  8192 bytes
+[libretro INFO] [Nestopia]: memory map: CPU    $00008000  8192 bytes ro
+[libretro INFO] [Nestopia]: memory map: CPU    $0000A000  8192 bytes ro
+[libretro INFO] [Nestopia]: memory map: CPU    $0000C000  8192 bytes ro
+[libretro INFO] [Nestopia]: memory map: CPU    $0000E000  8192 bytes ro
+[libretro INFO] [Nestopia]: memory map: PPUCHR $80000000  1024 bytes
+[libretro INFO] [Nestopia]: memory map: PPUCHR $80000400  1024 bytes
+[libretro INFO] [Nestopia]: memory map: PPUCHR $80000800  1024 bytes
+[libretro INFO] [Nestopia]: memory map: PPUCHR $80000C00  1024 bytes
+[libretro INFO] [Nestopia]: memory map: PPUCHR $80001000  1024 bytes
+[libretro INFO] [Nestopia]: memory map: PPUCHR $80001400  1024 bytes
+[libretro INFO] [Nestopia]: memory map: PPUCHR $80001800  1024 bytes
+[libretro INFO] [Nestopia]: memory map: PPUCHR $80001C00  1024 bytes
+[libretro INFO] [Nestopia]: memory map: PPUNTA $80002000  4096 bytes
+[libretro INFO] [Nestopia]: memory map: PPUPAL $80003F00    32 bytes
+[libretro INFO] [Nestopia]: memory map: PPUOAM $80004000   256 bytes
+[INFO] [Environ] SET_MEMORY_MAPS.
+[libretro INFO] [Nestopia]: Machine is NTSC.
+[INFO] [SRAM] Skipping SRAM load.
+[INFO] [Core] Version of libretro API: 1, Compiled against API: 1
+[INFO] [Core] Geometry: 602x224, Aspect: 1.3163, FPS: 60.0988, Sample rate: 48000 Hz.
+[INFO] [Video] Set video size to: 295x224.
+[INFO] [Wayland] Registered interface wl_compositor at version 4.
+[INFO] [Wayland] Registered interface wl_shm at version 1.
+[INFO] [Wayland] Registered interface wl_output at version 3.
+[INFO] [Wayland] Registered interface wl_seat at version 5.
+[INFO] [Wayland] Registered interface wl_data_device_manager at version 3.
+[INFO] [Wayland] Registered interface xdg_wm_base at version 3.
+[INFO] [Wayland] Registered interface zxdg_decoration_manager_v1 at version 1.
+[INFO] [Wayland] Compositor doesn't support the zwp_idle_inhibit_manager_v1 protocol.
+[INFO] [Wayland] Compositor doesn't support the wp_viewporter protocol.
+[INFO] [Wayland] Compositor doesn't support the wp_fractional_scale_manager_v1 protocol.
+[INFO] [Wayland] Compositor doesn't support the wp_cursor_shape_manager_v1 protocol.
+[INFO] [Wayland] Compositor doesn't support the wp_content_type_manager_v1 protocol.
+[INFO] [Wayland] Compositor doesn't support the zwp_pointer_constraints_v1 protocol.
+[INFO] [Wayland] Compositor doesn't support the zwp_relative_pointer_manager_v1 protocol.
+[INFO] [Wayland] Compositor doesn't support the wp_single_pixel_buffer_manager_v1 protocol.
+[INFO] [Wayland] Compositor doesn't support the xdg_toplevel_icon_manager_v1 protocol.
+[INFO] [Wayland] Compositor doesn't support the xdg_toplevel_tag_manager_v1 protocol.
+[INFO] [Wayland]: Compositor doesn't support the wp_presentation protocol.
+[INFO] [Wayland] Compositor doesn't support the wp_tearing_control_manager_v1 protocol.
+Failed to load plugin: 'libgtk-3.so.0: cannot open shared object file: No such file or directory'
+amdgpu: DRM version is 3.42.0 (< 3.59); continuing.
+[INFO] [EGL] Found EGL_EXT_platform_base, trying eglGetPlatformDisplayEXT.
+MESA-EGL: warning: ruraam wl_shm fallback: opened validated Xclipse render node /dev/dri/renderD128 (amdgpu 0x144d:0x73a0)
+amdgpu: DRM version is 3.42.0 (< 3.59); continuing.
+[INFO] [EGL] EGL version: 1.5.
+[INFO] [GLCore] Found GL context: "wayland".
+[INFO] [GLCore] Detecting screen resolution: 1440x3120.
+[INFO] [EGL] Current context: 0x7145222260.
+[INFO] [GLCore] Source is SDR (32-bit), output SDR.
+[INFO] [GLCore] Vendor: (null), Renderer: (null).
+[INFO] [GLCore] Version: (null).
+[INFO] [GLCore] Views copied by framebuffer blits.

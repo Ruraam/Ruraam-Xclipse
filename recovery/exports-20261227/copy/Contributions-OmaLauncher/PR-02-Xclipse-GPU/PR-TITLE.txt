@@ -1,0 +1,1 @@
+Experimental Samsung Xclipse 940 GPU acceleration (RADV + opt-in Zink runtime)

@@ -1,0 +1,211 @@
+===== /root/Ruraam-Xclipse-dev =====
+## No commits yet on master
+?? .gitignore
+?? AGENTS.md
+?? AUDIT-TERMINAL.md
+?? AUDIT-UI-REGRESSIONS.md
+?? NON-REGRESSION-MATRIX.md
+?? PLAN-V0.1.1-VULKAN.md
+?? RESTORATION-STATUS.md
+?? SIGNING-PROCEDURE.md
+?? TOOLCHAIN-ARM64-RECOVERY.md
+?? TOOLCHAIN-STATUS.md
+?? V1-Z1-KICKOFF.md
+?? docs-dev/
+?? kit-transport/
+?? mise.toml
+?? releases/
+?? toolchain-recovery/
+?? v0.1.0-vulkan/
+-- branches --
+-- remotes --
+-- tetes --
+fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+HEAD
+===== /root/Ruraam-Xclipse-dev/.work/v0.1.1/omalauncher-xclipse-exp =====
+## consolidation/v0.1.1-vulkan
+-- branches --
+* consolidation/v0.1.1-vulkan           f0156cc exp: build v0.1.1-vulkan with ghostty terminal and blocking packaging checks
+  exp/xclipse-native-shm                02a9d94 exp: freeze Ruraam-Xclipse v0.1.0 Vulkan APK 1.19.0-55
+  remotes/origin/exp/xclipse-native-shm 02a9d94 exp: freeze Ruraam-Xclipse v0.1.0 Vulkan APK 1.19.0-55
+  remotes/origin/main                   7154055 OpenCode updates again on installs that got it from npm: mise had written npm's allow_builds option into the config, and since OpenCode 2.2 comes from GitHub releases every upgrade failed on it, so a one-time Linux step removes it
+-- remotes --
+origin	/root/Ruraam-Xclipse-dev/v0.1.0-vulkan/src/git/omalauncher-xclipse-exp.reconstructed.bundle (fetch)
+origin	/root/Ruraam-Xclipse-dev/v0.1.0-vulkan/src/git/omalauncher-xclipse-exp.reconstructed.bundle (push)
+-- tetes --
+f0156cc91ae409e2b96f0588aafce86e6a92874b
+===== /root/Ruraam-Xclipse-dev/.work/radv-xclipse-upstream =====
+## HEAD (no branch)
+-- branches --
+* (HEAD detached at cc87fdf) cc87fdf Fixed mesh and task shaders on every Xclipse, faster mipmapped and anisotropic texturing + the vendor's binner, harderning fixes from Matheus Alves (PRs #9, #17, #20) and the Linux glibc build that can be built from main with its script (build-glibc.sh)
+  main                       1fb017b Profile-guided builds (PGO + ThinLTO, profile in pgo/): draw recording takes about half the CPU time, Galaxy S26 (Xclipse 960) support with the vendor's binner and MSAA compression, fixed purple textures in GTA V and RE games, emulated float atomics, fp64, minLod and min/max sampler reduction where the hardware lacks them, faster draws on the Xclipse 530 and 920 (per-draw ZPP, loop unrolling, fewer redundant state writes), opt-in 2 GB allocation limit and cooperative matrices behind RADV_XCLIPSE_COOPMAT
+  remotes/origin/HEAD        -> origin/main
+  remotes/origin/main        1fb017b Profile-guided builds (PGO + ThinLTO, profile in pgo/): draw recording takes about half the CPU time, Galaxy S26 (Xclipse 960) support with the vendor's binner and MSAA compression, fixed purple textures in GTA V and RE games, emulated float atomics, fp64, minLod and min/max sampler reduction where the hardware lacks them, faster draws on the Xclipse 530 and 920 (per-draw ZPP, loop unrolling, fewer redundant state writes), opt-in 2 GB allocation limit and cooperative matrices behind RADV_XCLIPSE_COOPMAT
+-- remotes --
+origin	https://github.com/JimVulkan/radv-xclipse.git (fetch) [blob:none]
+origin	https://github.com/JimVulkan/radv-xclipse.git (push)
+-- tetes --
+cc87fdf71267dd0acc3b470920a6566a1a46f0be
+===== /root/Ruraam-Xclipse-dev/.work/mesa-upstream =====
+## HEAD (no branch)
+-- branches --
+* (HEAD detached at f390577d) f390577d anv: factor out resource barrier instruction dumping
+  main                        b674f36c brw: Handle VARYING_BIT_PRIMITIVE_ID when using previous stage VUE map
+  remotes/origin/main         b674f36c brw: Handle VARYING_BIT_PRIMITIVE_ID when using previous stage VUE map
+-- remotes --
+origin	https://gitlab.freedesktop.org/mesa/mesa.git (fetch) [blob:none]
+origin	https://gitlab.freedesktop.org/mesa/mesa.git (push)
+-- tetes --
+f390577db1be8de4f694254f558a8ec6a48ab38e
+===== /root/Ruraam-Xclipse-dev/.work/omalauncher-upstream =====
+## main...origin/main
+D  .claude/skills/fix-crashes/SKILL.md
+D  .github/dependabot.yml
+D  .github/pull_request_template.md
+D  .github/workflows/ci.yml
+D  .github/workflows/release.yml
+D  .gitignore
+D  AGENTS.md
+D  CHANGELOG.md
+D  CLAUDE.md
+D  Gemfile
+D  Gemfile.lock
+D  LICENSE
+D  README.md
+D  THIRD_PARTY.md
+D  app/build.gradle.kts
+D  app/compose-stability.conf
+D  app/play-permissions.txt
+D  app/proguard-reproducible.pro
+D  app/proguard-sherpa.pro
+D  app/src/debug/AndroidManifest.xml
+D  app/src/debug/kotlin/dev/omalauncher/ui/terminal/SplashPreviewActivity.kt
+D  app/src/debug/res/values-ar-rXB/direction.xml
+D  app/src/foss/AndroidManifest.xml
+D  app/src/foss/kotlin/dev/omalauncher/LauncherUpdates.kt
+D  app/src/foss/res/xml/screen_lock.xml
+D  app/src/main/AndroidManifest.xml
+D  app/src/main/assets/aur/fakeroot
+D  app/src/main/assets/aur/install.sh
+D  app/src/main/assets/aur/yay
+-- branches --
+* main                e0d3d74 The launcher's terminal can play a warp-speed starfield while an app opens, and the ripples spread more slowly with a wobbling front and raindrops landing on them
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/main e0d3d74 The launcher's terminal can play a warp-speed starfield while an app opens, and the ripples spread more slowly with a wobbling front and raindrops landing on them
+-- remotes --
+origin	https://github.com/SimonSchubert/omalauncher.git (fetch) [blob:none]
+origin	https://github.com/SimonSchubert/omalauncher.git (push)
+-- tetes --
+e0d3d7459df347796add5271b4ac89507f8ac1ad
+===== bundles v0.1.0 deja dans l'archive 01 =====
+total 219836
+-rw------- 1 root root      5462 Dec 11 08:12 GIT-STATE.md
+-rw------- 1 root root 216323567 Dec 11 08:12 omalauncher-xclipse-exp.reconstructed.bundle
+-rw------- 1 root root   8549695 Dec 11 08:12 radv-xclipse.reconstructed.bundle
+# État Git conservé — v0.1.0-vulkan
+
+Deux dépôts ont produit la baseline. Les deux clones de travail étaient **superficiels** (shallow) :
+le format bundle de Git ne transporte pas la frontière de superficialité, donc un bundle créé
+directement depuis ces clones ne peut pas être cloné. Pour rendre la reconstruction autonome, chaque
+dépôt a été réexporté avec `git fast-export --all` puis réimporté avec `git fast-import` dans un dépôt
+neuf. Les commits reconstruits conservent le message, l'auteur, la date et **exactement le même arbre
+Git** ; seuls les identifiants de commit changent, parce que le lien vers l'ancêtre absent est retiré.
+
+Les deux bundles de `src/git/` sont **autonomes, clonables et vérifiables hors ligne**. Les arbres
+finaux sont identiques au bit près aux arbres d'origine (même hash d'arbre), ce qui prouve que le
+contenu des sources est complet.
+
+## 1. RADV Xclipse
+
+| Élément | Original (staging) | Reconstruction (bundle) |
+|---|---|---|
+| Remote | `https://github.com/JimVulkan/radv-xclipse.git` | — |
+| Clone | superficiel, profondeur 1 | autonome, 1 commit |
+| Branche | HEAD détaché | `master` |
+| Commit | `cc87fdf71267dd0acc3b470920a6566a1a46f0be` | `3fd2e1cb4fdf8adc1f6a116d057f580978215fee` |
+| Arbre | `ad21588d652d3c6a7962bc7b7097f7f5d6eda9fe` | `ad21588d652d3c6a7962bc7b7097f7f5d6eda9fe` |
+| Tag amont `v1.9.0` | commit `cc87fdf` | commit `3fd2e1c` |
+| Tag local `ruraam-xclipse-v0.1.0-vulkan` | objet `f77b228c40801d1153000bfcfea24340d4704678` → `cc87fdf` | objet `ca5dccfb31a9abd2039efe3c2ea8e8c00a331062` → `3fd2e1c` |
+| Bundle | — | `radv-xclipse.reconstructed.bundle` |
+| SHA-256 bundle | — | `9a95b5ffa9f73fc6822c06afba694a2ae594348b10533eca062bdb323aa599ef` |
+| État du working tree | propre au moment du gel | identique à l'arbre `ad21588d` |
+
+L'historique amont antérieur à `cc87fdf` n'était pas présent dans le clone de travail. Le commit
+`cc87fdf` et le tag `v1.9.0` restent identifiables par leur hash d'origine ; le contenu se retrouve
+par le hash d'arbre `ad21588d`.
+
+## 2. OmaLauncher expérimental
+
+| Élément | Original (staging) | Reconstruction (bundle) |
+|---|---|---|
+| Remote | `https://github.com/SimonSchubert/omalauncher.git` | — |
+| Clone | superficiel, profondeur 3 | autonome, 3 commits |
+| Branche | `exp/xclipse-native-shm` | `exp/xclipse-native-shm` |
+| Commit de référence | `cc483051d2767e9aec04327ac782119b9082cfc7` | `02a9d945fe6a2df3b01cf85fac346c518629f11d` |
+| Commit parent | `25864bd80aec44332f9e05b5d77e3960e0ef7c57` | `1b84bbb` (reconstruit) |
+| Commit racine | `3eab8d855d0274f2c809573999a584732558c8db` (frontière shallow) | `7154055c282ba9568ad46e008ec91e4448e4236a` |
+| Arbre final | `5fbd250902a5a4b1b486caafdd6928d7ee77a0e5` | `5fbd250902a5a4b1b486caafdd6928d7ee77a0e5` |
+| Tag local `ruraam-xclipse-v0.1.0-vulkan` | objet `2ab510a6c56ea86403688664e16e567f5073effc` → `cc48305` | objet `708a0ccd670fe6798701caa77655164c4544e5df` → `02a9d94` |
+| Bundle | — | `omalauncher-xclipse-exp.reconstructed.bundle` |
+| SHA-256 bundle | — | `aedc07b93bc93548dfe2f68cf364799b67b05bd1f3d3607b80f24c40243918c2` |
+| État du working tree | propre après le commit de gel | identique à l'arbre `5fbd250` |
+
+Le commit `cc48305` contenait les modifications qui ont produit l'APK `1.19.0-55` :
+
+- activation Xclipse modulaire et opt-in ;
+- asset RADV corrigé WSI SHM ;
+- sysfs synthétique conditionné à l'identité `0x144d:0x73a0` ;
+- sonde Lavapipe sans mise à jour globale du rootfs ;
+- contrôles de syntaxe des scripts générés et tests unitaires.
+
+La reconstruction conserve ces trois commits et leurs messages ; elle ne contient pas l'historique
+amont antérieur à `3eab8d8`, qui n'était pas dans le clone de travail.
+
+## 3. Restaurer un dépôt depuis un bundle
+
+```sh
+cd /tmp
+git clone /root/Ruraam-Xclipse/baselines/v0.1.0-vulkan/src/git/radv-xclipse.reconstructed.bundle radv-restore
+cd radv-restore
+git checkout ruraam-xclipse-v0.1.0-vulkan
+git log --oneline
+git status --short
+```
+
+Pour OmaLauncher :
+
+```sh
+git clone /root/Ruraam-Xclipse/baselines/v0.1.0-vulkan/src/git/omalauncher-xclipse-exp.reconstructed.bundle oma-restore
+cd oma-restore
+git checkout exp/xclipse-native-shm
+git log --oneline
+git status --short
+```
+
+Les bundles ne contiennent ni clé de signature, ni keystore, ni secret, ni fichier ignoré par Git
+(`local.properties`, `build/`, `app/libs/`). Le snapshot de build `src/omalauncher-xclipse-exp/`
+ajoute séparément les dépendances non suivies nécessaires (`app/libs/sherpa-onnx.aar`,
+`app/src/main/jniLibs/`), et omet les médias de store pour limiter la taille.
+
+## 4. Vérification
+
+```sh
+cd /root/Ruraam-Xclipse/baselines/v0.1.0-vulkan
+./scripts/verify-baseline.sh
+```
+
+Le script clone les deux bundles dans un répertoire temporaire, exécute `git fsck`, puis contrôle que
+le tag `ruraam-xclipse-v0.1.0-vulkan` pointe sur un commit dont l'arbre est :
+
+- `ad21588d652d3c6a7962bc7b7097f7f5d6eda9fe` pour RADV ;
+- `5fbd250902a5a4b1b486caafdd6928d7ee77a0e5` pour OmaLauncher.
+
+C'est l'arbre qui doit être comparé, pas le hash de commit reconstruit.
+
+## 5. Référence de la baseline elle-même
+
+Le dépôt Git de cette baseline est créé après l'écriture des fichiers. Son commit de référence et
+l'objet du tag sont consignés dans `../REFERENCE-COMMIT.txt`, à côté de `SHA256SUMS.sha256`. Ce
+fichier est volontairement hors du manifeste pour éviter une auto-référence.

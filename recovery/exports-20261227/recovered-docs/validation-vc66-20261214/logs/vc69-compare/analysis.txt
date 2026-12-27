@@ -1,0 +1,69 @@
+=== Nestopia/Beetle callbacks (agg 3 runs) + trace snapshot ===
+off   vulkan    nestopia300  runs_cb=[934, 932, 924] mean=16.3,16.4,18.4 p99max=42 >=25 158/2773=5.7% geom=(1440, 2991, 5760, 1) rel=900 att=901 ss=1440,1094 sha=daccc9294322 mean=174.9
+      trace commits=2527 copies=2527 drawMs/draw=5.16ms scaledBlits=595 scaledPx=949078080 overw=0 aband=2 heap=75 last=2655x2016
+off   llvmpipe  nestopia300  runs_cb=[915, 915, 915] mean=17.0,17.4,17.3 p99max=41 >=25 167/2739=6.1% geom=(885, 672, 3540, 1) rel=899 att=900 ss=602,224 sha=d0b16d8b318d mean=174.9
+      trace commits=2678 copies=2678 drawMs/draw=2.86ms scaledBlits=0 scaledPx=0 overw=0 aband=0 heap=47 last=885x672
+off   direct    nestopia300  runs_cb=[920, 918, 918] mean=19.8,22.8,19.4 p99max=42 >=25 840/2741=30.6% geom=(1440, 2991, 5760, 1) rel=901 att=902 ss=1440,1094 sha=daccc9294322 mean=174.9
+      trace commits=2489 copies=2367 drawMs/draw=5.52ms scaledBlits=0 scaledPx=0 overw=0 aband=2 heap=57 last=1440x2991
+off   glvnd     nestopia300  runs_cb=[918, 918, 918] mean=18.0,18.3,18.0 p99max=34 >=25 443/2745=16.1% geom=(885, 672, 3540, 1) rel=900 att=900 ss=602,224 sha=d0b16d8b318d mean=174.9
+      trace commits=2529 copies=2491 drawMs/draw=3.94ms scaledBlits=0 scaledPx=0 overw=0 aband=1 heap=72 last=885x672
+pb    vulkan    nestopia300  runs_cb=[934, 939, 924] mean=17.8,16.4,19.3 p99max=42 >=25 303/2778=10.9% geom=(1440, 1359, 5760, 1) rel=900 att=901 ss=1440,1094 sha=daccc9294322 mean=174.9
+      trace commits=2552 copies=2551 drawMs/draw=5.37ms scaledBlits=993 scaledPx=1562902560 overw=0 aband=4 heap=54 last=2655x2016
+pb    llvmpipe  nestopia300  runs_cb=[915, 915, 915] mean=17.4,17.5,17.3 p99max=42 >=25 191/2739=7.0% geom=(885, 672, 3540, 1) rel=899 att=900 ss=602,224 sha=d0b16d8b318d mean=174.9
+      trace commits=2701 copies=2701 drawMs/draw=2.85ms scaledBlits=0 scaledPx=0 overw=0 aband=0 heap=65 last=885x672
+pb    direct    nestopia300  runs_cb=[920, 918, 918] mean=21.2,21.3,24.5 p99max=42 >=25 1117/2741=40.8% geom=(1440, 2991, 5760, 1) rel=901 att=902 ss=1440,1094 sha=daccc9294322 mean=174.9
+      trace commits=2490 copies=2490 drawMs/draw=4.85ms scaledBlits=0 scaledPx=0 overw=0 aband=6 heap=74 last=1440x2991
+pb    glvnd     nestopia300  runs_cb=[918, 918, 918] mean=18.1,18.2,18.3 p99max=42 >=25 446/2745=16.2% geom=(885, 672, 3540, 1) rel=900 att=900 ss=602,224 sha=d0b16d8b318d mean=174.9
+      trace commits=2711 copies=2521 drawMs/draw=4.18ms scaledBlits=0 scaledPx=0 overw=0 aband=1 heap=81 last=885x672
+pa    vulkan    nestopia300  runs_cb=[926, 931, 924] mean=20.4,16.7,20.9 p99max=42 >=25 818/2770=29.5% geom=(2655, 2016, 10620, 1) rel=901 att=902 ss=2654,2016 sha=099093bbc94a mean=173.6
+      trace commits=2582 copies=151 drawMs/draw=8.72ms scaledBlits=1427 scaledPx=2283770880 overw=0 aband=0 heap=70 last=2655x2016
+pa    llvmpipe  nestopia300  runs_cb=[915, 915, 915] mean=17.2,17.0,17.4 p99max=34 >=25 154/2739=5.6% geom=(885, 672, 3540, 1) rel=899 att=900 ss=602,224 sha=d0b16d8b318d mean=174.9
+      trace commits=2573 copies=22 drawMs/draw=3.08ms scaledBlits=0 scaledPx=0 overw=0 aband=0 heap=75 last=885x672
+pa    direct    nestopia300  runs_cb=[920, 918, 918] mean=28.6,27.8,28.5 p99max=42 >=25 2507/2741=91.5% geom=(1440, 2991, 5760, 1) rel=901 att=902 ss=1440,1094 sha=daccc9294322 mean=174.9
+      trace commits=2604 copies=91 drawMs/draw=9.47ms scaledBlits=0 scaledPx=0 overw=0 aband=0 heap=88 last=1440x2991
+pa    glvnd     nestopia300  runs_cb=[918, 918, 918] mean=18.9,18.4,18.7 p99max=34 >=25 664/2745=24.2% geom=(885, 672, 3540, 1) rel=899 att=900 ss=602,224 sha=d0b16d8b318d mean=174.9
+      trace commits=2705 copies=13 drawMs/draw=4.62ms scaledBlits=0 scaledPx=0 overw=0 aband=0 heap=55 last=885x672
+both  vulkan    nestopia300  runs_cb=[933, 931, 931] mean=16.3,16.3,16.3 p99max=17 >=25 24/2780=0.9% geom=(1440, 2991, 5760, 1) rel=899 att=901 ss=1440,1094 sha=daccc9294322 mean=174.9
+      trace commits=2712 copies=107 drawMs/draw=5.87ms scaledBlits=4 scaledPx=44082720 overw=0 aband=0 heap=63 last=1440x2991
+both  llvmpipe  nestopia300  runs_cb=[915, 915, 915] mean=17.0,17.2,17.4 p99max=41 >=25 154/2739=5.6% geom=(885, 672, 3540, 1) rel=899 att=900 ss=602,224 sha=d0b16d8b318d mean=174.9
+      trace commits=2524 copies=0 drawMs/draw=2.91ms scaledBlits=0 scaledPx=0 overw=0 aband=0 heap=86 last=885x672
+both  direct    nestopia300  runs_cb=[920, 918, 918] mean=27.2,26.9,27.3 p99max=42 >=25 2282/2741=83.3% geom=(1440, 2991, 5760, 1) rel=901 att=902 ss=1440,1094 sha=daccc9294322 mean=174.9
+      trace commits=2377 copies=0 drawMs/draw=8.23ms scaledBlits=0 scaledPx=0 overw=0 aband=0 heap=60 last=1440x2991
+both  glvnd     nestopia300  runs_cb=[918, 918, 918] mean=18.5,18.7,18.6 p99max=34 >=25 637/2745=23.2% geom=(885, 672, 3540, 1) rel=899 att=900 ss=602,224 sha=d0b16d8b318d mean=174.9
+      trace commits=2740 copies=0 drawMs/draw=4.42ms scaledBlits=0 scaledPx=0 overw=0 aband=0 heap=65 last=885x672
+off   vulkan    beetle600    runs_cb=[629, 629, 629] mean=18.0,19.9,19.1 p99max=42 >=25 414/1878=22.0% geom=(2637, 2160, 10548, 1) rel=599 att=600 ss=none
+      trace commits=1784 copies=1686 drawMs/draw=8.92ms scaledBlits=1781 scaledPx=3026275200 overw=0 aband=1 heap=77 last=2637x2160
+pb    vulkan    beetle600    runs_cb=[629, 629, 629] mean=20.3,20.0,20.4 p99max=42 >=25 572/1878=30.5% geom=(2637, 2160, 10548, 1) rel=599 att=600 ss=none
+      trace commits=1734 copies=1734 drawMs/draw=9.53ms scaledBlits=1734 scaledPx=2946412800 overw=0 aband=1 heap=47 last=2637x2160
+pa    vulkan    beetle600    runs_cb=[629, 629, 629] mean=22.2,20.2,20.5 p99max=42 >=25 840/1878=44.7% geom=(2637, 2160, 10548, 1) rel=599 att=600 ss=none
+      trace commits=1761 copies=57 drawMs/draw=11.26ms scaledBlits=1761 scaledPx=2992291200 overw=0 aband=0 heap=58 last=2637x2160
+both  vulkan    beetle600    runs_cb=[629, 629, 629] mean=21.4,22.0,21.9 p99max=42 >=25 1031/1878=54.9% geom=(2637, 2160, 10548, 1) rel=599 att=600 ss=none
+      trace commits=1785 copies=0 drawMs/draw=11.37ms scaledBlits=1785 scaledPx=3033072000 overw=0 aband=0 heap=68 last=2637x2160
+
+=== duplicate snapshot detection ===
+
+=== Glmark2 medians (3 reps) ===
+off   direct    es       scores=[171, 163, 169] median=169
+off   direct    desktop  scores=[238, 246, 241] median=241
+off   glvnd     es       scores=[159, 153, 152] median=153
+off   glvnd     desktop  scores=[243, 234, 231] median=234
+off   llvmpipe  es       scores=[156, 148, 152] median=152
+off   llvmpipe  desktop  scores=[109, 109, 96] median=109
+pb    direct    es       scores=[161, 152, 142] median=152
+pb    direct    desktop  scores=[239, 236, 237] median=237
+pb    glvnd     es       scores=[147, 153, 154] median=153
+pb    glvnd     desktop  scores=[233, 234, 239] median=234
+pb    llvmpipe  es       scores=[140, 140, 137] median=140
+pb    llvmpipe  desktop  scores=[103, 139, 100] median=103
+pa    direct    es       scores=[161, 163, 163] median=163
+pa    direct    desktop  scores=[266, 261, 269] median=266
+pa    glvnd     es       scores=[171, 182, 173] median=173
+pa    glvnd     desktop  scores=[237, 246, 261] median=246
+pa    llvmpipe  es       scores=[154, 155, 151] median=154
+pa    llvmpipe  desktop  scores=[105, 109, 148] median=109
+both  direct    es       scores=[182, 163, 193] median=182
+both  direct    desktop  scores=[262, 263, 259] median=262
+both  glvnd     es       scores=[168, 154, 187] median=168
+both  glvnd     desktop  scores=[263, 261, 276] median=263
+both  llvmpipe  es       scores=[142, 133, 131] median=133
+both  llvmpipe  desktop  scores=[105, 101, 92] median=101

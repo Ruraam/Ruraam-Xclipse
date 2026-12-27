@@ -1,0 +1,102 @@
+[
+  {
+    "path": "Ruraam-Xclipse/v0.1.0-vulkan/Ruraam-Xclipse-v0.1.0-vulkan-reconstruction.tar.zst",
+    "size": 352850782,
+    "sha256": "9ccd91d2d854cb08d142f9fb1ea6d13e61bf0dac86b91a4af6c7150a6d58cc4f"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.1-vulkan/Ruraam-Xclipse-v0.1.1-vulkan-unsigned.apk",
+    "size": 62603330,
+    "sha256": "290cbb292a5b71fee76d30b85c17c82756e02fe36bd20103445e0dc01e90a557"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.1-vulkan/Ruraam-Xclipse-v0.1.1-vulkan-unsigned (2).apk",
+    "size": 62603330,
+    "sha256": "290cbb292a5b71fee76d30b85c17c82756e02fe36bd20103445e0dc01e90a557"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.1-vulkan/backup-pre-v011-2026-12-11/01-workspace-sources-rapports.tar.zst",
+    "size": 1202287713,
+    "sha256": "7d61954ac25c882f73a17892b7496c9e8113d598b01d18387acdfaff03573843"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.1-vulkan/backup-pre-v011-2026-12-11/02-toolchain-arm64.tar.zst",
+    "size": 2063508492,
+    "sha256": "17c37b8308f8c446e89ecbfbf02eca27571dfe9a2604882fe2ac80e0dd6b4713"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.1-vulkan/backup-pre-v011-2026-12-11/03-config-omalauncher.tar.zst",
+    "size": 265920,
+    "sha256": "53d912fd58cb32e7df46e96f51b9f038547214fe384b2ec73b8f3de0cdfebc06"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.1-vulkan/backup-pre-v011-2026-12-11/git-bundles/omalauncher-xclipse-exp-v0.1.1.bundle",
+    "size": 216318839,
+    "sha256": "88227f7c9ca7fc3bb9f62643aa3ea49bc8684291bae112f3306134361e332ead"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2-zink/Ruraam-Xclipse-v0.2.0-zink-unsigned.apk",
+    "size": 71041519,
+    "sha256": "f27f49ec2ddc62d91a6e2566b6595fc933fa8f65285f6f2283726b3d2f0aaf4f"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2.1-zink/Ruraam-Xclipse-v0.2.1-zink-unsigned.apk",
+    "size": 70401082,
+    "sha256": "b9d57b7a2530c75d5fec230805d2c258396b3fa47d7dfcbb21896fbdb8bcd688"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2.2-zink/Ruraam-Xclipse-v0.2.2-zink-unsigned.apk",
+    "size": 70407698,
+    "sha256": "39b8190abe739db4365bcd457c8259789488485ae75c55162e98a66fba71aa36"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2.3-zink/Ruraam-Xclipse-v0.2.3-zink-unsigned.apk",
+    "size": 70652372,
+    "sha256": "78465d9e5ca41b9aa5b71838f22c5dc2c4a408ef78a76fd9e516179a90ff7d66"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2.4-zink/Ruraam-Xclipse-v0.2.4-zink-unsigned.apk",
+    "size": 70654944,
+    "sha256": "7ee3c5d4b9d14f39fb638c1c239cc29b80d32d247cbe4299ddfb4c6d0db933ee"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.3.0-glvnd/Ruraam-Xclipse-v0.3.0-glvnd-unsigned.apk",
+    "size": 78343814,
+    "sha256": "110e7bee18d9ad39575083ad16bd422f0f297282b00410fb755e9664fec8bb98"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.3.0-glvnd-diag63/Ruraam-Xclipse-v0.3.0-glvnd-diag63-unsigned.apk",
+    "size": 78352728,
+    "sha256": "1a6e66a4622171e596cbb52ff785da164bfc1c4d0957bc78b5165784d626b8d7"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.3.0-glvnd-diag64/Ruraam-Xclipse-v0.3.0-glvnd-diag64-unsigned.apk",
+    "size": 78358512,
+    "sha256": "c21b0b3e6052ac2a2cd0569c741e67ccef553ae95403a1d41e55c3c043d55033"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.3.0-glvnd-diag65/Ruraam-Xclipse-v0.3.0-glvnd-diag65-unsigned.apk",
+    "size": 78366940,
+    "sha256": "054097fb89be43dbc645c1dcacade74ad94bbbd1d93df1e74e1ee78a691d2ac7"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.3.0-glvnd-fix66/Ruraam-Xclipse-v0.3.0-glvnd-fix66-unsigned.apk",
+    "size": 78378288,
+    "sha256": "b48a80f05c22bf70b2ecd151730444010f133884f83856f5b04011f45b6c0aa1"
+  },
+  {
+    "path": "Ruraam-Xclipse/wayland-trace67/Ruraam-Xclipse-v0.3.0-wayland-trace67-unsigned.apk",
+    "size": 78390220,
+    "sha256": "7baa829e180ba417bbd585371713bdfbd889bc4005908813b3c040d5af61f776"
+  },
+  {
+    "path": "Ruraam-Xclipse/wayland-opt68/Ruraam-Xclipse-v0.3.0-wayland-opt68-unsigned.apk",
+    "size": 78400476,
+    "sha256": "a1ee61271c9241d27196adde5230c407b82655bb1b3b4b80fdfa40828b4cca5c"
+  },
+  {
+    "path": "Ruraam-Xclipse/wayland-opt69/Ruraam-Xclipse-v0.3.0-wayland-opt69-unsigned.apk",
+    "size": 78401900,
+    "sha256": "ca0b065724df845347cd3c976d50b2733f06c9c7ae61d9fc2eafc610b42c209b"
+  }
+]

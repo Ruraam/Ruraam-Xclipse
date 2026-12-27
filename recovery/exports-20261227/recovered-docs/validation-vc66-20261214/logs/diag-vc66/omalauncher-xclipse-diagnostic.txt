@@ -1,0 +1,58 @@
+/dev/dri/renderD128 exists=true canRead=true status=not-read value=not-read
+/sys/class/drm/renderD128/device/vendor exists=false canRead=false status=absent value=error FileNotFoundException: /sys/class/drm/renderD128/device/vendor: ENOENT (No such file or directory)
+/sys/class/drm/renderD128/device/device exists=false canRead=false status=absent value=error FileNotFoundException: /sys/class/drm/renderD128/device/device: ENOENT (No such file or directory)
+/sys/devices/platform/22200000.sgpu/vendor exists=false canRead=false status=absent value=error FileNotFoundException: /sys/devices/platform/22200000.sgpu/vendor: ENOENT (No such file or directory)
+/sys/devices/platform/22200000.sgpu/device exists=false canRead=false status=absent value=error FileNotFoundException: /sys/devices/platform/22200000.sgpu/device: ENOENT (No such file or directory)
+/sys/dev/char/226:128/device/vendor exists=false canRead=false status=absent value=error FileNotFoundException: /sys/dev/char/226:128/device/vendor: ENOENT (No such file or directory)
+/sys/dev/char/226:128/device/device exists=false canRead=false status=absent value=error FileNotFoundException: /sys/dev/char/226:128/device/device: ENOENT (No such file or directory)
+/sys/class/drm/renderD128/device/uevent exists=true canRead=true status=read value=DRIVER=sgpu OF_NAME=sgpu OF_FULLNAME=/sgpu@22200000 OF_COMPATIBLE_0=samsung-sgpu,samsung-sgpu OF_COMPATIBLE_N=1 MODALIAS=of:NsgpuT(null)Csamsung-sgpu,samsung-sgpu
+/sys/dev/char/226:128/device/uevent exists=true canRead=true status=read value=DRIVER=sgpu OF_NAME=sgpu OF_FULLNAME=/sgpu@22200000 OF_COMPATIBLE_0=samsung-sgpu,samsung-sgpu OF_COMPATIBLE_N=1 MODALIAS=of:NsgpuT(null)Csamsung-sgpu,samsung-sgpu
+/sys/class/drm/renderD128/device/modalias exists=true canRead=true status=read value=of:NsgpuT(null)Csamsung-sgpu,samsung-sgpu
+/sys/class/drm/renderD128/device/of_node/compatible exists=true canRead=false status=read-error value=error FileNotFoundException: /sys/class/drm/renderD128/device/of_node/compatible: open failed: EACCES (Permission denied)
+/sys/class/drm/renderD128/device/of_node/name exists=true canRead=false status=read-error value=error FileNotFoundException: /sys/class/drm/renderD128/device/of_node/name: open failed: EACCES (Permission denied)
+/sys/class/drm/renderD128/device/vendor identifier-expected=0x144d status=absent value=
+/sys/class/drm/renderD128/device/device identifier-expected=0x73a0 status=absent value=
+/sys/class/drm/renderD128/device/uevent uevent-status=read lines=6 uevent-sgpu-markers-present=true
+/sys/class/drm/renderD128/device/uevent uevent-line DRIVER=sgpu
+/sys/class/drm/renderD128/device/uevent uevent-line OF_NAME=sgpu
+/sys/class/drm/renderD128/device/uevent uevent-line OF_FULLNAME=/sgpu@22200000
+/sys/class/drm/renderD128/device/uevent uevent-line OF_COMPATIBLE_0=samsung-sgpu,samsung-sgpu
+/sys/class/drm/renderD128/device/uevent uevent-line OF_COMPATIBLE_N=1
+/sys/class/drm/renderD128/device/uevent uevent-line MODALIAS=of:NsgpuT(null)Csamsung-sgpu,samsung-sgpu
+/sys/dev/char/226:128/device/uevent uevent-status=read lines=6 uevent-sgpu-markers-present=true
+/sys/dev/char/226:128/device/uevent uevent-line DRIVER=sgpu
+/sys/dev/char/226:128/device/uevent uevent-line OF_NAME=sgpu
+/sys/dev/char/226:128/device/uevent uevent-line OF_FULLNAME=/sgpu@22200000
+/sys/dev/char/226:128/device/uevent uevent-line OF_COMPATIBLE_0=samsung-sgpu,samsung-sgpu
+/sys/dev/char/226:128/device/uevent uevent-line OF_COMPATIBLE_N=1
+/sys/dev/char/226:128/device/uevent uevent-line MODALIAS=of:NsgpuT(null)Csamsung-sgpu,samsung-sgpu
+sysfs-pci-identity=false
+hardware-identity=true drm-version-identity=true drm-dev-info-identity=true native-vulkan-identity=true
+installed-libxclipseprobe: path=/data/app/~~79L3yrf58O51ED37qroiEg==/dev.omalauncher.xclipseexp-N86G9qoiWHqwnHSElE4-Jw==/lib/arm64/libxclipseprobe.so exists=true length=13136 sha256=cf280b2fc73f9db8fb33e9db801d024b5fd4e433da65969ff5c876ecadc8d9fe
+system-libvulkan: path=/system/lib64/libvulkan.so exists=true length=240216 sha256=51013dc717241fa0b5d7a4637224d2866dc67c47da84ee4e2ec0ae7f03b118cd
+vulkan-probe-load=ok
+vulkan-android:
+probe-enter
+instance-api=1.4.0
+physical-device-count=1 enumerate-result=0
+enumerate-attempt=0 capacity=1 enumerate-filled=1 result=0
+enumerate-filled=1 result=0
+device 0 vendorID=0x144d deviceID=0x2600200 type=INTEGRATED_GPU(1) name=Samsung Xclipse 940 api=1.3.279 driverVersion=24.0.534 driverVersionRaw=0x06000216
+probe-exit
+
+vulkan-android-length=327
+vulkan-android-stage:
+vulkan-stage=0xff out-len=327 canary=ok
+
+drm-android:
+drm-probe-enter
+drm-structs sizeof-drm-version=64 sizeof-amdgpu-info=32 sizeof-amdgpu-info-device=448 ioctl-version=0xc0406400 ioctl-amdgpu-info=0x40206445 amd-info-dev-info=0x16
+drm-open path=/dev/dri/renderD128 mode=rdwr result=ok fd=113
+drm-version ioctl-result=0 errno=0 (Success) major=3 minor=42 patch=0 name=amdgpu date=20150101 desc=AMD GPU
+amdgpu-dev-info ioctl-result=0 errno=0 (Success) device-id=0x73a0 (29600) chip-rev=0x2600200 external-rev=0x2600200 pci-rev=0x0 family=147 (UNKNOWN_RAW) num-shader-engines=1 num-shader-arrays-per-engine=2 cu-active-number=12
+drm-probe-exit
+
+drm-android-length=589
+drm-android-stage:
+drm-stage=0xdb out-len=589 canary=ok
+

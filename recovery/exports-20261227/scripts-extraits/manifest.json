@@ -1,0 +1,37 @@
+[
+  {
+    "archive": "Ruraam-Xclipse/v0.1.0-vulkan/Ruraam-Xclipse-v0.1.0-vulkan-reconstruction.tar.zst",
+    "member": "v0.1.0-vulkan/scripts/verify-baseline.sh",
+    "sha256": "9b35140a4b6e2cd1bcac9bb61294e808a735f8a0343364b86fca96dec105f9f9",
+    "size": 4910,
+    "saved_as": "/root/work/xclipse-recovery-20261227/extracted/v0.1.0/v0.1.0__verify-baseline.sh"
+  },
+  {
+    "archive": "Ruraam-Xclipse/baselines/v0.1.1-vulkan/Ruraam-Xclipse-v0.1.1-vulkan-reconstruction.tar.zst",
+    "member": "v0.1.1-vulkan/scripts/verify-baseline.sh",
+    "sha256": "667eddcd70ba0d71cd4118c0a95e6902e03ba57a02b7e874323a51ebbbfce9fd",
+    "size": 3024,
+    "saved_as": "/root/work/xclipse-recovery-20261227/extracted/v0.1.1/v0.1.1__verify-baseline.sh"
+  },
+  {
+    "archive": "Ruraam-Xclipse/baselines/v0.2-zink/Ruraam-Xclipse-v0.2.0-zink-reconstruction.tar.zst",
+    "member": "v0.2-zink/scripts/verify-baseline.sh",
+    "sha256": "5af8ad25993c7ccfcf6135e3d8f9729dc70ac402b0edba1c9f4f0c03554b4a8e",
+    "size": 3872,
+    "saved_as": "/root/work/xclipse-recovery-20261227/extracted/v0.2-zink/v0.2-zink__verify-baseline.sh"
+  },
+  {
+    "archive": "Ruraam-Xclipse/baselines/v0.2-zink/Ruraam-Xclipse-v0.2.0-zink-reconstruction.tar.zst",
+    "member": "v0.2-zink/toolchain/zink-build/build-zink-configfix.sh",
+    "sha256": "ecfe46092830fe8abcaacdee3f2000c73f247bfe7f65b0141280ceb4df13e786",
+    "size": 1968,
+    "saved_as": "/root/work/xclipse-recovery-20261227/extracted/v0.2-zink/build-zink-configfix.sh"
+  },
+  {
+    "archive": "Ruraam-Xclipse/baselines/v0.2-zink/Ruraam-Xclipse-v0.2.0-zink-reconstruction.tar.zst",
+    "member": "v0.2-zink/toolchain/zink-build/build-zink-noglvnd.sh",
+    "sha256": "6b531cc7f9bdf1b82a76678903ca78baa02a9db3b375fea88504b8129756af5b",
+    "size": 1944,
+    "saved_as": "/root/work/xclipse-recovery-20261227/extracted/v0.2-zink/build-zink-noglvnd.sh"
+  }
+]

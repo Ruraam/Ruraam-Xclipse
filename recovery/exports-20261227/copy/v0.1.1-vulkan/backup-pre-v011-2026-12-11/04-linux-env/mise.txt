@@ -1,0 +1,10 @@
+# mise list
+codex     0.175.0      ~/.config/mise/config.toml  latest
+java      17.0.21.1+2
+node      26.15.0      ~/.config/mise/config.toml  lts
+opencode  2.5.1        ~/.config/mise/config.toml  latest
+python    3.14.11
+# mise where
+/root/.local/share/mise/installs/java/17.0.21.1+2
+/root/.local/share/mise/installs/python/3.14.11
+/root/.local/share/mise/installs/node/26.15.0

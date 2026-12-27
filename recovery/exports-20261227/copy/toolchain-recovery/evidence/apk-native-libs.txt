@@ -1,0 +1,28 @@
+# APK fonctionnel: /sdcard/Download/omalauncher-xclipse-exp-1.19.0-55.apk
+# SHA256: 240c16583ef2a263f91a4eb2b02436c7466af85559a1ab9c64ba67a52964abe8
+# entrees totales: 451
+# aucune entree assets/dexopt, *.prof ou *.profm dans cet APK
+
+      5280  432fbe41ec6c7a7823abc9e19ef80fe22f204b05721bf94a45561533d2a84920  lib/arm64-v8a/libaap.so
+       205  9f9ee50a3736c31b338df27b618f88a2f7446f9dfc0ea64281b10c521722051b  assets/widgets/45-terminal.owl
+     14016  b25620f56b7fd6a1d18db6717c51342d6f7be050a7a89c685f97c277aa01de00  lib/arm64-v8a/libandroid-shmem.so
+      9952  17ee8d0a8f3c2a7b7b2f0b4e1a93c09e4fbdd1c9bfb335fee238c2767c2c03c1  lib/arm64-v8a/libandroidx.graphics.path.so
+     18416  4d0668d1b3aed6bd7cd5cf7cf4caecbfc7e81b2d712f60d39e0b6d36555e176e  lib/arm64-v8a/libfastpath.so
+  22249552  7a2fb92eb67037837c3f0e428bd732fd0d05ced0546d9e740090c07573d8249a  lib/arm64-v8a/libonnxruntime.so
+      6320  66eb88fb063accf3862b307605423ac4717e38f470a21511485ad9e8f3ba8eb8  lib/arm64-v8a/libpixels.so
+      6152  b791106b2004f15d90d3e4903ab5afffdf67f4b5e88abe28223296e92a9c297a  lib/arm64-v8a/libprocstat.so
+     18280  478fd9b314271a0fb04cecebe4059efd7126ad5a4cb6903908e06d4c3a919252  lib/arm64-v8a/libproot-loader.so
+    288720  262fc0ebfa4a8e83a3962df7a03a8675fee6fbc943c8a6943c5f9410a1bc57e2  lib/arm64-v8a/libproot.so
+     31968  ce40c2c623ec11dfa503a5f28ff03fbe99fbd2893c9a5b34fce03e5a8f09e067  lib/arm64-v8a/libscene3d.so
+   5055368  109347a4e3a0934cdbecfe1a09d0b524e74fb42039c1a57c74af43f4b26fafc1  lib/arm64-v8a/libsherpa-onnx-c-api.so
+    277632  3b8bf549d0eb37d88c0569bc6d88215414e58ba9c8cfd6511226c1c5e6ad852f  lib/arm64-v8a/libsherpa-onnx-cxx-api.so
+   5386920  14d1162efb19436f5ce2309378f6c92c01ba089828500107ccdd261e07500b1c  lib/arm64-v8a/libsherpa-onnx-jni.so
+     33120  c37e5d3e1e4ae28f12e43077f765c466779426b4fc488070b762df30563b909b  lib/arm64-v8a/libtalloc.so
+      3800  d4c42ece3735f9c65cfc133fc93fd0887114f8c8283245bdc56a5f3ba1795311  lib/arm64-v8a/libterminal.so
+     15352  6ca8434ce7058da14b6fc258951bdd93c7d6b5ee1b116ff32197f9673a256e6d  lib/arm64-v8a/libwlbridge.so
+
+# sherpa-onnx.aar d'origine (app/libs/, SHA256 4c766e2e74c9d33d595338c21fe3b305c73ba45d47e96a235675c33142a2ec50):
+  22249560  jni/arm64-v8a/libonnxruntime.so  (dans l'AAR; l'APK ne garde que arm64-v8a, abiFilters)
+   5055368  jni/arm64-v8a/libsherpa-onnx-c-api.so  (dans l'AAR; l'APK ne garde que arm64-v8a, abiFilters)
+    277632  jni/arm64-v8a/libsherpa-onnx-cxx-api.so  (dans l'AAR; l'APK ne garde que arm64-v8a, abiFilters)
+   5386920  jni/arm64-v8a/libsherpa-onnx-jni.so  (dans l'AAR; l'APK ne garde que arm64-v8a, abiFilters)

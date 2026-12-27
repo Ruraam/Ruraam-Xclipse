@@ -1,0 +1,178 @@
+[
+  {
+    "path": "Ruraam-Xclipse/toolchain-recovery.tar.zst",
+    "size": 33395,
+    "sha256": "dcd9917017862655366550d553e420b6e14265e29a9a6d9c806d0b7f22ff03cc",
+    "sidecar": "/root/work/xclipse-recovery-20261227/copy/toolchain-recovery.tar.zst.sha256",
+    "sidecar_expected": "dcd9917017862655366550d553e420b6e14265e29a9a6d9c806d0b7f22ff03cc",
+    "sidecar_status": "OK"
+  },
+  {
+    "path": "Ruraam-Xclipse/baselines/v0.1.1-vulkan/Ruraam-Xclipse-v0.1.1-vulkan-signed.apk",
+    "size": 62610035,
+    "sha256": "8497e279e0ff67a78e8546d4b7fbdf5ff0f1b9fa40d4d37056f8c3b14dc5125b",
+    "sidecar": null,
+    "sidecar_expected": null,
+    "sidecar_status": null
+  },
+  {
+    "path": "Ruraam-Xclipse/baselines/v0.1.1-vulkan/Ruraam-Xclipse-v0.1.1-vulkan-reconstruction.tar.zst",
+    "size": 798447897,
+    "sha256": "5412731df14f1ed3ef8e5c4e6ce6bee3bfa1302f605c4d0b76d95342e5257e5c",
+    "sidecar": null,
+    "sidecar_expected": null,
+    "sidecar_status": null
+  },
+  {
+    "path": "Ruraam-Xclipse/baselines/v0.2-zink/Ruraam-Xclipse-v0.2.0-zink-signed.apk",
+    "size": 71048279,
+    "sha256": "1d9314b66bc6a61cb68f12b2825abab5bf349c2b0e81dab08d2052e0e30472df",
+    "sidecar": null,
+    "sidecar_expected": null,
+    "sidecar_status": null
+  },
+  {
+    "path": "Ruraam-Xclipse/baselines/v0.2-zink/Ruraam-Xclipse-v0.2.0-zink-reconstruction.tar.zst",
+    "size": 967332243,
+    "sha256": "32a36f8390e0dd3df08fe4a0655ada5894907a5d6507b01960a62ace51ac710c",
+    "sidecar": null,
+    "sidecar_expected": null,
+    "sidecar_status": null
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-01-Pacman-Fix.zip",
+    "size": 379274300,
+    "sha256": "69ac0f51c9be6ed3238d21b20632c323d22d8cb5db6c139e9025f5eb4d9ea1a3",
+    "sidecar": null,
+    "sidecar_expected": null,
+    "sidecar_status": null
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU.zip",
+    "size": 379527973,
+    "sha256": "2ed187f738f512baada415dd6ec82a094d7497ef03af9a779b979dcb4ebeb1e4",
+    "sidecar": null,
+    "sidecar_expected": null,
+    "sidecar_status": null
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.0-vulkan/omalauncher-xclipse-exp-1.19.0-55.apk",
+    "size": 66323490,
+    "sha256": "240c16583ef2a263f91a4eb2b02436c7466af85559a1ab9c64ba67a52964abe8",
+    "sidecar": null,
+    "sidecar_expected": null,
+    "sidecar_status": null
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.1-vulkan/Ruraam-Xclipse-v0.1.1-vulkan-signed.apk",
+    "size": 62610035,
+    "sha256": "8497e279e0ff67a78e8546d4b7fbdf5ff0f1b9fa40d4d37056f8c3b14dc5125b",
+    "sidecar": "/root/work/xclipse-recovery-20261227/copy/v0.1.1-vulkan/Ruraam-Xclipse-v0.1.1-vulkan-signed.apk.sha256",
+    "sidecar_expected": "8497e279e0ff67a78e8546d4b7fbdf5ff0f1b9fa40d4d37056f8c3b14dc5125b",
+    "sidecar_status": "OK"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2-zink/Ruraam-Xclipse-v0.2.0-zink-signed.apk",
+    "size": 71048279,
+    "sha256": "1d9314b66bc6a61cb68f12b2825abab5bf349c2b0e81dab08d2052e0e30472df",
+    "sidecar": "/root/work/xclipse-recovery-20261227/copy/v0.2-zink/Ruraam-Xclipse-v0.2.0-zink-signed.apk.sha256",
+    "sidecar_expected": "1d9314b66bc6a61cb68f12b2825abab5bf349c2b0e81dab08d2052e0e30472df",
+    "sidecar_status": "OK"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2.1-zink/Ruraam-Xclipse-v0.2.1-zink-signed.apk",
+    "size": 70409303,
+    "sha256": "37f410f7e81b6d4657abf6ce9782a8ae6ea185023b784199c10d538ed4826e29",
+    "sidecar": null,
+    "sidecar_expected": null,
+    "sidecar_status": null
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2.2-zink/Ruraam-Xclipse-v0.2.2-zink-signed.apk",
+    "size": 70413399,
+    "sha256": "62d835aa09c146616f6c302de1aef4f6353e1a92fa9207789e66de237d6fa289",
+    "sidecar": "/root/work/xclipse-recovery-20261227/copy/v0.2.2-zink/Ruraam-Xclipse-v0.2.2-zink-signed.apk.sha256",
+    "sidecar_expected": "62d835aa09c146616f6c302de1aef4f6353e1a92fa9207789e66de237d6fa289",
+    "sidecar_status": "OK"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2.3-zink/Ruraam-Xclipse-v0.2.3-zink-signed.apk",
+    "size": 70659245,
+    "sha256": "40cba72f50afa305ead55995774787e51a066d9d64fd5dd013702757aebbba82",
+    "sidecar": "/root/work/xclipse-recovery-20261227/copy/v0.2.3-zink/Ruraam-Xclipse-v0.2.3-zink-signed.apk.sha256",
+    "sidecar_expected": "40cba72f50afa305ead55995774787e51a066d9d64fd5dd013702757aebbba82",
+    "sidecar_status": "OK"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2.4-zink/Ruraam-Xclipse-v0.2.4-zink-signed.apk",
+    "size": 70663341,
+    "sha256": "0747fa5f8fd3b29da77b0ea8ee64eb44f9ccaa627ba008b7c4efeaa1993ab0f5",
+    "sidecar": "/root/work/xclipse-recovery-20261227/copy/v0.2.4-zink/Ruraam-Xclipse-v0.2.4-zink-signed.apk.sha256",
+    "sidecar_expected": "0747fa5f8fd3b29da77b0ea8ee64eb44f9ccaa627ba008b7c4efeaa1993ab0f5",
+    "sidecar_status": "OK"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.3.0-glvnd/Ruraam-Xclipse-v0.3.0-glvnd-signed.apk",
+    "size": 78351947,
+    "sha256": "2a03f9a2f4db7d39adfd8a77e6541a62a579ca52c48f7613e78d3174d64d7926",
+    "sidecar": "/root/work/xclipse-recovery-20261227/copy/v0.3.0-glvnd/Ruraam-Xclipse-v0.3.0-glvnd-signed.apk.sha256",
+    "sidecar_expected": "2a03f9a2f4db7d39adfd8a77e6541a62a579ca52c48f7613e78d3174d64d7926",
+    "sidecar_status": "OK"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.3.0-glvnd-diag63/Ruraam-Xclipse-v0.3.0-glvnd-diag63-signed.apk",
+    "size": 78360217,
+    "sha256": "26c2bb7c117583cf9880e331680678ffe3c25b1d928c8a36d59c0fcbbd846edc",
+    "sidecar": "/root/work/xclipse-recovery-20261227/copy/v0.3.0-glvnd-diag63/Ruraam-Xclipse-v0.3.0-glvnd-diag63-signed.apk.sha256",
+    "sidecar_expected": "26c2bb7c117583cf9880e331680678ffe3c25b1d928c8a36d59c0fcbbd846edc",
+    "sidecar_status": "OK"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.3.0-glvnd-diag64/Ruraam-Xclipse-v0.3.0-glvnd-diag64-signed.apk",
+    "size": 78364313,
+    "sha256": "19e156c603ac49b4476eab14bbc261a342c1d4319b629a843d41c2c25919e013",
+    "sidecar": "/root/work/xclipse-recovery-20261227/copy/v0.3.0-glvnd-diag64/Ruraam-Xclipse-v0.3.0-glvnd-diag64-signed.apk.sha256",
+    "sidecar_expected": "19e156c603ac49b4476eab14bbc261a342c1d4319b629a843d41c2c25919e013",
+    "sidecar_status": "OK"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.3.0-glvnd-diag65/Ruraam-Xclipse-v0.3.0-glvnd-diag65-signed.apk",
+    "size": 78372505,
+    "sha256": "5df1712cf77ec60061b9dfc8a736ac1ca47957ebd9cdcb903d8f8af584a76e56",
+    "sidecar": "/root/work/xclipse-recovery-20261227/copy/v0.3.0-glvnd-diag65/Ruraam-Xclipse-v0.3.0-glvnd-diag65-signed.apk.sha256",
+    "sidecar_expected": "5df1712cf77ec60061b9dfc8a736ac1ca47957ebd9cdcb903d8f8af584a76e56",
+    "sidecar_status": "OK"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.3.0-glvnd-fix66/Ruraam-Xclipse-v0.3.0-glvnd-fix66-signed.apk",
+    "size": 78384793,
+    "sha256": "8adb2d0bac3c3745705b433441eab5ab27b80c09f9e84a89034f46bfba847f42",
+    "sidecar": "/root/work/xclipse-recovery-20261227/copy/v0.3.0-glvnd-fix66/Ruraam-Xclipse-v0.3.0-glvnd-fix66-signed.apk.sha256",
+    "sidecar_expected": "8adb2d0bac3c3745705b433441eab5ab27b80c09f9e84a89034f46bfba847f42",
+    "sidecar_status": "OK"
+  },
+  {
+    "path": "Ruraam-Xclipse/wayland-trace67/Ruraam-Xclipse-v0.3.0-wayland-trace67-signed.apk",
+    "size": 78397081,
+    "sha256": "a7f87d0167843bba4e01fbf1cc9ef7d206cce04651ef62c30cf9b1c54b950402",
+    "sidecar": "/root/work/xclipse-recovery-20261227/copy/wayland-trace67/Ruraam-Xclipse-v0.3.0-wayland-trace67-signed.apk.sha256",
+    "sidecar_expected": "a7f87d0167843bba4e01fbf1cc9ef7d206cce04651ef62c30cf9b1c54b950402",
+    "sidecar_status": "OK"
+  },
+  {
+    "path": "Ruraam-Xclipse/wayland-opt68/Ruraam-Xclipse-v0.3.0-wayland-opt68-signed.apk",
+    "size": 78405273,
+    "sha256": "29ae0f0e8cddd4b0744701d63cca8046d6c3010644023c21f3448c53ab358372",
+    "sidecar": "/root/work/xclipse-recovery-20261227/copy/wayland-opt68/Ruraam-Xclipse-v0.3.0-wayland-opt68-signed.apk.sha256",
+    "sidecar_expected": "29ae0f0e8cddd4b0744701d63cca8046d6c3010644023c21f3448c53ab358372",
+    "sidecar_status": "OK"
+  },
+  {
+    "path": "Ruraam-Xclipse/wayland-opt69/Ruraam-Xclipse-v0.3.0-wayland-opt69-signed.apk",
+    "size": 78409369,
+    "sha256": "838204f25b18117db0619dabf5f30fa359de11fd2242121df9b6f6bc8e9172b9",
+    "sidecar": "/root/work/xclipse-recovery-20261227/copy/wayland-opt69/Ruraam-Xclipse-v0.3.0-wayland-opt69-signed.apk.sha256",
+    "sidecar_expected": "838204f25b18117db0619dabf5f30fa359de11fd2242121df9b6f6bc8e9172b9",
+    "sidecar_status": "OK"
+  }
+]

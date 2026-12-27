@@ -1,0 +1,2 @@
+# pacman -Q : sortie vide (exit 0) dans ce PRoot le 2026-12-11 - inventaire de repli par /var/lib/pacman/local
+ALPM_DB_VERSION

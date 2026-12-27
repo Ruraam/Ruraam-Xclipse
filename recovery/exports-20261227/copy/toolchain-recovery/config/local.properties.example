@@ -1,0 +1,3 @@
+# Copier en local.properties dans le checkout cible, adapter si le SDK
+# n'est pas en /opt/android-sdk. Aucun secret ici.
+sdk.dir=/opt/android-sdk

@@ -1,0 +1,251 @@
+[INFO] [GameMode] I/O priority raised to best-effort level 0.
+[WARN] [Core info] Core info cache has invalid version - forcing refresh (required v1.3, found v1.2).
+[INFO] [Core info] Wrote to cache file: "/usr/share/libretro/info/core_info.cache".
+[INFO] --libretro argument "mednafen_psx_hw" matches core file "/usr/lib/libretro/mednafen_psx_hw_libretro.so".
+[INFO] === Build =================================================
+[INFO] Capabilities: AES NEON ASIMD CRC32 SHA512 SHA1 SHA256 
+[INFO] Version: 1.22.2
+[INFO] Built: Dec 13 2026
+[INFO] ===========================================================
+[INFO] [Input] Found input driver: "wayland".
+[INFO] [Core] Loading dynamic libretro core from: "/usr/lib/libretro/mednafen_psx_hw_libretro.so".
+[INFO] [Override] Redirecting save file to "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/saves/Beetle PSX HW/game.srm".
+[INFO] [Override] Redirecting save state to "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/states/Beetle PSX HW/game.state".
+[INFO] [Environ] GET_CORE_OPTIONS_VERSION.
+[INFO] [Environ] GET_LANGUAGE: "0".
+[INFO] [Environ] SET_CORE_OPTIONS_V2_INTL.
+[INFO] [Environ] GET_VFS_INTERFACE. Core requested version >= V5, providing V7.
+[INFO] [Environ] GET_LED_INTERFACE.
+[INFO] [Environ] SET_CONTROLLER_INFO.
+[INFO] [Environ] GET_LOG_INTERFACE.
+[INFO] [Environ] GET_SYSTEM_DIRECTORY: "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/system".
+[INFO] [Environ] GET_SAVE_DIRECTORY: "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/saves/Beetle PSX HW".
+[INFO] [Environ] GET_DISK_CONTROL_INTERFACE_VERSION.
+[INFO] [Environ] SET_DISK_CONTROL_EXT_INTERFACE.
+[INFO] [Environ] GET_PERF_INTERFACE.
+[INFO] [Environ] SET_SERIALIZATION_QUIRKS.
+[INFO] [Content] Content loading skipped. Implementation will load it on its own.
+[INFO] [Environ] SET_INPUT_DESCRIPTORS.
+[INFO] [Environ] GET_RUMBLE_INTERFACE.
+[libretro INFO] Rumble interface supported!
+[INFO] [Environ] SET_PIXEL_FORMAT: XRGB8888.
+[INFO] [Environ] SET_CONTROLLER_INFO.
+[libretro INFO] Loading "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/roms/game.iso"
+[libretro INFO] Raw track image (no cue/toc) detected; treating as single MODE2/2352 data track.
+[libretro INFO] Checking if required firmware is present...
+[libretro INFO] Searching for firmware checksum: 0555C6FAE8906F3F09BAF5988F00E55F88E9F30B
+[libretro INFO] Firmware is missing: scph5501.bin
+[libretro INFO] Controller 1: PlayStation Controller
+[libretro INFO] Controller 2: PlayStation Controller
+[libretro INFO] Controller 3: PlayStation Controller
+[libretro INFO] Controller 4: PlayStation Controller
+[libretro INFO] Controller 5: PlayStation Controller
+[libretro INFO] Controller 6: PlayStation Controller
+[libretro INFO] Controller 7: PlayStation Controller
+[libretro INFO] Controller 8: PlayStation Controller
+[INFO] [Environ] SET_INPUT_DESCRIPTORS.
+[INFO] [Environ] GET_PREFERRED_HW_RENDER, video driver: "vulkan"...
+[INFO] [Environ] GET_PREFERRED_HW_RENDER: RETRO_HW_CONTEXT_VULKAN.
+[INFO] [GameMode] No system bus; the performance profile is not held.
+[INFO] [HW] Requesting Vulkan context.
+[INFO] [Environ] SET_HW_RENDER_CONTEXT_NEGOTIATION_INTERFACE.
+[INFO] [Environ] SET_MEMORY_MAPS.
+[INFO] [Core] Version of libretro API: 1, Compiled against API: 1
+[INFO] [Core] Geometry: 320x240, Aspect: 1.2190, FPS: 59.9400, Sample rate: 44100 Hz.
+[INFO] [Video] Set video size to: 879x720.
+[INFO] [Video] Using HW render, vulkan driver forced.
+[INFO] [Wayland] Registered interface wl_compositor at version 4.
+[INFO] [Wayland] Registered interface wl_shm at version 1.
+[INFO] [Wayland] Registered interface wl_output at version 3.
+[INFO] [Wayland] Registered interface wl_seat at version 5.
+[INFO] [Wayland] Registered interface wl_data_device_manager at version 3.
+[INFO] [Wayland] Registered interface xdg_wm_base at version 3.
+[INFO] [Wayland] Registered interface zxdg_decoration_manager_v1 at version 1.
+[INFO] [Wayland] Compositor doesn't support the zwp_idle_inhibit_manager_v1 protocol.
+[INFO] [Wayland] Compositor doesn't support the wp_viewporter protocol.
+[INFO] [Wayland] Compositor doesn't support the wp_fractional_scale_manager_v1 protocol.
+[INFO] [Wayland] Compositor doesn't support the wp_cursor_shape_manager_v1 protocol.
+[INFO] [Wayland] Compositor doesn't support the wp_content_type_manager_v1 protocol.
+[INFO] [Wayland] Compositor doesn't support the zwp_pointer_constraints_v1 protocol.
+[INFO] [Wayland] Compositor doesn't support the zwp_relative_pointer_manager_v1 protocol.
+[INFO] [Wayland] Compositor doesn't support the wp_single_pixel_buffer_manager_v1 protocol.
+[INFO] [Wayland] Compositor doesn't support the xdg_toplevel_icon_manager_v1 protocol.
+[INFO] [Wayland] Compositor doesn't support the xdg_toplevel_tag_manager_v1 protocol.
+[INFO] [Wayland]: Compositor doesn't support the wp_presentation protocol.
+[INFO] [Wayland] Compositor doesn't support the wp_tearing_control_manager_v1 protocol.
+Failed to load plugin: 'libgtk-3.so.0: cannot open shared object file: No such file or directory'
+[INFO] [Vulkan] Vulkan dynamic library loaded.
+[INFO] [Vulkan] Got HW context negotiation interface 2.
+amdgpu: DRM version is 3.42.0 (< 3.59); continuing.
+[INFO] [Vulkan] Found GPU #0: "AMD Radeon Graphics (RADV MAGELLAN CARL)".
+[INFO] [Vulkan] Using GPU #0: "AMD Radeon Graphics (RADV MAGELLAN CARL)".
+[libretro INFO] Selected Vulkan GPU: AMD Radeon Graphics (RADV MAGELLAN CARL)
+[libretro INFO] GPU supports Vulkan 1.1.
+[INFO] [Vulkan] Using fences for WSI acquire, mailbox emulation available.
+[INFO] [Vulkan] Driver Pacing available (VK_AMD_anti_lag).
+[INFO] [Vulkan] Got 4 swapchain images.
+[INFO] [Vulkan] Using resolution 2637x2160.
+[INFO] [Vulkan] Source is SDR (32-bit), swapchain SDR.
+[INFO] [Vulkan] Using BGRA8888 format.
+[INFO] [Vulkan] Loading stock shader.
+[INFO] [Input] Found joypad driver: "udev".
+[INFO] [Video] Found display server: "wayland".
+[INFO] [Lease] The compositor offers no DRM leases.
+[libretro INFO] [Vulkan pipeline cache] loaded 7428 bytes from /root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/saves/Beetle PSX HW/Beetle PSX HW/vulkan_pipeline_cache_0000144d000073a0_d151f35739f8d4768e8714dbe647e9fe.bin
+[libretro INFO] num hd textures: 0
+[libretro INFO] num hd page textures: 0
+[libretro INFO] hd texture io pool: 1 worker(s)
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating descriptor set layout.
+[libretro INFO] Creating descriptor set layout.
+[libretro INFO] Creating descriptor set layout.
+[libretro INFO] Creating pipeline layout.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating descriptor set layout.
+[libretro INFO] Creating pipeline layout.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating descriptor set layout.
+[libretro INFO] Creating pipeline layout.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating descriptor set layout.
+[libretro INFO] Creating pipeline layout.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating pipeline layout.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating descriptor set layout.
+[libretro INFO] Creating pipeline layout.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating descriptor set layout.
+[libretro INFO] Creating pipeline layout.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating descriptor set layout.
+[libretro INFO] Creating pipeline layout.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating descriptor set layout.
+[libretro INFO] Creating pipeline layout.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating descriptor set layout.
+[libretro INFO] Creating pipeline layout.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating pipeline layout.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating descriptor set layout.
+[libretro INFO] Creating pipeline layout.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating descriptor set layout.
+[libretro INFO] Creating pipeline layout.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating pipeline layout.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating descriptor set layout.
+[libretro INFO] Creating pipeline layout.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating descriptor set layout.
+[libretro INFO] Creating pipeline layout.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating pipeline layout.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating pipeline layout.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating pipeline layout.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating pipeline layout.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating descriptor set layout.
+[libretro INFO] Creating pipeline layout.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating pipeline layout.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating pipeline layout.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating pipeline layout.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating pipeline layout.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating descriptor set layout.
+[libretro INFO] Creating pipeline layout.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating pipeline layout.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating pipeline layout.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating pipeline layout.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating pipeline layout.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating descriptor set layout.
+[libretro INFO] Creating pipeline layout.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating descriptor set layout.
+[libretro INFO] Creating pipeline layout.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating descriptor set layout.
+[libretro INFO] Creating pipeline layout.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating descriptor set layout.
+[libretro INFO] Creating pipeline layout.
+[libretro INFO] Creating shader module.
+[libretro INFO] Creating descriptor set layout.
+[libretro INFO] Creating pipeline layout.
+[INFO] [Audio] Set audio input rate to: 44144.14 Hz.
+[INFO] [Audio] Starting threaded audio driver...
+[INFO] [Audio] Audio thread priority raised.
+[INFO] [PulseAudio] Requested 24576 bytes buffer, got 20480.
+[INFO] [Audio] Threaded pipeline: Ring holds 4096 frames of 2-channel int16 core audio.
+[INFO] [Audio] Driver "pulse" reports a 20480-byte buffer: 53.3 ms of 2-channel float at 48000 Hz against a 64 ms latency setting; rate control holds it near 26.7 ms.
+[INFO] [ALSA] Using ALSA version 1.2.16.1.
+[INFO] [Microphone] Initialized microphone driver.
+[INFO] [Display] Found display driver: "vulkan".
+[INFO] [NetCMD] bringing_up_command_interface_at_port 55355 (all interfaces).
+[INFO] [Playlist] Loading favorites file: "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/playlists/builtin/content_favorites.lpl".
+[INFO] [Playlist] Loading history file: "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/playlists/builtin/content_history.lpl".
+[INFO] [Playlist] Loading history file: "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/playlists/builtin/content_image_history.lpl".
+[INFO] [Playlist] Loading history file: "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/playlists/builtin/content_music_history.lpl".
+[INFO] [Playlist] Written to file: "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/playlists/builtin/content_history.lpl".
+[WARN] [Content] Required firmware is missing: "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/system/scph5500.bin".
+[WARN] [Content] Required firmware is missing: "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/system/scph5501.bin".
+[WARN] [Content] Required firmware is missing: "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/system/scph5502.bin".
+[INFO] [Input] Controllers of the "udev" driver are read through a snapshot taken once a poll.
+[INFO] [Video] Main window display: "Monitor 1".
+[libretro INFO] [Analog] Video cable: none (no simulation) (scaling 1x, NTSC)
+[libretro INFO] Creating render pass.
+[libretro INFO] Creating render pass.
+[INFO] [Audio] Resampler "sinc" path: "float".
+[libretro INFO] Creating render pass.
+[libretro INFO] Creating render pass.
+[libretro INFO] [hdcache] alloc: 64 MiB total device memory, 0 MiB reclaimable pool
+[libretro INFO] [hdcache] alloc: 64 MiB total device memory, 0 MiB reclaimable pool
+[INFO] [Runtime] Content ran for a total of: 00 hours, 00 minutes, 10 seconds.
+[INFO] [SRAM] Saved successfully to "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/saves/Beetle PSX HW/game.srm" (unchanged, skipping write).
+[INFO] [Core] Unloading game...
+[INFO] [Core] Unloading core...
+[INFO] [Core] Unloading core symbols...
+[INFO] [Core] Saved core options file to "/root/.config/retroarch/config/Beetle PSX HW/Beetle PSX HW.opt".
+[INFO] [DBus] The session bus has no screensaver to suspend.

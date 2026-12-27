@@ -1,0 +1,19 @@
+Archive:  /root/work/xclipse-recovery-20261227/_tmp_hash/PR-01-Pacman-Fix.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+     2549  2026-12-12 18:22   PR-01-Pacman-Fix/INTEGRATION.md
+     3989  2026-12-12 17:35   PR-01-Pacman-Fix/PR-DESCRIPTION.md
+       87  2026-12-12 17:35   PR-01-Pacman-Fix/PR-TITLE.txt
+     3324  2026-12-12 17:36   PR-01-Pacman-Fix/README.md
+     1357  2026-12-12 18:22   PR-01-Pacman-Fix/SHA256SUMS
+     2630  2026-12-12 17:35   PR-01-Pacman-Fix/TEST-REPORT.md
+     1234  2026-12-12 17:35   PR-01-Pacman-Fix/evidence/sandbox-reproduction.txt
+     9445  2026-12-12 18:22   PR-01-Pacman-Fix/pacman-fix.patch
+379423359  2026-12-12 18:22   PR-01-Pacman-Fix/pr1-pacman-copy-fix.bundle
+     1201  2026-12-12 17:15   PR-01-Pacman-Fix/sources/app/src/main/assets/widgets/examples/95-updates.owl
+     7402  2026-12-12 17:15   PR-01-Pacman-Fix/sources/app/src/main/kotlin/dev/omalauncher/linux/SystemUpdates.kt
+     7331  2026-12-12 17:15   PR-01-Pacman-Fix/sources/app/src/main/kotlin/dev/omalauncher/voice/ModelFiles.kt
+     2293  2026-12-12 17:15   PR-01-Pacman-Fix/sources/app/src/main/kotlin/dev/omalauncher/wayland/Keymap.kt
+     4556  2026-12-12 17:15   PR-01-Pacman-Fix/sources/app/src/test/kotlin/dev/omalauncher/linux/SystemUpdatesTest.kt
+---------                     -------
+379470757                     14 files

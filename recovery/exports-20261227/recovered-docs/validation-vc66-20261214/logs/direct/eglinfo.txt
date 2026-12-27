@@ -1,0 +1,80 @@
+amdgpu: DRM version is 3.42.0 (< 3.59); continuing.
+MESA-EGL: warning: ruraam wl_shm fallback: opened validated Xclipse render node /dev/dri/renderD128 (amdgpu 0x144d:0x73a0)
+amdgpu: DRM version is 3.42.0 (< 3.59); continuing.
+amdgpu: DRM version is 3.42.0 (< 3.59); continuing.
+amdgpu: DRM version is 3.42.0 (< 3.59); continuing.
+GBM platform:
+EGL API version: 1.5
+EGL vendor string: Mesa Project
+EGL version string: 1.5
+EGL client APIs: OpenGL OpenGL_ES 
+OpenGL core profile vendor: Mesa
+OpenGL core profile renderer: zink Vulkan 1.4(AMD Radeon Graphics (RADV MAGELLAN CARL) (MESA_RADV))
+OpenGL core profile version: 4.6 (Core Profile) Mesa 27.0.0-devel (git-f390577db1)
+OpenGL core profile shading language version: 4.60
+OpenGL compatibility profile vendor: Mesa
+OpenGL compatibility profile renderer: zink Vulkan 1.4(AMD Radeon Graphics (RADV MAGELLAN CARL) (MESA_RADV))
+OpenGL compatibility profile version: 4.6 (Compatibility Profile) Mesa 27.0.0-devel (git-f390577db1)
+OpenGL compatibility profile shading language version: 4.60
+OpenGL ES profile vendor: Mesa
+OpenGL ES profile renderer: zink Vulkan 1.4(AMD Radeon Graphics (RADV MAGELLAN CARL) (MESA_RADV))
+OpenGL ES profile version: OpenGL ES 3.2 Mesa 27.0.0-devel (git-f390577db1)
+OpenGL ES profile shading language version: OpenGL ES GLSL ES 3.20
+
+Wayland platform:
+EGL API version: 1.5
+EGL vendor string: Mesa Project
+EGL version string: 1.5
+EGL client APIs: OpenGL OpenGL_ES 
+OpenGL core profile vendor: Mesa
+OpenGL core profile renderer: zink Vulkan 1.4(AMD Radeon Graphics (RADV MAGELLAN CARL) (MESA_RADV))
+OpenGL core profile version: 4.6 (Core Profile) Mesa 27.0.0-devel (git-f390577db1)
+OpenGL core profile shading language version: 4.60
+OpenGL compatibility profile vendor: Mesa
+OpenGL compatibility profile renderer: zink Vulkan 1.4(AMD Radeon Graphics (RADV MAGELLAN CARL) (MESA_RADV))
+OpenGL compatibility profile version: 4.6 (Compatibility Profile) Mesa 27.0.0-devel (git-f390577db1)
+OpenGL compatibility profile shading language version: 4.60
+OpenGL ES profile vendor: Mesa
+OpenGL ES profile renderer: zink Vulkan 1.4(AMD Radeon Graphics (RADV MAGELLAN CARL) (MESA_RADV))
+OpenGL ES profile version: OpenGL ES 3.2 Mesa 27.0.0-devel (git-f390577db1)
+OpenGL ES profile shading language version: OpenGL ES GLSL ES 3.20
+
+Surfaceless platform:
+EGL API version: 1.5
+EGL vendor string: Mesa Project
+EGL version string: 1.5
+EGL client APIs: OpenGL OpenGL_ES 
+OpenGL core profile vendor: Mesa
+OpenGL core profile renderer: zink Vulkan 1.4(AMD Radeon Graphics (RADV MAGELLAN CARL) (MESA_RADV))
+OpenGL core profile version: 4.6 (Core Profile) Mesa 27.0.0-devel (git-f390577db1)
+OpenGL core profile shading language version: 4.60
+OpenGL compatibility profile vendor: Mesa
+OpenGL compatibility profile renderer: zink Vulkan 1.4(AMD Radeon Graphics (RADV MAGELLAN CARL) (MESA_RADV))
+OpenGL compatibility profile version: 4.6 (Compatibility Profile) Mesa 27.0.0-devel (git-f390577db1)
+OpenGL compatibility profile shading language version: 4.60
+OpenGL ES profile vendor: Mesa
+OpenGL ES profile renderer: zink Vulkan 1.4(AMD Radeon Graphics (RADV MAGELLAN CARL) (MESA_RADV))
+OpenGL ES profile version: OpenGL ES 3.2 Mesa 27.0.0-devel (git-f390577db1)
+OpenGL ES profile shading language version: OpenGL ES GLSL ES 3.20
+
+Device platform:
+Device #0:
+
+Platform Device platform:
+EGL API version: 1.5
+EGL vendor string: Mesa Project
+EGL version string: 1.5
+EGL client APIs: OpenGL OpenGL_ES 
+OpenGL core profile vendor: Mesa
+OpenGL core profile renderer: zink Vulkan 1.4(AMD Radeon Graphics (RADV MAGELLAN CARL) (MESA_RADV))
+OpenGL core profile version: 4.6 (Core Profile) Mesa 27.0.0-devel (git-f390577db1)
+OpenGL core profile shading language version: 4.60
+OpenGL compatibility profile vendor: Mesa
+OpenGL compatibility profile renderer: zink Vulkan 1.4(AMD Radeon Graphics (RADV MAGELLAN CARL) (MESA_RADV))
+OpenGL compatibility profile version: 4.6 (Compatibility Profile) Mesa 27.0.0-devel (git-f390577db1)
+OpenGL compatibility profile shading language version: 4.60
+OpenGL ES profile vendor: Mesa
+OpenGL ES profile renderer: zink Vulkan 1.4(AMD Radeon Graphics (RADV MAGELLAN CARL) (MESA_RADV))
+OpenGL ES profile version: OpenGL ES 3.2 Mesa 27.0.0-devel (git-f390577db1)
+OpenGL ES profile shading language version: OpenGL ES GLSL ES 3.20
+

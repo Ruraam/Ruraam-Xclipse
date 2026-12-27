@@ -1,0 +1,152 @@
+[INFO] [GameMode] I/O priority raised to best-effort level 0.
+[INFO] [GameMode] No system bus; the performance profile is not held.
+[WARN] [Core info] Core info cache has invalid version - forcing refresh (required v1.3, found v1.2).
+[INFO] [Core info] Wrote to cache file: "/usr/share/libretro/info/core_info.cache".
+[INFO] --libretro argument "mednafen_psx_hw" matches core file "/usr/lib/libretro/mednafen_psx_hw_libretro.so".
+[INFO] === Build =================================================
+[INFO] Capabilities: AES NEON ASIMD CRC32 SHA512 SHA1 SHA256 
+[INFO] Version: 1.22.2
+[INFO] Built: Dec 13 2026
+[INFO] ===========================================================
+[INFO] [Input] Found input driver: "wayland".
+[INFO] [Core] Loading dynamic libretro core from: "/usr/lib/libretro/mednafen_psx_hw_libretro.so".
+[INFO] [Config] Loading config: "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/config/retroarch-gl.cfg".
+[INFO] [Config] Appending config: "/root/Ruraam-Xclipse-dev/validation-phase4e-public-prep-20261213/notes/append-glcore-scale1.cfg".
+[INFO] [Override] Redirecting save file to "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/saves/Beetle PSX HW/game.srm".
+[INFO] [Override] Redirecting save state to "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/states/Beetle PSX HW/game.state".
+[INFO] [Environ] GET_CORE_OPTIONS_VERSION.
+[INFO] [Environ] GET_LANGUAGE: "0".
+[INFO] [Environ] SET_CORE_OPTIONS_V2_INTL.
+[INFO] [Environ] GET_VFS_INTERFACE. Core requested version >= V5, providing V7.
+[INFO] [Environ] GET_LED_INTERFACE.
+[INFO] [Environ] SET_CONTROLLER_INFO.
+[INFO] [Environ] GET_LOG_INTERFACE.
+[INFO] [Environ] GET_SYSTEM_DIRECTORY: "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/system".
+[INFO] [Environ] GET_SAVE_DIRECTORY: "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/saves/Beetle PSX HW".
+[INFO] [Environ] GET_DISK_CONTROL_INTERFACE_VERSION.
+[INFO] [Environ] SET_DISK_CONTROL_EXT_INTERFACE.
+[INFO] [Environ] GET_PERF_INTERFACE.
+[INFO] [Environ] SET_SERIALIZATION_QUIRKS.
+[INFO] [Content] Content loading skipped. Implementation will load it on its own.
+[INFO] [Environ] SET_INPUT_DESCRIPTORS.
+[INFO] [Environ] GET_RUMBLE_INTERFACE.
+[libretro INFO] Rumble interface supported!
+[INFO] [Environ] SET_PIXEL_FORMAT: XRGB8888.
+[INFO] [Environ] SET_CONTROLLER_INFO.
+[libretro INFO] Loading "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/roms/game.iso"
+[libretro INFO] Raw track image (no cue/toc) detected; treating as single MODE2/2352 data track.
+[libretro INFO] Checking if required firmware is present...
+[libretro INFO] Searching for firmware checksum: 0555C6FAE8906F3F09BAF5988F00E55F88E9F30B
+[libretro INFO] Firmware is missing: scph5501.bin
+[libretro INFO] Controller 1: PlayStation Controller
+[libretro INFO] Controller 2: PlayStation Controller
+[libretro INFO] Controller 3: PlayStation Controller
+[libretro INFO] Controller 4: PlayStation Controller
+[libretro INFO] Controller 5: PlayStation Controller
+[libretro INFO] Controller 6: PlayStation Controller
+[libretro INFO] Controller 7: PlayStation Controller
+[libretro INFO] Controller 8: PlayStation Controller
+[INFO] [Environ] SET_INPUT_DESCRIPTORS.
+[INFO] [Environ] GET_PREFERRED_HW_RENDER, video driver: "glcore"...
+[INFO] [Environ] GET_PREFERRED_HW_RENDER: RETRO_HW_CONTEXT_OPENGL_CORE.
+[INFO] [Environ] SET_PIXEL_FORMAT: XRGB8888.
+[INFO] [Environ] GET_PREFERRED_HW_RENDER, video driver: "glcore"...
+[INFO] [Environ] GET_PREFERRED_HW_RENDER: RETRO_HW_CONTEXT_OPENGL_CORE.
+[libretro INFO] [rhi_gl_open] requesting hardware render context: OpenGL Core 3.3+
+[INFO] [HW] Requesting core OpenGL context (3.3).
+[INFO] [Environ] SET_MEMORY_MAPS.
+[INFO] [Core] Version of libretro API: 1, Compiled against API: 1
+[INFO] [Core] Geometry: 320x240, Aspect: 1.2190, FPS: 59.9400, Sample rate: 44100 Hz.
+[INFO] [Video] Set video size to: 293x240.
+[INFO] [Video] Using HW render, glcore driver forced.
+[INFO] [Wayland] Registered interface wl_compositor at version 4.
+[INFO] [Wayland] Registered interface wl_shm at version 1.
+[INFO] [Wayland] Registered interface wl_output at version 3.
+[INFO] [Wayland] Registered interface wl_seat at version 5.
+[INFO] [Wayland] Registered interface wl_data_device_manager at version 3.
+[INFO] [Wayland] Registered interface xdg_wm_base at version 3.
+[INFO] [Wayland] Registered interface zxdg_decoration_manager_v1 at version 1.
+[INFO] [Wayland] Compositor doesn't support the zwp_idle_inhibit_manager_v1 protocol.
+[INFO] [Wayland] Compositor doesn't support the wp_viewporter protocol.
+[INFO] [Wayland] Compositor doesn't support the wp_fractional_scale_manager_v1 protocol.
+[INFO] [Wayland] Compositor doesn't support the wp_cursor_shape_manager_v1 protocol.
+[INFO] [Wayland] Compositor doesn't support the wp_content_type_manager_v1 protocol.
+[INFO] [Wayland] Compositor doesn't support the zwp_pointer_constraints_v1 protocol.
+[INFO] [Wayland] Compositor doesn't support the zwp_relative_pointer_manager_v1 protocol.
+[INFO] [Wayland] Compositor doesn't support the wp_single_pixel_buffer_manager_v1 protocol.
+[INFO] [Wayland] Compositor doesn't support the xdg_toplevel_icon_manager_v1 protocol.
+[INFO] [Wayland] Compositor doesn't support the xdg_toplevel_tag_manager_v1 protocol.
+[INFO] [Wayland]: Compositor doesn't support the wp_presentation protocol.
+[INFO] [Wayland] Compositor doesn't support the wp_tearing_control_manager_v1 protocol.
+Failed to load plugin: 'libgtk-3.so.0: cannot open shared object file: No such file or directory'
+amdgpu: DRM version is 3.42.0 (< 3.59); continuing.
+[INFO] [EGL] Found EGL client version >= 1.5, trying eglGetPlatformDisplay.
+MESA-EGL: warning: ruraam wl_shm fallback: opened validated Xclipse render node /dev/dri/renderD128 (amdgpu 0x144d:0x73a0)
+amdgpu: DRM version is 3.42.0 (< 3.59); continuing.
+[INFO] [EGL] EGL version: 1.5.
+[INFO] [GLCore] Found GL context: "wayland".
+[INFO] [GLCore] Detecting screen resolution: 1440x3120.
+[INFO] [EGL] Created shared context: 0x7f802add40.
+[INFO] [EGL] Current context: 0x7f9016ff90.
+[INFO] [GLCore] Initializing HW render (1024x1024).
+[INFO] [GLCore] Max texture size: 16384 px, renderbuffer size: 16384 px.
+[INFO] [GLCore] Source is SDR (32-bit), output SDR.
+[INFO] [GLCore] Vendor: Mesa, Renderer: zink Vulkan 1.4(AMD Radeon Graphics (RADV MAGELLAN CARL) (MESA_RADV)).
+[INFO] [GLCore] Version: 4.6 (Core Profile) Mesa 27.0.0-devel (git-f390577db1).
+[INFO] [GLCore] Views copied by glCopyImageSubData.
+[INFO] [GLCore] Using resolution 879x720.
+[INFO] [GLCore] Using Slang shader backend.
+[INFO] [GLCore] Loading stock shader.
+[INFO] [GLCore] Building pass #0 (N/A)
+[INFO] [Slang] Reflected pass 0 from the compiler's tables.
+[INFO] [GLCore] Linked the compiler's GLSL directly.
+[INFO] [GLCore] Not using frame history.
+[INFO] [GLCore] Not using framebuffer feedback.
+[INFO] [Input] Found joypad driver: "udev".
+[INFO] [Video] Found display server: "wayland".
+[libretro INFO] [gl_caps] Mesa | zink Vulkan 1.4(AMD Radeon Graphics (RADV MAGELLAN CARL) (MESA_RADV)) | 4.6 (Core Profile) Mesa 27.0.0-devel (git-f390577db1)
+[libretro INFO] [gl_caps] api=Desktop profile=Core version=4.6 (packed 0x0406)
+[libretro INFO] [gl_caps] glBlitFramebuffer:  available
+[libretro INFO] [gl_caps] glCopyImageSubData: available
+[libretro INFO] [gl_caps] compute shaders: yes (analog chroma trap available)
+[INFO] [Lease] The compositor offers no DRM leases.
+[libretro INFO] num hd textures: 0
+[libretro INFO] num hd page textures: 0
+[libretro INFO] hd texture io pool: 1 worker(s)
+[INFO] [Audio] Set audio input rate to: 44144.14 Hz.
+[INFO] [Audio] Starting threaded audio driver...
+[INFO] [Audio] Audio thread priority raised.
+[INFO] [PulseAudio] Requested 24576 bytes buffer, got 20480.
+[INFO] [Audio] Threaded pipeline: Ring holds 4096 frames of 2-channel int16 core audio.
+[INFO] [Audio] Driver "pulse" reports a 20480-byte buffer: 53.3 ms of 2-channel float at 48000 Hz against a 64 ms latency setting; rate control holds it near 26.7 ms.
+[INFO] [ALSA] Using ALSA version 1.2.16.1.
+[INFO] [Microphone] Initialized microphone driver.
+[INFO] [Display] Found display driver: "glcore".
+[INFO] [NetCMD] bringing_up_command_interface_at_port 55355 (all interfaces).
+[INFO] [Playlist] Loading favorites file: "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/playlists/builtin/content_favorites.lpl".
+[INFO] [Playlist] Loading history file: "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/playlists/builtin/content_history.lpl".
+[INFO] [Playlist] Loading history file: "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/playlists/builtin/content_image_history.lpl".
+[INFO] [Playlist] Loading history file: "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/playlists/builtin/content_music_history.lpl".
+[INFO] [Playlist] Written to file: "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/playlists/builtin/content_history.lpl".
+[WARN] [Content] Required firmware is missing: "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/system/scph5500.bin".
+[WARN] [Content] Required firmware is missing: "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/system/scph5501.bin".
+[WARN] [Content] Required firmware is missing: "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/system/scph5502.bin".
+[INFO] [Input] Controllers of the "udev" driver are read through a snapshot taken once a poll.
+[INFO] [Video] Main window display: "Monitor 1".
+[INFO] [GLCore] Frames drawn straight from the core's texture.
+[INFO] [Audio] Resampler "sinc" path: "float".
+[libretro INFO] [hdcache] last 300f: 0 decodes, 0 gpu-uploads (peak 0/frame), 0 attaches
+[libretro INFO] [hdcache] mode=eager ; replace=upload-rect ; ram 0/2048 MB (0 entries) ; vram 0/3072 MB (0 entries)
+[libretro INFO] [hdcache] fused: 0 pages, 0.0 MiB
+[libretro INFO] [hdcache] prefetch: journal 0 links; last 300f: 0 predicted loads, 0 inline uploads, 0 pool waits (0 timeouts)
+[libretro INFO] [hdcache] last 300f: 0 decodes, 0 gpu-uploads (peak 0/frame), 0 attaches
+[libretro INFO] [hdcache] mode=eager ; replace=upload-rect ; ram 0/2048 MB (0 entries) ; vram 0/3072 MB (0 entries)
+[libretro INFO] [hdcache] fused: 0 pages, 0.0 MiB
+[libretro INFO] [hdcache] prefetch: journal 0 links; last 300f: 0 predicted loads, 0 inline uploads, 0 pool waits (0 timeouts)
+[INFO] [Runtime] Content ran for a total of: 00 hours, 00 minutes, 10 seconds.
+[INFO] [SRAM] Saved successfully to "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/saves/Beetle PSX HW/game.srm" (unchanged, skipping write).
+[INFO] [Core] Unloading game...
+[INFO] [Core] Unloading core...
+[INFO] [Core] Unloading core symbols...
+[INFO] [Core] Saved core options file to "/root/.config/retroarch/config/Beetle PSX HW/Beetle PSX HW.opt".
+[INFO] [DBus] The session bus has no screensaver to suspend.

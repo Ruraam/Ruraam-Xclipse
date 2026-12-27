@@ -1,0 +1,55 @@
+== setup: sync into fake root ==
+ extra downloading...
+ alarm downloading...
+ aur downloading...
+sync exit: 0
+== S1: O_EXCL token held -> pacman must fail to lock ==
+token created by holder
+:: Synchronizing package databases...
+error: failed to synchronize all databases (unable to lock database)
+S1 pacman exit: 1 (expect nonzero: unable to lock database)
+== S2: token removed -> pacman locks fine ==
+ alarm downloading...
+ aur downloading...
+S2 pacman exit: 0 (expect 0)
+ls: cannot access '/tmp/opencode/fake-pacman-root2/var/lib/pacman/db.lck': No such file or directory
+== S3: live transaction detection ==
+db.lck during txn:
+---------- 1 root root 0 Dec 14 23:54 /tmp/opencode/fake-pacman-root2/var/lib/pacman/db.lck
+flock tryLock during live txn: SUCCEEDED (libalpm does not flock)
+O_EXCL create during live txn: FileExists (token protocol detects it)
+txn exit: 0
+    perl: for mtrace
+installing lmdb...
+ls: cannot access '/tmp/opencode/fake-pacman-root2/var/lib/pacman/db.lck': No such file or directory
+lmdb 0.9.35-1
+== S4: killed transaction leaves stale token; recovery ==
+/tmp/opencode/libalpm-lock-test.sh: line 66: 18572 Killed                     timeout 600 $PAC -S --needed --noconfirm gdbm > /tmp/opencode/fake-txn4.log 2>&1
+after SIGKILL pacman: db.lck:
+---------- 1 root root 0 Dec 14 23:54 /tmp/opencode/fake-pacman-root2/var/lib/pacman/db.lck
+local entries now:
+ALPM_DB_VERSION
+filesystem-2025.10.12-1
+glibc-2.43+r22+g8362e8ce10b2-2
+iana-etc-20260617-1
+libgcc-16.1.1+r12+g301eb08fa2c5-1
+libstdc++-16.1.1+r12+g301eb08fa2c5-1
+linux-api-headers-7.3-1
+lmdb-0.9.35-1
+ncurses-6.6-2
+tzdata-2026f-1
+:: Synchronizing package databases...
+error: failed to synchronize all databases (unable to lock database)
+S4a pacman with stale token exit: 1 (expect nonzero)
+stale token removed (releasePacman lifecycle point: previous guest processes are dead)
+looking for conflicting packages...
+warning: could not fully load metadata for package ncurses-6.6-2
+error: failed to prepare transaction (invalid or corrupted package)
+S4b recovery install exit: 1 (expect 0)
+error: could not open file /tmp/opencode/fake-pacman-root2/var/lib/pacman/local/ncurses-6.6-2/desc: No such file or directory
+error: package 'gdbm' was not found
+lmdb 0.9.35-1
+:: Processing package changes...
+installing expat...
+S4c successive normal transaction exit: 0 (expect 0)
+== done ==

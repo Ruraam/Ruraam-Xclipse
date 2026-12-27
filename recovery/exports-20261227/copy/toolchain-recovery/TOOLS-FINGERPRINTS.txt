@@ -1,0 +1,127 @@
+Ruraam-Xclipse Lot P2 — empreintes des outils (inventaire lecture seule, 2026-12-11)
+Hôte: Linux aarch64 (noyau 6.1.157-android14-11), Arch Linux ARM sous PRoot OmaLauncher
+Checkout d'origine: /root/omalauncher-src, commit cc483051d2767e9aec04327ac782119b9082cfc7
+  ("exp: freeze Ruraam-Xclipse v0.1.0 Vulkan APK 1.19.0-55", branche exp/xclipse-native-shm)
+APK fonctionnel de référence: SHA256 240c16583ef2a263f91a4eb2b02436c7466af85559a1ab9c64ba67a52964abe8
+  (identique dans /sdcard/Download/, app/build/outputs/apk/foss/debug/ et la baseline v0.1.0-vulkan)
+
+== Système aarch64 (/usr/bin, /usr/lib/jvm) ==
+java/javac système: OpenJDK 17.0.21.1+2 (2026-11-17), aarch64, /usr/lib/jvm/java-17-openjdk
+  b4b6a316b848361bfaf61157c9542b60aa28070cc02f3d4e709ad6daea5ecd93  /usr/lib/jvm/java-17-openjdk/bin/java
+clang/clang++ système: clang 23.1.5, cible aarch64-unknown-linux-gnu, /usr/bin/clang -> clang-23
+  f49c8df5bf2c0751930040b0c15cab662c30de7a17085b572077cdcebacbd9bb  /usr/bin/clang-23
+ld.lld système: LLD 23.1.5, /usr/bin/ld.lld -> lld
+  64b468cef23549173b824caf0fcd1adabe8942b39cfbb7fdd4befb30ea018328  /usr/bin/ld.lld
+llvm-ar système: LLVM 23.1.5
+  9f721e7e1fd5997ef1b974965ebad664f506cbc1b36b663d76d7f24425617aa3  /usr/bin/llvm-ar
+llvm-strip système: LLVM 23.1.5, /usr/bin/llvm-strip -> llvm-objcopy
+  382e2acaaffd0a8427e075308fd46f4ec9b86d2e4fb17b0758022eb613999787  /usr/bin/llvm-strip
+cmake système: 4.5.1
+  7109e99abe9b20f0e7b9032f76e215e32f956f18e90bb1886517d63b42038a1e  /usr/bin/cmake
+ninja système: 1.13.2
+  671136a3af44c776f00c72fbdb6b2b04fd723394d12ef1570642ea78179002d5  /usr/bin/ninja
+gcc système: 16.1.1 (20260430); ld.bfd 2.46.0; glibc 2.43; meson 1.12.1 (RADV, hors APK)
+  741ced8152a820a28ab88603dd1ceb2343245728ac784839e4b5390f2411890e  /usr/bin/gcc
+python3: 3.14.10; bsdtar 3.8.11 (libarchive 3.8.11); GNU patch 2.8.1; UnZip 6.00;
+git 2.56.1; curl 8.24.0 (OpenSSL 4.1.1); perl 5.44.0
+shasum: ABSENT du PATH actuel (les scripts fetch-*.sh l'appellent; sha256sum est présent)
+qemu-x86_64: 11.1.4, ELF aarch64, présent mais aucun usage prouvé pendant les builds (binfmt_misc vide)
+  8b48ba8ce579e6a2e4c167d561f08f6a7ee5eebe07a1a58ac494e5199545514d  /usr/bin/qemu-x86_64
+
+== JDK réellement utilisé par Gradle (daemon) ==
+javaHome=/root/.gradle/jdks/eclipse_adoptium-25-aarch64-linux.2 (javaVersion=25, Eclipse Adoptium)
+  Temurin 25.0.3+9-LTS (2026-04-21), aarch64; tarball provisionné par Gradle le 2026-12-10 18:53
+  f05f817ebb4be876747e835d8095a522a64dd0ef913e12a797d7532ae8827700  .../eclipse_adoptium-25-aarch64-linux.2/bin/java
+  3e4287cb98870ba824ed698854bdc27cff984254caf66dd12cc291e7bfdde26b  ~/.gradle/jdks/OpenJDK25U-jdk_aarch64_linux_hotspot_25-any-vendor-25.0.3_9.tar.gz
+  Source: daemon-26383.out.log et daemon-31264.out.log (voir evidence/gradle-daemon-java.txt).
+  CI amont (.github/workflows/ci.yml) utilise aussi Temurin 25 pour Gradle et JAVA_HOME_17_X64
+  uniquement pour scripts/fetch-sherpa.sh.
+
+== Gradle / AGP / Kotlin ==
+Gradle: 9.9.3 (gradle/wrapper/gradle-wrapper.properties, distributionUrl services.gradle.org/.../gradle-9.9.3-bin.zip)
+  621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8  gradle/wrapper/gradle-wrapper.jar
+  a5a5c199ba02189ae8c46a334223371a20599d9c298ef65e7540ede4a3f72d59  gradlew
+  42e0c5174eec9da0aec9934f30a71b5a20b35ba8ca5d22f46df19472d2ffcb0b  ~/.gradle/wrapper/dists/gradle-9.9.3-bin/*/gradle-9.9.3/lib/gradle-core-9.9.3.jar
+AGP: 9.5.3 (gradle/libs.versions.toml); Kotlin: 2.5.0; compose-multiplatform: 1.13.0
+  1fe359f8e9cd9dcd8d54c4f6547e43a24cf3a968064e34755a472c4eb410adcd  com.android.tools.build:gradle:9.5.3 (cache Gradle)
+  7ae2e5980c77d853e3513074ee7c822bbdcdcde1668889d17faa7fe8bc8aa821  com.android.tools.build:apksig:9.5.3 (cache Gradle)
+
+== Android SDK (/opt/android-sdk) ==
+cmdline-tools: 12.0 (source.properties), bin/sdkmanager présent (script shell)
+  e4c60d8de64e1b32acfc9c366fccb45180273be024bf4119c2dda3ffda28691c  cmdline-tools/latest/bin/sdkmanager
+platforms: android-35 (Pkg.Revision 2), android-36 (Pkg.Revision 2), android-37.1 (Pkg.Revision 1, API 37.1, ExtensionLevel 23)
+  -> l'APK utilise compileSdk 37.1 (release(37) minorApiLevel 1), targetSdk 37, minSdk 29.
+  android-37.1 a été installé par AGP pendant le premier build (daemon log 2026-12-10 18:53).
+build-tools: 35.0.0 et 36.0.0 (installés 2026-12-10 18:44 via sdkmanager, cf. /tmp/sdk-install.log)
+  aapt2 35.0.0: ELF 64-bit x86-64, /lib64/ld-linux-x86-64.so.2, non stripped
+    d1096e11aba9c974644369ee3c50d239acac3f3428ffa928e5b9c14dfb7a57de
+  zipalign 35.0.0: ELF 64-bit x86-64
+    a205d94a45c8522ca1b571dcbe190df145c818f0a29dfb366e4dd78eef4f56a7
+  aapt2 36.0.0: ELF 64-bit x86-64, stripped
+    1a6a396b9cd071f7040071fdd108718cb98c3c9f4960044f373b288993d19eb7
+  zipalign 36.0.0: ELF 64-bit x86-64, stripped
+    c5f559e946de5a9e7d58792181db20383b228877812136bc469d97ae00a43b0a
+  -> AUCUN de ces deux binaires n'est exécutable nativement sur aarch64
+     (interpréteur /lib64/ld-linux-x86-64.so.2 absent). Voir aapt2 Maven ci-dessous.
+platform-tools: 37.0.3; adb: ELF x86-64 (non utilisé pour le build; aucun adb dans la procédure)
+cmake SDK: package cmake;3.22.1, mais bin/cmake et bin/ninja sont des SYMLINKS (2026-12-10 18:58)
+  vers /usr/bin/cmake (4.5.1) et /usr/bin/ninja (1.13.2); bin/cpack et bin/ctest restent des ELF x86-64.
+apksigner: script shell + lib/apksigner.jar (Java, fonctionne sur aarch64 via le JDK)
+
+== NDK (/opt/android-sdk/ndk/30.0.16248370, Pkg.Revision 30.0.16248370, r30) ==
+Installé par AGP pendant le premier build (daemon log 2026-12-10 18:53).
+Version épinglée dans scripts/fetch-proot.sh: NDK_VERSION=30.0.16248370 (lue par app/build.gradle.kts).
+Outils hôte du NDK (toolchains/llvm/prebuilt/linux-x86_64/bin/): ELF x86-64, interpréteur absent sur aarch64.
+  clang -> clang-21: ELF x86-64
+    ad535f0b6fc303edba958b51636169ff0291c6e36463236c99ff8abcaa34247c  clang-21 (153783400 octets)
+  lld (ld.lld -> lld): ELF x86-64
+    e056852f9ab38648c7eed62e29673998e038110641b36d84d5556b5ffc2ecc0d  lld
+  llvm-ar: ELF x86-64
+    9e3e4d2fc7165641639e47cf69a2767a5bc59f93ca0762ff7799d6a5a6e18518  llvm-ar
+  llvm-strip: SEUL wrapper survivant (136 octets, 2026-12-11 07:15), copie dans wrappers/llvm-strip:
+    #!/usr/bin/env bash
+    # This NDK ships x86-64 host tools, but this machine is aarch64; use the native tool.
+    exec /usr/bin/llvm-strip "$@"
+  -> Pendant le build réussi, clang/lld/llvm-* pointaient en fait sur les outils système aarch64
+     LLVM 23.1.5 (CMakeCCompiler.cmake: version 23.1.5, resource dir NDK lib/clang/21,
+     linker /usr/bin/ld.lld). Voir evidence/cmake-compiler.txt.
+
+== aapt2 réellement utilisé (Maven, ARM64) ==
+com.android.tools.build:aapt2:9.5.3-16666295, classifieur linux_arm64 (dépend d'AGP 9.5.3)
+  d70e41c4d103bdff6ce2620447238b7e2042dda583d5db8ff0ff81e80058b028  aapt2-9.5.3-16666295-linux_arm64.jar (cache Gradle modules-2)
+  Transformé par Gradle (2026-12-10 19:02):
+  97a11e5677386ad43ea3f40f5b235bb7c61000cea4b18cbcef414de0fdd1a5ba  transformed/.../aapt2-9.5.3-16666295-linux_arm64/aapt2
+    ELF 64-bit LSB pie, ARM AArch64, 6216168 octets, BuildID 8b2cbd6bf7cfbb9664976362b87855ea
+  73a125384a9270620c164e1dd6c96e9153fddefb94a237b5cd621e5301787bfc  .../aapt2.../lib64/libc++.so
+  69d43c70ca114247430c7d91f445f34999a096750a19e281e4b40ae50b623e32  .../aapt2.../lib64/libc_musl.so
+-> C'est ce binaire ARM64, et non celui des build-tools x86-64, qui a compilé les ressources.
+
+== Scripts de préparation des libs natives ==
+fetch-proot.sh  sha256 6fe78a30fab08b7aaf19418dad66f78239813db31152da20b82cbafd845e2361
+  PROOT=5.1.107.105, TALLOC=2.5.0, SHMEM=0.7, NDK_VERSION=30.0.16248370
+  -> app/src/main/jniLibs/arm64-v8a/{libproot,libproot-loader,libtalloc,libandroid-shmem,libfastpath}.so + .source
+     .source actuel: 9ca8d78509c604095cfabab79f7fef90675be56f77f8bb4177c51aff1a63c0d4  (voir note ci-dessous)
+fetch-sherpa.sh sha256 83a4e09b4b4a115a67ebd3e13919d90af7bbe38e7eda12e4d94dc75b7c3ad86e
+  SHERPA_TAG=v2.0.3, SHERPA_COMMIT=38016c6e0622e90bf417c35e8b47e0eb805af417, ORT_VERSION=1.28.2
+  ORT_SHA=01518867f78241138b6aa25925802e843a4fa9085af8d303d49e35bbb52aff4d, CMAKE_VERSION=3.22.1
+  -> app/libs/sherpa-onnx.aar sha256 4c766e2e74c9d33d595338c21fe3b305c73ba45d47e96a235675c33142a2ec50
+     .source == sha256(fetch-sherpa.sh) ci-dessus (cohérent)
+fetch-ghostty-vt.sh sha256 416243281e316c159f84aa50b8ce4fa33bb015e8dd93bfedcf652261219307c7
+  GHOSTTY_TAG=vt-1.0.2, GHOSTTY_COMMIT=573c4a21e02311ae87844af26b6a7a179f82858e, ZIG_VERSION=0.17.1
+  Zig aarch64-linux SHA= a1546d5646eb184437918d6635ca6b762a0e889eac09cef720ee7a1ed3fe7795
+  -> app/src/main/cpp/ghostty-vt/... : ABSENT dans le PRoot d'origine (aucun build/zig, aucun .a)
+
+Note .source proot: la valeur lue dans app/src/main/jniLibs/arm64-v8a/.source au moment de
+l'inventaire est 9ca8d78509c604095cfabab79f7fef90675be56f77f8bb4177c51aff1a63c0d4.
+(app/build.gradle.kts recalcule le hash de fetch-proot.sh + patches/proot triés et refuse le build
+si la valeur diffère.)
+
+== Fichiers Gradle du checkout (références, copies dans config/) ==
+35f28a6db5dab0c12cb753036576c9343543f239e7ee7bec88feb5ec99ba92fe  gradle/libs.versions.toml
+167684dd5d3408df3a4c62192d50c29f89bb2544cda2c783cfa9713d8a8fd80a  gradle/wrapper/gradle-wrapper.properties
+44c6de5030a37c77bdcea2bfc3a0c096b59f41d57a8c1818512139c4937c5520  gradle.properties
+884196703d11c12d59b44d4e8295ac6e8cddae7d2909eafdcc369af0ff8f2f78  settings.gradle.kts
+13bf8f5288aefc1f04d42690f44136743c458eb73c9f333610104a16c24d5b3f  build.gradle.kts (racine)
+d4e821d59677e0052f7c67f0907c33ea0f883def30490c23e8a20c55897e11d9  app/build.gradle.kts
+8f0978d15a5b8b46e63e05f3659e26da5472b2a7daacfde695328d85afa274dd  app/src/main/cpp/CMakeLists.txt
+local.properties d'origine: "sdk.dir=/opt/android-sdk" (seule ligne; copie exemple dans config/)

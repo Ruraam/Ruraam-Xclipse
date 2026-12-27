@@ -1,0 +1,15 @@
+=======================================================
+    glmark2 2023.01
+=======================================================
+    OpenGL Information
+    GL_VENDOR:      Mesa
+    GL_RENDERER:    llvmpipe (LLVM 23.1.5, 128 bits)
+    GL_VERSION:     OpenGL ES 3.2 Mesa 26.3.1-arch1.3
+    Surface Config: buf=32 r=8 g=8 b=8 a=8 depth=32 stencil=0 samples=0
+    Surface Size:   480x600 windowed
+=======================================================
+[terrain] duration=2: FPS: 10 FrameTime: 108.593 ms
+[build] duration=2: FPS: 324 FrameTime: 3.090 ms
+=======================================================
+                                  glmark2 Score: 166 
+=======================================================

@@ -1,0 +1,1264 @@
+     16894:	find library=libEGL.so.1 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libEGL.so.1
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libEGL.so.1
+     16894:	
+     16894:	find library=libc.so.6 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libc.so.6
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libc.so.6
+     16894:	
+     16894:	find library=libGLdispatch.so.0 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libGLdispatch.so.0
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libGLdispatch.so.0
+     16894:	
+     16894:	
+     16894:	calling init: /lib/ld-linux-aarch64.so.1
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libc.so.6
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libGLdispatch.so.0
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libEGL.so.1
+     16894:	
+     16894:	
+     16894:	calling init: /usr/local/lib/libfastpath.so
+     16894:	
+     16894:	
+     16894:	initialize program: eglinfo
+     16894:	
+     16894:	
+     16894:	transferring control: eglinfo
+     16894:	
+     16894:	find library=libgallium-27.0.0-devel.so [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libgallium-27.0.0-devel.so
+     16894:	
+     16894:	find library=libgbm.so.1 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libgbm.so.1
+     16894:	
+     16894:	find library=libdrm.so.2 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libdrm.so.2
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libdrm.so.2
+     16894:	
+     16894:	find library=libwayland-client.so.0 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libwayland-client.so.0
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libwayland-client.so.0
+     16894:	
+     16894:	find library=libm.so.6 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libm.so.6
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libm.so.6
+     16894:	
+     16894:	find library=libgcc_s.so.1 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libgcc_s.so.1
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libgcc_s.so.1
+     16894:	
+     16894:	find library=libSPIRV-Tools.so [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libSPIRV-Tools.so
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libSPIRV-Tools.so
+     16894:	
+     16894:	find library=libffi.so.8 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libffi.so.8
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libffi.so.8
+     16894:	
+     16894:	find library=libstdc++.so.6 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libstdc++.so.6
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libstdc++.so.6
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libm.so.6
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libgcc_s.so.1
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libstdc++.so.6
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libffi.so.8
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libSPIRV-Tools.so
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libwayland-client.so.0
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libdrm.so.2
+     16894:	
+     16894:	
+     16894:	calling init: /usr/local/share/omalauncher/ruraam-glvnd/lib/libgbm.so.1
+     16894:	
+     16894:	
+     16894:	calling init: /usr/local/share/omalauncher/ruraam-glvnd/lib/libgallium-27.0.0-devel.so
+     16894:	
+     16894:	
+     16894:	calling init: /usr/local/share/omalauncher/ruraam-glvnd/lib/libEGL_mesa.so.0
+     16894:	
+     16894:	    (no such file)
+     16894:	
+     16894:	calling init: /usr/local/share/omalauncher/ruraam-glvnd/lib/gbm/dri_gbm.so
+     16894:	
+     16894:	find library=libvulkan.so.1 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libvulkan.so.1
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libvulkan.so.1
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libvulkan.so.1
+     16894:	
+     16894:	find library=libelf.so.1 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libelf.so.1
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libelf.so.1
+     16894:	
+     16894:	find library=libxcb-dri3.so.0 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libxcb-dri3.so.0
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libxcb-dri3.so.0
+     16894:	
+     16894:	find library=libxcb.so.1 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libxcb.so.1
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libxcb.so.1
+     16894:	
+     16894:	find library=libX11-xcb.so.1 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libX11-xcb.so.1
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libX11-xcb.so.1
+     16894:	
+     16894:	find library=libxcb-present.so.0 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libxcb-present.so.0
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libxcb-present.so.0
+     16894:	
+     16894:	find library=libxcb-xfixes.so.0 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libxcb-xfixes.so.0
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libxcb-xfixes.so.0
+     16894:	
+     16894:	find library=libxcb-sync.so.1 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libxcb-sync.so.1
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libxcb-sync.so.1
+     16894:	
+     16894:	find library=libxcb-randr.so.0 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libxcb-randr.so.0
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libxcb-randr.so.0
+     16894:	
+     16894:	find library=libxcb-shm.so.0 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libxcb-shm.so.0
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libxcb-shm.so.0
+     16894:	
+     16894:	find library=libxshmfence.so.1 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libxshmfence.so.1
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libxshmfence.so.1
+     16894:	
+     16894:	find library=libdisplay-info.so.3 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libdisplay-info.so.3
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libdisplay-info.so.3
+     16894:	
+     16894:	find library=libudev.so.1 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libudev.so.1
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libudev.so.1
+     16894:	
+     16894:	find library=libz.so.1 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libz.so.1
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libz.so.1
+     16894:	
+     16894:	find library=libzstd.so.1 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libzstd.so.1
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libzstd.so.1
+     16894:	
+     16894:	find library=libXau.so.6 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libXau.so.6
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libXau.so.6
+     16894:	
+     16894:	find library=libXdmcp.so.6 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libXdmcp.so.6
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libXdmcp.so.6
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libXdmcp.so.6
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libXau.so.6
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libzstd.so.1
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libz.so.1
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libudev.so.1
+     16894:	
+     16894:	/usr/lib/libudev.so.1: error: symbol lookup error: undefined symbol: keyctl (fatal)
+     16894:	/usr/lib/libudev.so.1: error: symbol lookup error: undefined symbol: add_key (fatal)
+     16894:	/usr/lib/libudev.so.1: error: symbol lookup error: undefined symbol: request_key (fatal)
+     16894:	/usr/lib/libudev.so.1: error: symbol lookup error: undefined symbol: kcmp (fatal)
+     16894:	/usr/lib/libudev.so.1: error: symbol lookup error: undefined symbol: open_tree_attr (fatal)
+     16894:	/usr/lib/libudev.so.1: error: symbol lookup error: undefined symbol: rt_tgsigqueueinfo (fatal)
+     16894:	/usr/lib/libudev.so.1: error: symbol lookup error: undefined symbol: fchmodat2 (fatal)
+     16894:	/usr/lib/libudev.so.1: error: symbol lookup error: undefined symbol: setxattrat (fatal)
+     16894:	/usr/lib/libudev.so.1: error: symbol lookup error: undefined symbol: removexattrat (fatal)
+     16894:	
+     16894:	calling init: /usr/lib/libdisplay-info.so.3
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libxshmfence.so.1
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libxcb.so.1
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libxcb-shm.so.0
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libxcb-randr.so.0
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libxcb-sync.so.1
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libxcb-xfixes.so.0
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libxcb-present.so.0
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libX11-xcb.so.1
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libxcb-dri3.so.0
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libelf.so.1
+     16894:	
+     16894:	
+     16894:	calling init: /usr/local/lib64/libvulkan_radeon_xclipse.so
+     16894:	
+     16894:	find library=libVkLayer_MESA_device_select.so [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libVkLayer_MESA_device_select.so
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libVkLayer_MESA_device_select.so
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libVkLayer_MESA_device_select.so
+     16894:	
+amdgpu: DRM version is 3.42.0 (< 3.59); continuing.
+     16894:	/usr/lib/libVkLayer_MESA_device_select.so: error: symbol lookup error: undefined symbol: vkGetDeviceProcAddr (fatal)
+     16894:	
+     16894:	calling fini: /usr/lib/libVkLayer_MESA_device_select.so [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/local/lib64/libvulkan_radeon_xclipse.so [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libelf.so.1 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libxcb-dri3.so.0 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libX11-xcb.so.1 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libxcb-present.so.0 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libxcb-xfixes.so.0 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libxcb-sync.so.1 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libxcb-randr.so.0 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libxcb-shm.so.0 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libxcb.so.1 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libxshmfence.so.1 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libdisplay-info.so.3 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libudev.so.1 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libz.so.1 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libzstd.so.1 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libXau.so.6 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libXdmcp.so.6 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libvulkan.so.1 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/local/share/omalauncher/ruraam-glvnd/lib/gbm/dri_gbm.so [0]
+     16894:	
+MESA-EGL: warning: ruraam wl_shm fallback: opened validated Xclipse render node /dev/dri/renderD128 (amdgpu 0x144d:0x73a0)
+     16894:	find library=libvulkan.so.1 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libvulkan.so.1
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libvulkan.so.1
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libvulkan.so.1
+     16894:	
+     16894:	find library=libelf.so.1 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libelf.so.1
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libelf.so.1
+     16894:	
+     16894:	find library=libxcb-dri3.so.0 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libxcb-dri3.so.0
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libxcb-dri3.so.0
+     16894:	
+     16894:	find library=libxcb.so.1 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libxcb.so.1
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libxcb.so.1
+     16894:	
+     16894:	find library=libX11-xcb.so.1 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libX11-xcb.so.1
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libX11-xcb.so.1
+     16894:	
+     16894:	find library=libxcb-present.so.0 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libxcb-present.so.0
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libxcb-present.so.0
+     16894:	
+     16894:	find library=libxcb-xfixes.so.0 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libxcb-xfixes.so.0
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libxcb-xfixes.so.0
+     16894:	
+     16894:	find library=libxcb-sync.so.1 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libxcb-sync.so.1
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libxcb-sync.so.1
+     16894:	
+     16894:	find library=libxcb-randr.so.0 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libxcb-randr.so.0
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libxcb-randr.so.0
+     16894:	
+     16894:	find library=libxcb-shm.so.0 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libxcb-shm.so.0
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libxcb-shm.so.0
+     16894:	
+     16894:	find library=libxshmfence.so.1 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libxshmfence.so.1
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libxshmfence.so.1
+     16894:	
+     16894:	find library=libdisplay-info.so.3 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libdisplay-info.so.3
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libdisplay-info.so.3
+     16894:	
+     16894:	find library=libudev.so.1 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libudev.so.1
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libudev.so.1
+     16894:	
+     16894:	find library=libz.so.1 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libz.so.1
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libz.so.1
+     16894:	
+     16894:	find library=libzstd.so.1 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libzstd.so.1
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libzstd.so.1
+     16894:	
+     16894:	find library=libXau.so.6 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libXau.so.6
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libXau.so.6
+     16894:	
+     16894:	find library=libXdmcp.so.6 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libXdmcp.so.6
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libXdmcp.so.6
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libXdmcp.so.6
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libXau.so.6
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libzstd.so.1
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libz.so.1
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libudev.so.1
+     16894:	
+     16894:	/usr/lib/libudev.so.1: error: symbol lookup error: undefined symbol: keyctl (fatal)
+     16894:	/usr/lib/libudev.so.1: error: symbol lookup error: undefined symbol: add_key (fatal)
+     16894:	/usr/lib/libudev.so.1: error: symbol lookup error: undefined symbol: request_key (fatal)
+     16894:	/usr/lib/libudev.so.1: error: symbol lookup error: undefined symbol: kcmp (fatal)
+     16894:	/usr/lib/libudev.so.1: error: symbol lookup error: undefined symbol: open_tree_attr (fatal)
+     16894:	/usr/lib/libudev.so.1: error: symbol lookup error: undefined symbol: rt_tgsigqueueinfo (fatal)
+     16894:	/usr/lib/libudev.so.1: error: symbol lookup error: undefined symbol: fchmodat2 (fatal)
+     16894:	/usr/lib/libudev.so.1: error: symbol lookup error: undefined symbol: setxattrat (fatal)
+     16894:	/usr/lib/libudev.so.1: error: symbol lookup error: undefined symbol: removexattrat (fatal)
+     16894:	
+     16894:	calling init: /usr/lib/libdisplay-info.so.3
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libxshmfence.so.1
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libxcb.so.1
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libxcb-shm.so.0
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libxcb-randr.so.0
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libxcb-sync.so.1
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libxcb-xfixes.so.0
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libxcb-present.so.0
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libX11-xcb.so.1
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libxcb-dri3.so.0
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libelf.so.1
+     16894:	
+     16894:	
+     16894:	calling init: /usr/local/lib64/libvulkan_radeon_xclipse.so
+     16894:	
+     16894:	find library=libVkLayer_MESA_device_select.so [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libVkLayer_MESA_device_select.so
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libVkLayer_MESA_device_select.so
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libVkLayer_MESA_device_select.so
+     16894:	
+amdgpu: DRM version is 3.42.0 (< 3.59); continuing.
+     16894:	/usr/lib/libVkLayer_MESA_device_select.so: error: symbol lookup error: undefined symbol: vkGetDeviceProcAddr (fatal)
+     16894:	
+     16894:	calling fini: /usr/lib/libVkLayer_MESA_device_select.so [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/local/lib64/libvulkan_radeon_xclipse.so [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libelf.so.1 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libxcb-dri3.so.0 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libX11-xcb.so.1 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libxcb-present.so.0 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libxcb-xfixes.so.0 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libxcb-sync.so.1 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libxcb-randr.so.0 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libxcb-shm.so.0 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libxcb.so.1 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libxshmfence.so.1 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libdisplay-info.so.3 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libudev.so.1 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libz.so.1 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libzstd.so.1 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libXau.so.6 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libXdmcp.so.6 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libvulkan.so.1 [0]
+     16894:	
+     16894:	find library=libvulkan.so.1 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libvulkan.so.1
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libvulkan.so.1
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libvulkan.so.1
+     16894:	
+     16894:	find library=libelf.so.1 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libelf.so.1
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libelf.so.1
+     16894:	
+     16894:	find library=libxcb-dri3.so.0 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libxcb-dri3.so.0
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libxcb-dri3.so.0
+     16894:	
+     16894:	find library=libxcb.so.1 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libxcb.so.1
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libxcb.so.1
+     16894:	
+     16894:	find library=libX11-xcb.so.1 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libX11-xcb.so.1
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libX11-xcb.so.1
+     16894:	
+     16894:	find library=libxcb-present.so.0 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libxcb-present.so.0
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libxcb-present.so.0
+     16894:	
+     16894:	find library=libxcb-xfixes.so.0 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libxcb-xfixes.so.0
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libxcb-xfixes.so.0
+     16894:	
+     16894:	find library=libxcb-sync.so.1 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libxcb-sync.so.1
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libxcb-sync.so.1
+     16894:	
+     16894:	find library=libxcb-randr.so.0 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libxcb-randr.so.0
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libxcb-randr.so.0
+     16894:	
+     16894:	find library=libxcb-shm.so.0 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libxcb-shm.so.0
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libxcb-shm.so.0
+     16894:	
+     16894:	find library=libxshmfence.so.1 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libxshmfence.so.1
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libxshmfence.so.1
+     16894:	
+     16894:	find library=libdisplay-info.so.3 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libdisplay-info.so.3
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libdisplay-info.so.3
+     16894:	
+     16894:	find library=libudev.so.1 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libudev.so.1
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libudev.so.1
+     16894:	
+     16894:	find library=libz.so.1 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libz.so.1
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libz.so.1
+     16894:	
+     16894:	find library=libzstd.so.1 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libzstd.so.1
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libzstd.so.1
+     16894:	
+     16894:	find library=libXau.so.6 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libXau.so.6
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libXau.so.6
+     16894:	
+     16894:	find library=libXdmcp.so.6 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libXdmcp.so.6
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libXdmcp.so.6
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libXdmcp.so.6
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libXau.so.6
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libzstd.so.1
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libz.so.1
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libudev.so.1
+     16894:	
+     16894:	/usr/lib/libudev.so.1: error: symbol lookup error: undefined symbol: keyctl (fatal)
+     16894:	/usr/lib/libudev.so.1: error: symbol lookup error: undefined symbol: add_key (fatal)
+     16894:	/usr/lib/libudev.so.1: error: symbol lookup error: undefined symbol: request_key (fatal)
+     16894:	/usr/lib/libudev.so.1: error: symbol lookup error: undefined symbol: kcmp (fatal)
+     16894:	/usr/lib/libudev.so.1: error: symbol lookup error: undefined symbol: open_tree_attr (fatal)
+     16894:	/usr/lib/libudev.so.1: error: symbol lookup error: undefined symbol: rt_tgsigqueueinfo (fatal)
+     16894:	/usr/lib/libudev.so.1: error: symbol lookup error: undefined symbol: fchmodat2 (fatal)
+     16894:	/usr/lib/libudev.so.1: error: symbol lookup error: undefined symbol: setxattrat (fatal)
+     16894:	/usr/lib/libudev.so.1: error: symbol lookup error: undefined symbol: removexattrat (fatal)
+     16894:	
+     16894:	calling init: /usr/lib/libdisplay-info.so.3
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libxshmfence.so.1
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libxcb.so.1
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libxcb-shm.so.0
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libxcb-randr.so.0
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libxcb-sync.so.1
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libxcb-xfixes.so.0
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libxcb-present.so.0
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libX11-xcb.so.1
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libxcb-dri3.so.0
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libelf.so.1
+     16894:	
+     16894:	
+     16894:	calling init: /usr/local/lib64/libvulkan_radeon_xclipse.so
+     16894:	
+     16894:	find library=libVkLayer_MESA_device_select.so [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libVkLayer_MESA_device_select.so
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libVkLayer_MESA_device_select.so
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libVkLayer_MESA_device_select.so
+     16894:	
+amdgpu: DRM version is 3.42.0 (< 3.59); continuing.
+     16894:	/usr/lib/libVkLayer_MESA_device_select.so: error: symbol lookup error: undefined symbol: vkGetDeviceProcAddr (fatal)
+     16894:	
+     16894:	calling fini: /usr/lib/libVkLayer_MESA_device_select.so [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/local/lib64/libvulkan_radeon_xclipse.so [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libelf.so.1 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libxcb-dri3.so.0 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libX11-xcb.so.1 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libxcb-present.so.0 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libxcb-xfixes.so.0 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libxcb-sync.so.1 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libxcb-randr.so.0 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libxcb-shm.so.0 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libxcb.so.1 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libxshmfence.so.1 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libdisplay-info.so.3 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libudev.so.1 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libz.so.1 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libzstd.so.1 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libXau.so.6 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libXdmcp.so.6 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libvulkan.so.1 [0]
+     16894:	
+     16894:	find library=libvulkan.so.1 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libvulkan.so.1
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libvulkan.so.1
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libvulkan.so.1
+     16894:	
+     16894:	find library=libelf.so.1 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libelf.so.1
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libelf.so.1
+     16894:	
+     16894:	find library=libxcb-dri3.so.0 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libxcb-dri3.so.0
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libxcb-dri3.so.0
+     16894:	
+     16894:	find library=libxcb.so.1 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libxcb.so.1
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libxcb.so.1
+     16894:	
+     16894:	find library=libX11-xcb.so.1 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libX11-xcb.so.1
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libX11-xcb.so.1
+     16894:	
+     16894:	find library=libxcb-present.so.0 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libxcb-present.so.0
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libxcb-present.so.0
+     16894:	
+     16894:	find library=libxcb-xfixes.so.0 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libxcb-xfixes.so.0
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libxcb-xfixes.so.0
+     16894:	
+     16894:	find library=libxcb-sync.so.1 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libxcb-sync.so.1
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libxcb-sync.so.1
+     16894:	
+     16894:	find library=libxcb-randr.so.0 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libxcb-randr.so.0
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libxcb-randr.so.0
+     16894:	
+     16894:	find library=libxcb-shm.so.0 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libxcb-shm.so.0
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libxcb-shm.so.0
+     16894:	
+     16894:	find library=libxshmfence.so.1 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libxshmfence.so.1
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libxshmfence.so.1
+     16894:	
+     16894:	find library=libdisplay-info.so.3 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libdisplay-info.so.3
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libdisplay-info.so.3
+     16894:	
+     16894:	find library=libudev.so.1 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libudev.so.1
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libudev.so.1
+     16894:	
+     16894:	find library=libz.so.1 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libz.so.1
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libz.so.1
+     16894:	
+     16894:	find library=libzstd.so.1 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libzstd.so.1
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libzstd.so.1
+     16894:	
+     16894:	find library=libXau.so.6 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libXau.so.6
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libXau.so.6
+     16894:	
+     16894:	find library=libXdmcp.so.6 [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libXdmcp.so.6
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libXdmcp.so.6
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libXdmcp.so.6
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libXau.so.6
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libzstd.so.1
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libz.so.1
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libudev.so.1
+     16894:	
+     16894:	/usr/lib/libudev.so.1: error: symbol lookup error: undefined symbol: keyctl (fatal)
+     16894:	/usr/lib/libudev.so.1: error: symbol lookup error: undefined symbol: add_key (fatal)
+     16894:	/usr/lib/libudev.so.1: error: symbol lookup error: undefined symbol: request_key (fatal)
+     16894:	/usr/lib/libudev.so.1: error: symbol lookup error: undefined symbol: kcmp (fatal)
+     16894:	/usr/lib/libudev.so.1: error: symbol lookup error: undefined symbol: open_tree_attr (fatal)
+     16894:	/usr/lib/libudev.so.1: error: symbol lookup error: undefined symbol: rt_tgsigqueueinfo (fatal)
+     16894:	/usr/lib/libudev.so.1: error: symbol lookup error: undefined symbol: fchmodat2 (fatal)
+     16894:	/usr/lib/libudev.so.1: error: symbol lookup error: undefined symbol: setxattrat (fatal)
+     16894:	/usr/lib/libudev.so.1: error: symbol lookup error: undefined symbol: removexattrat (fatal)
+     16894:	
+     16894:	calling init: /usr/lib/libdisplay-info.so.3
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libxshmfence.so.1
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libxcb.so.1
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libxcb-shm.so.0
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libxcb-randr.so.0
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libxcb-sync.so.1
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libxcb-xfixes.so.0
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libxcb-present.so.0
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libX11-xcb.so.1
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libxcb-dri3.so.0
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libelf.so.1
+     16894:	
+     16894:	
+     16894:	calling init: /usr/local/lib64/libvulkan_radeon_xclipse.so
+     16894:	
+     16894:	find library=libVkLayer_MESA_device_select.so [0]; searching
+     16894:	 search path=/usr/local/share/omalauncher/ruraam-glvnd/lib		(LD_LIBRARY_PATH)
+     16894:	  trying file=/usr/local/share/omalauncher/ruraam-glvnd/lib/libVkLayer_MESA_device_select.so
+     16894:	    (no such file)
+     16894:	 search path=/usr/lib		(system search path)
+     16894:	  trying file=/usr/lib/libVkLayer_MESA_device_select.so
+     16894:	
+     16894:	
+     16894:	calling init: /usr/lib/libVkLayer_MESA_device_select.so
+     16894:	
+amdgpu: DRM version is 3.42.0 (< 3.59); continuing.
+     16894:	/usr/lib/libVkLayer_MESA_device_select.so: error: symbol lookup error: undefined symbol: vkGetDeviceProcAddr (fatal)
+     16894:	
+     16894:	calling fini: /usr/lib/libVkLayer_MESA_device_select.so [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/local/lib64/libvulkan_radeon_xclipse.so [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libelf.so.1 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libxcb-dri3.so.0 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libX11-xcb.so.1 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libxcb-present.so.0 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libxcb-xfixes.so.0 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libxcb-sync.so.1 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libxcb-randr.so.0 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libxcb-shm.so.0 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libxcb.so.1 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libxshmfence.so.1 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libdisplay-info.so.3 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libudev.so.1 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libz.so.1 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libzstd.so.1 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libXau.so.6 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libXdmcp.so.6 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libvulkan.so.1 [0]
+     16894:	
+GBM platform:
+EGL API version: 1.5
+EGL vendor string: Mesa Project
+EGL version string: 1.5
+EGL client APIs: OpenGL OpenGL_ES 
+OpenGL core profile vendor: Mesa
+OpenGL core profile renderer: zink Vulkan 1.4(AMD Radeon Graphics (RADV MAGELLAN CARL) (MESA_RADV))
+OpenGL core profile version: 4.6 (Core Profile) Mesa 27.0.0-devel (git-f390577db1)
+OpenGL core profile shading language version: 4.60
+OpenGL compatibility profile vendor: Mesa
+OpenGL compatibility profile renderer: zink Vulkan 1.4(AMD Radeon Graphics (RADV MAGELLAN CARL) (MESA_RADV))
+OpenGL compatibility profile version: 4.6 (Compatibility Profile) Mesa 27.0.0-devel (git-f390577db1)
+OpenGL compatibility profile shading language version: 4.60
+OpenGL ES profile vendor: Mesa
+OpenGL ES profile renderer: zink Vulkan 1.4(AMD Radeon Graphics (RADV MAGELLAN CARL) (MESA_RADV))
+OpenGL ES profile version: OpenGL ES 3.2 Mesa 27.0.0-devel (git-f390577db1)
+OpenGL ES profile shading language version: OpenGL ES GLSL ES 3.20
+
+Wayland platform:
+EGL API version: 1.5
+EGL vendor string: Mesa Project
+EGL version string: 1.5
+EGL client APIs: OpenGL OpenGL_ES 
+OpenGL core profile vendor: Mesa
+OpenGL core profile renderer: zink Vulkan 1.4(AMD Radeon Graphics (RADV MAGELLAN CARL) (MESA_RADV))
+OpenGL core profile version: 4.6 (Core Profile) Mesa 27.0.0-devel (git-f390577db1)
+OpenGL core profile shading language version: 4.60
+OpenGL compatibility profile vendor: Mesa
+OpenGL compatibility profile renderer: zink Vulkan 1.4(AMD Radeon Graphics (RADV MAGELLAN CARL) (MESA_RADV))
+OpenGL compatibility profile version: 4.6 (Compatibility Profile) Mesa 27.0.0-devel (git-f390577db1)
+OpenGL compatibility profile shading language version: 4.60
+OpenGL ES profile vendor: Mesa
+OpenGL ES profile renderer: zink Vulkan 1.4(AMD Radeon Graphics (RADV MAGELLAN CARL) (MESA_RADV))
+OpenGL ES profile version: OpenGL ES 3.2 Mesa 27.0.0-devel (git-f390577db1)
+OpenGL ES profile shading language version: OpenGL ES GLSL ES 3.20
+
+Surfaceless platform:
+EGL API version: 1.5
+EGL vendor string: Mesa Project
+EGL version string: 1.5
+EGL client APIs: OpenGL OpenGL_ES 
+OpenGL core profile vendor: Mesa
+OpenGL core profile renderer: zink Vulkan 1.4(AMD Radeon Graphics (RADV MAGELLAN CARL) (MESA_RADV))
+OpenGL core profile version: 4.6 (Core Profile) Mesa 27.0.0-devel (git-f390577db1)
+OpenGL core profile shading language version: 4.60
+OpenGL compatibility profile vendor: Mesa
+OpenGL compatibility profile renderer: zink Vulkan 1.4(AMD Radeon Graphics (RADV MAGELLAN CARL) (MESA_RADV))
+OpenGL compatibility profile version: 4.6 (Compatibility Profile) Mesa 27.0.0-devel (git-f390577db1)
+OpenGL compatibility profile shading language version: 4.60
+OpenGL ES profile vendor: Mesa
+OpenGL ES profile renderer: zink Vulkan 1.4(AMD Radeon Graphics (RADV MAGELLAN CARL) (MESA_RADV))
+OpenGL ES profile version: OpenGL ES 3.2 Mesa 27.0.0-devel (git-f390577db1)
+OpenGL ES profile shading language version: OpenGL ES GLSL ES 3.20
+
+Device platform:
+Device #0:
+
+Platform Device platform:
+EGL API version: 1.5
+EGL vendor string: Mesa Project
+EGL version string: 1.5
+EGL client APIs: OpenGL OpenGL_ES 
+OpenGL core profile vendor: Mesa
+OpenGL core profile renderer: zink Vulkan 1.4(AMD Radeon Graphics (RADV MAGELLAN CARL) (MESA_RADV))
+OpenGL core profile version: 4.6 (Core Profile) Mesa 27.0.0-devel (git-f390577db1)
+OpenGL core profile shading language version: 4.60
+OpenGL compatibility profile vendor: Mesa
+OpenGL compatibility profile renderer: zink Vulkan 1.4(AMD Radeon Graphics (RADV MAGELLAN CARL) (MESA_RADV))
+OpenGL compatibility profile version: 4.6 (Compatibility Profile) Mesa 27.0.0-devel (git-f390577db1)
+OpenGL compatibility profile shading language version: 4.60
+OpenGL ES profile vendor: Mesa
+OpenGL ES profile renderer: zink Vulkan 1.4(AMD Radeon Graphics (RADV MAGELLAN CARL) (MESA_RADV))
+OpenGL ES profile version: OpenGL ES 3.2 Mesa 27.0.0-devel (git-f390577db1)
+OpenGL ES profile shading language version: OpenGL ES GLSL ES 3.20
+
+     16894:	
+     16894:	calling fini:  [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/local/lib/libfastpath.so [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libEGL.so.1 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libGLdispatch.so.0 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/local/share/omalauncher/ruraam-glvnd/lib/libEGL_mesa.so.0 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/local/share/omalauncher/ruraam-glvnd/lib/libgallium-27.0.0-devel.so [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/local/share/omalauncher/ruraam-glvnd/lib/libgbm.so.1 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libdrm.so.2 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libwayland-client.so.0 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libffi.so.8 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libSPIRV-Tools.so [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libstdc++.so.6 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libgcc_s.so.1 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libm.so.6 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /usr/lib/libc.so.6 [0]
+     16894:	
+     16894:	
+     16894:	calling fini: /lib/ld-linux-aarch64.so.1 [0]
+     16894:	

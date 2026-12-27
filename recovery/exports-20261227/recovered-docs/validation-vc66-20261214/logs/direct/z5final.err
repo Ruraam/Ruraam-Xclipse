@@ -1,0 +1,80 @@
+amdgpu: DRM version is 3.42.0 (< 3.59); continuing.
+RSTEP before resolve block
+RSTEP after resolve block
+RSTEP before isolated GetString sequence
+STRDIAG GL_VENDOR fnptr=0x7ae14bdca0
+RSTEP STRDIAG before call
+STRDIAG GL_VENDOR raw_return=0x7ae1716f28
+RSTEP STRDIAG after call (before NULL/error check)
+RSTEP STRDIAG before content deref
+STRDIAG GL_VENDOR content=Mesa
+RSTEP STRDIAG after content deref
+STRDIAG GL_RENDERER fnptr=0x7ae14bdca0
+RSTEP STRDIAG before call
+STRDIAG GL_RENDERER raw_return=0x55000742d0
+RSTEP STRDIAG after call (before NULL/error check)
+RSTEP STRDIAG before content deref
+STRDIAG GL_RENDERER content=zink Vulkan 1.4(AMD Radeon Graphics (RADV MAGELLAN CARL) (MESA_RADV))
+RSTEP STRDIAG after content deref
+STRDIAG GL_VERSION fnptr=0x7ae14bdca0
+RSTEP STRDIAG before call
+STRDIAG GL_VERSION raw_return=0x55003eca90
+RSTEP STRDIAG after call (before NULL/error check)
+RSTEP STRDIAG before content deref
+STRDIAG GL_VERSION content=4.6 (Core Profile) Mesa 27.0.0-devel (git-f390577db1)
+RSTEP STRDIAG after content deref
+STRDIAG GL_SHADING_LANGUAGE_VERSION fnptr=0x7ae14bdca0
+RSTEP STRDIAG before call
+STRDIAG GL_SHADING_LANGUAGE_VERSION raw_return=0x7ae1716fc8
+RSTEP STRDIAG after call (before NULL/error check)
+RSTEP STRDIAG before content deref
+STRDIAG GL_SHADING_LANGUAGE_VERSION content=4.60
+RSTEP STRDIAG after content deref
+RSTEP after isolated GetString sequence
+RSTEP check fallback: renderer contains llvmpipe
+RSTEP check fallback: renderer contains softpipe
+RSTEP check fallback: renderer contains swrast
+RSTEP check fallback: vendor contains llvmpipe
+RSTEP check fallback: vendor contains software
+RSTEP check RADV: renderer contains zink
+RSTEP check RADV: renderer contains radv
+RSTEP check RADV: renderer contains magellan
+SHADERDIAG MINIMAL_VS pre-check done
+RSTEP SHADERDIAG MINIMAL_VS before glCreateShader type=0x8b31
+RSTEP SHADERDIAG MINIMAL_VS after glCreateShader id=1
+RSTEP SHADERDIAG MINIMAL_VS before glShaderSource id=1 count=1 lengths=NULL
+RSTEP SHADERDIAG MINIMAL_VS after glShaderSource
+RSTEP SHADERDIAG MINIMAL_VS before glCompileShader id=1
+RSTEP SHADERDIAG MINIMAL_VS after glCompileShader
+RSTEP SHADERDIAG MINIMAL_VS before glGetShaderiv(COMPILE_STATUS) id=1
+RSTEP SHADERDIAG MINIMAL_VS after glGetShaderiv status=1
+RSTEP SHADERDIAG minimal VS ok, deleting it before original VS
+RSTEP SHADERDIAG minimal VS deleted
+SHADERDIAG ORIG_VS pre-check done
+RSTEP SHADERDIAG ORIG_VS before glCreateShader type=0x8b31
+RSTEP SHADERDIAG ORIG_VS after glCreateShader id=1
+RSTEP SHADERDIAG ORIG_VS before glShaderSource id=1 count=1 lengths=NULL
+RSTEP SHADERDIAG ORIG_VS after glShaderSource
+RSTEP SHADERDIAG ORIG_VS before glCompileShader id=1
+RSTEP SHADERDIAG ORIG_VS after glCompileShader
+RSTEP SHADERDIAG ORIG_VS before glGetShaderiv(COMPILE_STATUS) id=1
+RSTEP SHADERDIAG ORIG_VS after glGetShaderiv status=1
+SHADERDIAG ORIG_FS pre-check done
+RSTEP SHADERDIAG ORIG_FS before glCreateShader type=0x8b30
+RSTEP SHADERDIAG ORIG_FS after glCreateShader id=2
+RSTEP SHADERDIAG ORIG_FS before glShaderSource id=2 count=1 lengths=NULL
+RSTEP SHADERDIAG ORIG_FS after glShaderSource
+RSTEP SHADERDIAG ORIG_FS before glCompileShader id=2
+RSTEP SHADERDIAG ORIG_FS after glCompileShader
+RSTEP SHADERDIAG ORIG_FS before glGetShaderiv(COMPILE_STATUS) id=2
+RSTEP SHADERDIAG ORIG_FS after glGetShaderiv status=1
+RSTEP before link program
+RSTEP after link program
+RSTEP before texture upload
+RSTEP after texture upload
+RSTEP before FBO completeness check
+RSTEP before draw
+RSTEP after draw call
+RSTEP after finish
+RSTEP before readPixels
+RSTEP after readPixels

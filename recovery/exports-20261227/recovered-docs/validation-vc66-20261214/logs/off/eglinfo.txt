@@ -1,0 +1,103 @@
+_amdgpu_device_initialize: amdgpu_query_info(ACCEL_WORKING) failed (-13)
+MESA: error: amdgpu: amdgpu_device_initialize failed.
+_amdgpu_device_initialize: amdgpu_query_info(ACCEL_WORKING) failed (-13)
+MESA: error: amdgpu: amdgpu_device_initialize failed.
+GBM platform:
+EGL API version: 1.5
+EGL vendor string: Mesa Project
+EGL version string: 1.5
+EGL client APIs: OpenGL OpenGL_ES 
+OpenGL core profile vendor: Mesa
+OpenGL core profile renderer: llvmpipe (LLVM 23.1.5, 128 bits)
+OpenGL core profile version: 4.6 (Core Profile) Mesa 26.3.1-arch1.3
+OpenGL core profile shading language version: 4.60
+OpenGL compatibility profile vendor: Mesa
+OpenGL compatibility profile renderer: llvmpipe (LLVM 23.1.5, 128 bits)
+OpenGL compatibility profile version: 4.6 (Compatibility Profile) Mesa 26.3.1-arch1.3
+OpenGL compatibility profile shading language version: 4.60
+OpenGL ES profile vendor: Mesa
+OpenGL ES profile renderer: llvmpipe (LLVM 23.1.5, 128 bits)
+OpenGL ES profile version: OpenGL ES 3.2 Mesa 26.3.1-arch1.3
+OpenGL ES profile shading language version: OpenGL ES GLSL ES 3.20
+
+Wayland platform:
+EGL API version: 1.5
+EGL vendor string: Mesa Project
+EGL version string: 1.5
+EGL client APIs: OpenGL OpenGL_ES 
+OpenGL core profile vendor: Mesa
+OpenGL core profile renderer: llvmpipe (LLVM 23.1.5, 128 bits)
+OpenGL core profile version: 4.6 (Core Profile) Mesa 26.3.1-arch1.3
+OpenGL core profile shading language version: 4.60
+OpenGL compatibility profile vendor: Mesa
+OpenGL compatibility profile renderer: llvmpipe (LLVM 23.1.5, 128 bits)
+OpenGL compatibility profile version: 4.6 (Compatibility Profile) Mesa 26.3.1-arch1.3
+OpenGL compatibility profile shading language version: 4.60
+OpenGL ES profile vendor: Mesa
+OpenGL ES profile renderer: llvmpipe (LLVM 23.1.5, 128 bits)
+OpenGL ES profile version: OpenGL ES 3.2 Mesa 26.3.1-arch1.3
+OpenGL ES profile shading language version: OpenGL ES GLSL ES 3.20
+
+X11 platform:
+eglinfo: eglInitialize failed
+
+Surfaceless platform:
+amdgpu: os_same_file_description couldn't determine if two DRM fds reference the same file description.
+If they do, bad things may happen!
+amdgpu: DRM version is 3.42.0, but this driver is only compatible with 3.59.0 (kernel 6.11.2+) or later.
+MESA: error: amdgpu: ac_query_gpu_info failed.
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA-EGL: warning: DRI2: failed to create screen
+amdgpu: DRM version is 3.42.0, but this driver is only compatible with 3.59.0 (kernel 6.11.2+) or later.
+MESA: error: amdgpu: ac_query_gpu_info failed.
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA-EGL: warning: DRI2: failed to create screen
+amdgpu: DRM version is 3.42.0, but this driver is only compatible with 3.59.0 (kernel 6.11.2+) or later.
+MESA: error: amdgpu: ac_query_gpu_info failed.
+MESA-EGL: warning: egl: failed to create dri2 screen
+amdgpu: DRM version is 3.42.0, but this driver is only compatible with 3.59.0 (kernel 6.11.2+) or later.
+MESA: error: amdgpu: ac_query_gpu_info failed.
+MESA-EGL: warning: egl: failed to create dri2 screen
+EGL API version: 1.5
+EGL vendor string: Mesa Project
+EGL version string: 1.5
+EGL client APIs: OpenGL OpenGL_ES 
+OpenGL core profile vendor: Mesa
+OpenGL core profile renderer: llvmpipe (LLVM 23.1.5, 128 bits)
+OpenGL core profile version: 4.6 (Core Profile) Mesa 26.3.1-arch1.3
+OpenGL core profile shading language version: 4.60
+OpenGL compatibility profile vendor: Mesa
+OpenGL compatibility profile renderer: llvmpipe (LLVM 23.1.5, 128 bits)
+OpenGL compatibility profile version: 4.6 (Compatibility Profile) Mesa 26.3.1-arch1.3
+OpenGL compatibility profile shading language version: 4.60
+OpenGL ES profile vendor: Mesa
+OpenGL ES profile renderer: llvmpipe (LLVM 23.1.5, 128 bits)
+OpenGL ES profile version: OpenGL ES 3.2 Mesa 26.3.1-arch1.3
+OpenGL ES profile shading language version: OpenGL ES GLSL ES 3.20
+
+Device platform:
+Device #0:
+
+Platform Device platform:
+eglinfo: eglInitialize failed
+
+Device #1:
+
+Platform Device platform:
+EGL API version: 1.5
+EGL vendor string: Mesa Project
+EGL version string: 1.5
+EGL client APIs: OpenGL OpenGL_ES 
+OpenGL core profile vendor: Mesa
+OpenGL core profile renderer: llvmpipe (LLVM 23.1.5, 128 bits)
+OpenGL core profile version: 4.6 (Core Profile) Mesa 26.3.1-arch1.3
+OpenGL core profile shading language version: 4.60
+OpenGL compatibility profile vendor: Mesa
+OpenGL compatibility profile renderer: llvmpipe (LLVM 23.1.5, 128 bits)
+OpenGL compatibility profile version: 4.6 (Compatibility Profile) Mesa 26.3.1-arch1.3
+OpenGL compatibility profile shading language version: 4.60
+OpenGL ES profile vendor: Mesa
+OpenGL ES profile renderer: llvmpipe (LLVM 23.1.5, 128 bits)
+OpenGL ES profile version: OpenGL ES 3.2 Mesa 26.3.1-arch1.3
+OpenGL ES profile shading language version: OpenGL ES GLSL ES 3.20
+

@@ -1,0 +1,21 @@
+both fault activate exit=0 WL-MULTI frames=600 last_cb_time=147068242
+both fault run exit=0 WL-FAULT frames=60 faults=20
+both fault flush exit=0 WL-MULTI frames=600 last_cb_time=147079888
+both fault snapshot: presentation-trace commits=8462 copies=8305 copyMsAvg=6025 copyMsMax=5 overwrites=2 ticks=4397 draws=4360 drawMs=40703 lockWaitMs=15 callbacks=8458 presented=8437 abandoned=21 damageArea=1049126400 scaledBlits=8346 scaledPixels=12497256000 heapUsedMb=91 lastBuffer=480x600 stride=1920 format=1 latencyBucketsMs[<=8,<=17,<=25,<=34,<=50,>50]=60,7755,606,26,11,0 tickBucketsMs[<=8,<=17,<=25,<=34,<=50,>50]=0,4218,70,2,2,104
+both control activate exit=0 WL-MULTI frames=600 last_cb_time=147092125
+both control run exit=0 WL-MULTI frames=60 last_cb_time=147093318
+both control flush exit=0 WL-MULTI frames=600 last_cb_time=147103544
+both control snapshot: presentation-trace commits=1774 copies=1774 copyMsAvg=1340 copyMsMax=5 overwrites=0 ticks=891 draws=889 drawMs=8527 lockWaitMs=2 callbacks=1772 presented=1772 abandoned=0 damageArea=210497600 scaledBlits=1774 scaledPixels=2618424000 heapUsedMb=54 lastBuffer=480x600 stride=1920 format=1 latencyBucketsMs[<=8,<=17,<=25,<=34,<=50,>50]=1,1677,94,0,0,0 tickBucketsMs[<=8,<=17,<=25,<=34,<=50,>50]=0,884,4,0,0,2
+pb fault activate exit=0 WL-MULTI frames=600 last_cb_time=147115773
+pb fault run exit=0 WL-FAULT frames=60 faults=20
+pb fault flush exit=0 WL-MULTI frames=600 last_cb_time=147127251
+pb fault snapshot: presentation-trace commits=1000 copies=1000 copyMsAvg=823 copyMsMax=3 overwrites=0 ticks=534 draws=512 drawMs=4586 lockWaitMs=1 callbacks=998 presented=978 abandoned=20 damageArea=128758400 scaledBlits=980 scaledPixels=1491120000 heapUsedMb=61 lastBuffer=480x600 stride=1920 format=1 latencyBucketsMs[<=8,<=17,<=25,<=34,<=50,>50]=33,837,123,5,0,0 tickBucketsMs[<=8,<=17,<=25,<=34,<=50,>50]=0,519,12,0,0,2
+pb control activate exit=0 WL-MULTI frames=600 last_cb_time=147139505
+pb control run exit=0 WL-MULTI frames=60 last_cb_time=147140639
+pb control flush exit=0 WL-MULTI frames=600 last_cb_time=147150883
+pb control snapshot: presentation-trace commits=1624 copies=1624 copyMsAvg=1157 copyMsMax=4 overwrites=1 ticks=816 draws=814 drawMs=7326 lockWaitMs=2 callbacks=1621 presented=1621 abandoned=0 damageArea=193011200 scaledBlits=1622 scaledPixels=2394072000 heapUsedMb=69 lastBuffer=480x600 stride=1920 format=1 latencyBucketsMs[<=8,<=17,<=25,<=34,<=50,>50]=24,1368,229,0,0,0 tickBucketsMs[<=8,<=17,<=25,<=34,<=50,>50]=0,804,8,0,1,2
+defaults.toml
+style.toml
+wayland-trace.log
+10564    26290 40.9  4.0 18787696 466880 ?     S<l  02:31  19:01 dev.omalauncher.xclipseexp
+{"level":25,"charging":true,"status":"charging","temp":42.3,"voltage":3.791,"health":"good","plugged":"ac","technology":"Li-ion","cycles":0,"saver":false}

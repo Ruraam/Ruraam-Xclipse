@@ -1,0 +1,2362 @@
+[
+  {
+    "path": "Ruraam-Xclipse/baselines",
+    "name": "baselines",
+    "dir": true,
+    "size": 0,
+    "modified": 1797008350,
+    "modified_iso": "2026-12-11T16:59:10+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/baselines/v0.1.1-vulkan",
+    "name": "v0.1.1-vulkan",
+    "dir": true,
+    "size": 0,
+    "modified": 1796986451,
+    "modified_iso": "2026-12-11T10:54:11+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/baselines/v0.1.1-vulkan/README.md",
+    "name": "README.md",
+    "dir": false,
+    "size": 1494,
+    "modified": 1796986448,
+    "modified_iso": "2026-12-11T10:54:08+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/baselines/v0.1.1-vulkan/Ruraam-Xclipse-v0.1.1-vulkan-reconstruction.tar.zst",
+    "name": "Ruraam-Xclipse-v0.1.1-vulkan-reconstruction.tar.zst",
+    "dir": false,
+    "size": 798447897,
+    "modified": 1796986429,
+    "modified_iso": "2026-12-11T10:53:49+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/baselines/v0.1.1-vulkan/Ruraam-Xclipse-v0.1.1-vulkan-signed.apk",
+    "name": "Ruraam-Xclipse-v0.1.1-vulkan-signed.apk",
+    "dir": false,
+    "size": 62610035,
+    "modified": 1796986340,
+    "modified_iso": "2026-12-11T10:52:20+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/baselines/v0.1.1-vulkan/SHA256SUMS",
+    "name": "SHA256SUMS",
+    "dir": false,
+    "size": 392,
+    "modified": 1796986452,
+    "modified_iso": "2026-12-11T10:54:12+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/baselines/v0.1.1-vulkan/verification-baseline.log",
+    "name": "verification-baseline.log",
+    "dir": false,
+    "size": 87,
+    "modified": 1796986444,
+    "modified_iso": "2026-12-11T10:54:04+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/baselines/v0.2-zink",
+    "name": "v0.2-zink",
+    "dir": true,
+    "size": 0,
+    "modified": 1797008380,
+    "modified_iso": "2026-12-11T16:59:40+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/baselines/v0.2-zink/README.md",
+    "name": "README.md",
+    "dir": false,
+    "size": 1560,
+    "modified": 1797008351,
+    "modified_iso": "2026-12-11T16:59:11+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/baselines/v0.2-zink/Ruraam-Xclipse-v0.2.0-zink-reconstruction.tar.zst",
+    "name": "Ruraam-Xclipse-v0.2.0-zink-reconstruction.tar.zst",
+    "dir": false,
+    "size": 967332243,
+    "modified": 1797008351,
+    "modified_iso": "2026-12-11T16:59:11+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/baselines/v0.2-zink/Ruraam-Xclipse-v0.2.0-zink-signed.apk",
+    "name": "Ruraam-Xclipse-v0.2.0-zink-signed.apk",
+    "dir": false,
+    "size": 71048279,
+    "modified": 1797008351,
+    "modified_iso": "2026-12-11T16:59:11+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/baselines/v0.2-zink/SHA256SUMS",
+    "name": "SHA256SUMS",
+    "dir": false,
+    "size": 388,
+    "modified": 1797008382,
+    "modified_iso": "2026-12-11T16:59:42+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/baselines/v0.2-zink/verification-baseline.log",
+    "name": "verification-baseline.log",
+    "dir": false,
+    "size": 89,
+    "modified": 1797008377,
+    "modified_iso": "2026-12-11T16:59:37+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher",
+    "name": "Contributions-OmaLauncher",
+    "dir": true,
+    "size": 0,
+    "modified": 1797094437,
+    "modified_iso": "2026-12-12T16:53:57+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-01-Pacman-Fix",
+    "name": "PR-01-Pacman-Fix",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-01-Pacman-Fix/evidence",
+    "name": "evidence",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-01-Pacman-Fix/evidence/sandbox-reproduction.txt",
+    "name": "sandbox-reproduction.txt",
+    "dir": false,
+    "size": 1234,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-01-Pacman-Fix/sources",
+    "name": "sources",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093405,
+    "modified_iso": "2026-12-12T16:36:45+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-01-Pacman-Fix/sources/app",
+    "name": "app",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093405,
+    "modified_iso": "2026-12-12T16:36:45+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-01-Pacman-Fix/sources/app/src",
+    "name": "src",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093405,
+    "modified_iso": "2026-12-12T16:36:45+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-01-Pacman-Fix/sources/app/src/main",
+    "name": "main",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093405,
+    "modified_iso": "2026-12-12T16:36:45+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-01-Pacman-Fix/sources/app/src/main/assets",
+    "name": "assets",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093405,
+    "modified_iso": "2026-12-12T16:36:45+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-01-Pacman-Fix/sources/app/src/main/assets/widgets",
+    "name": "widgets",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093405,
+    "modified_iso": "2026-12-12T16:36:45+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-01-Pacman-Fix/sources/app/src/main/assets/widgets/examples",
+    "name": "examples",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093405,
+    "modified_iso": "2026-12-12T16:36:45+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-01-Pacman-Fix/sources/app/src/main/assets/widgets/examples/95-updates.owl",
+    "name": "95-updates.owl",
+    "dir": false,
+    "size": 1201,
+    "modified": 1797093405,
+    "modified_iso": "2026-12-12T16:36:45+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-01-Pacman-Fix/sources/app/src/main/kotlin",
+    "name": "kotlin",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093405,
+    "modified_iso": "2026-12-12T16:36:45+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-01-Pacman-Fix/sources/app/src/main/kotlin/dev",
+    "name": "dev",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093405,
+    "modified_iso": "2026-12-12T16:36:45+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-01-Pacman-Fix/sources/app/src/main/kotlin/dev/omalauncher",
+    "name": "omalauncher",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093405,
+    "modified_iso": "2026-12-12T16:36:45+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-01-Pacman-Fix/sources/app/src/main/kotlin/dev/omalauncher/linux",
+    "name": "linux",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093405,
+    "modified_iso": "2026-12-12T16:36:45+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-01-Pacman-Fix/sources/app/src/main/kotlin/dev/omalauncher/linux/SystemUpdates.kt",
+    "name": "SystemUpdates.kt",
+    "dir": false,
+    "size": 7402,
+    "modified": 1797093405,
+    "modified_iso": "2026-12-12T16:36:45+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-01-Pacman-Fix/sources/app/src/main/kotlin/dev/omalauncher/voice",
+    "name": "voice",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093405,
+    "modified_iso": "2026-12-12T16:36:45+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-01-Pacman-Fix/sources/app/src/main/kotlin/dev/omalauncher/voice/ModelFiles.kt",
+    "name": "ModelFiles.kt",
+    "dir": false,
+    "size": 7331,
+    "modified": 1797093405,
+    "modified_iso": "2026-12-12T16:36:45+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-01-Pacman-Fix/sources/app/src/main/kotlin/dev/omalauncher/wayland",
+    "name": "wayland",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093405,
+    "modified_iso": "2026-12-12T16:36:45+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-01-Pacman-Fix/sources/app/src/main/kotlin/dev/omalauncher/wayland/Keymap.kt",
+    "name": "Keymap.kt",
+    "dir": false,
+    "size": 2293,
+    "modified": 1797093405,
+    "modified_iso": "2026-12-12T16:36:45+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-01-Pacman-Fix/sources/app/src/test",
+    "name": "test",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093405,
+    "modified_iso": "2026-12-12T16:36:45+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-01-Pacman-Fix/sources/app/src/test/kotlin",
+    "name": "kotlin",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093405,
+    "modified_iso": "2026-12-12T16:36:45+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-01-Pacman-Fix/sources/app/src/test/kotlin/dev",
+    "name": "dev",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093405,
+    "modified_iso": "2026-12-12T16:36:45+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-01-Pacman-Fix/sources/app/src/test/kotlin/dev/omalauncher",
+    "name": "omalauncher",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093405,
+    "modified_iso": "2026-12-12T16:36:45+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-01-Pacman-Fix/sources/app/src/test/kotlin/dev/omalauncher/linux",
+    "name": "linux",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093405,
+    "modified_iso": "2026-12-12T16:36:45+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-01-Pacman-Fix/sources/app/src/test/kotlin/dev/omalauncher/linux/SystemUpdatesTest.kt",
+    "name": "SystemUpdatesTest.kt",
+    "dir": false,
+    "size": 4556,
+    "modified": 1797093405,
+    "modified_iso": "2026-12-12T16:36:45+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-01-Pacman-Fix/INTEGRATION.md",
+    "name": "INTEGRATION.md",
+    "dir": false,
+    "size": 2549,
+    "modified": 1797096185,
+    "modified_iso": "2026-12-12T17:23:05+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-01-Pacman-Fix/pacman-fix.patch",
+    "name": "pacman-fix.patch",
+    "dir": false,
+    "size": 9445,
+    "modified": 1797096185,
+    "modified_iso": "2026-12-12T17:23:05+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-01-Pacman-Fix/PR-DESCRIPTION.md",
+    "name": "PR-DESCRIPTION.md",
+    "dir": false,
+    "size": 3989,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-01-Pacman-Fix/PR-TITLE.txt",
+    "name": "PR-TITLE.txt",
+    "dir": false,
+    "size": 87,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-01-Pacman-Fix/pr1-pacman-copy-fix.bundle",
+    "name": "pr1-pacman-copy-fix.bundle",
+    "dir": false,
+    "size": 379423359,
+    "modified": 1797096185,
+    "modified_iso": "2026-12-12T17:23:05+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-01-Pacman-Fix/README.md",
+    "name": "README.md",
+    "dir": false,
+    "size": 3324,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-01-Pacman-Fix/SHA256SUMS",
+    "name": "SHA256SUMS",
+    "dir": false,
+    "size": 1357,
+    "modified": 1797096185,
+    "modified_iso": "2026-12-12T17:23:05+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-01-Pacman-Fix/TEST-REPORT.md",
+    "name": "TEST-REPORT.md",
+    "dir": false,
+    "size": 2630,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU",
+    "name": "PR-02-Xclipse-GPU",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093407,
+    "modified_iso": "2026-12-12T16:36:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/build-scripts",
+    "name": "build-scripts",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093407,
+    "modified_iso": "2026-12-12T16:36:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/build-scripts/build-mesa-zink.sh",
+    "name": "build-mesa-zink.sh",
+    "dir": false,
+    "size": 1410,
+    "modified": 1797093407,
+    "modified_iso": "2026-12-12T16:36:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/build-scripts/build-radv-xclipse.sh",
+    "name": "build-radv-xclipse.sh",
+    "dir": false,
+    "size": 1289,
+    "modified": 1797093407,
+    "modified_iso": "2026-12-12T16:36:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/evidence",
+    "name": "evidence",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093407,
+    "modified_iso": "2026-12-12T16:36:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/evidence/hardware-summary.txt",
+    "name": "hardware-summary.txt",
+    "dir": false,
+    "size": 2386,
+    "modified": 1797093407,
+    "modified_iso": "2026-12-12T16:36:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/licenses",
+    "name": "licenses",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093407,
+    "modified_iso": "2026-12-12T16:36:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/licenses/MESA-RADV-XCLIPSE-LICENSE.txt",
+    "name": "MESA-RADV-XCLIPSE-LICENSE.txt",
+    "dir": false,
+    "size": 1148,
+    "modified": 1797093407,
+    "modified_iso": "2026-12-12T16:36:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/licenses/RADV-XCLIPSE-NOTICE.txt",
+    "name": "RADV-XCLIPSE-NOTICE.txt",
+    "dir": false,
+    "size": 18884,
+    "modified": 1797093407,
+    "modified_iso": "2026-12-12T16:36:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/mesa-patches",
+    "name": "mesa-patches",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093407,
+    "modified_iso": "2026-12-12T16:36:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/mesa-patches/0001-egl-wayland-wl-shm-render-node-fallback.patch",
+    "name": "0001-egl-wayland-wl-shm-render-node-fallback.patch",
+    "dir": false,
+    "size": 7412,
+    "modified": 1797093407,
+    "modified_iso": "2026-12-12T16:36:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/mesa-patches/0001-wsi-drm-no-implicit-sync-for-cpu-shm.recount-fixed.patch",
+    "name": "0001-wsi-drm-no-implicit-sync-for-cpu-shm.recount-fixed.patch",
+    "dir": false,
+    "size": 2210,
+    "modified": 1797093407,
+    "modified_iso": "2026-12-12T16:36:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/mesa-patches/0005-wlshmfix-plus-config-fix-functional.patch",
+    "name": "0005-wlshmfix-plus-config-fix-functional.patch",
+    "dir": false,
+    "size": 10007,
+    "modified": 1797093407,
+    "modified_iso": "2026-12-12T16:36:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources",
+    "name": "sources",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app",
+    "name": "app",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src",
+    "name": "src",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093407,
+    "modified_iso": "2026-12-12T16:36:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main",
+    "name": "main",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/assets",
+    "name": "assets",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/assets/xclipse",
+    "name": "xclipse",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/assets/xclipse/0001-wsi-drm-no-implicit-sync-for-cpu-shm.patch",
+    "name": "0001-wsi-drm-no-implicit-sync-for-cpu-shm.patch",
+    "dir": false,
+    "size": 2210,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/assets/xclipse/MESA-LICENSE.rst",
+    "name": "MESA-LICENSE.rst",
+    "dir": false,
+    "size": 1816,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/assets/xclipse/METADATA.txt",
+    "name": "METADATA.txt",
+    "dir": false,
+    "size": 752,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/assets/xclipse/SHA256SUMS",
+    "name": "SHA256SUMS",
+    "dir": false,
+    "size": 86,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/assets/xclipse-zink",
+    "name": "xclipse-zink",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/assets/xclipse-zink/METADATA.txt",
+    "name": "METADATA.txt",
+    "dir": false,
+    "size": 1717,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/kotlin",
+    "name": "kotlin",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/kotlin/dev",
+    "name": "dev",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/kotlin/dev/omalauncher",
+    "name": "omalauncher",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/kotlin/dev/omalauncher/linux",
+    "name": "linux",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/kotlin/dev/omalauncher/linux/Gpu.kt",
+    "name": "Gpu.kt",
+    "dir": false,
+    "size": 13145,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/kotlin/dev/omalauncher/linux/GpuDrivers.kt",
+    "name": "GpuDrivers.kt",
+    "dir": false,
+    "size": 20753,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/kotlin/dev/omalauncher/linux/Proot.kt",
+    "name": "Proot.kt",
+    "dir": false,
+    "size": 16286,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/kotlin/dev/omalauncher/linux/Shell.kt",
+    "name": "Shell.kt",
+    "dir": false,
+    "size": 6199,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/kotlin/dev/omalauncher/ui",
+    "name": "ui",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/kotlin/dev/omalauncher/ui/settings",
+    "name": "settings",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/kotlin/dev/omalauncher/ui/settings/LinuxScreen.kt",
+    "name": "LinuxScreen.kt",
+    "dir": false,
+    "size": 14659,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/kotlin/dev/omalauncher/Runtime.kt",
+    "name": "Runtime.kt",
+    "dir": false,
+    "size": 28425,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/res",
+    "name": "res",
+    "dir": true,
+    "size": 0,
+    "modified": 1797096200,
+    "modified_iso": "2026-12-12T17:23:20+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/res/values",
+    "name": "values",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093407,
+    "modified_iso": "2026-12-12T16:36:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/res/values/strings_linux.xml",
+    "name": "strings_linux.xml",
+    "dir": false,
+    "size": 21484,
+    "modified": 1797093407,
+    "modified_iso": "2026-12-12T16:36:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/res/values-ar",
+    "name": "values-ar",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/res/values-ar/strings_linux.xml",
+    "name": "strings_linux.xml",
+    "dir": false,
+    "size": 26544,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/res/values-b+zh+Hant",
+    "name": "values-b+zh+Hant",
+    "dir": true,
+    "size": 0,
+    "modified": 1797096200,
+    "modified_iso": "2026-12-12T17:23:20+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/res/values-b+zh+Hant/strings_linux.xml",
+    "name": "strings_linux.xml",
+    "dir": false,
+    "size": 18044,
+    "modified": 1797096200,
+    "modified_iso": "2026-12-12T17:23:20+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/res/values-de",
+    "name": "values-de",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/res/values-de/strings_linux.xml",
+    "name": "strings_linux.xml",
+    "dir": false,
+    "size": 19028,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/res/values-es",
+    "name": "values-es",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/res/values-es/strings_linux.xml",
+    "name": "strings_linux.xml",
+    "dir": false,
+    "size": 19597,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/res/values-fa",
+    "name": "values-fa",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/res/values-fa/strings_linux.xml",
+    "name": "strings_linux.xml",
+    "dir": false,
+    "size": 27616,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/res/values-fr",
+    "name": "values-fr",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/res/values-fr/strings_linux.xml",
+    "name": "strings_linux.xml",
+    "dir": false,
+    "size": 19841,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/res/values-in",
+    "name": "values-in",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/res/values-in/strings_linux.xml",
+    "name": "strings_linux.xml",
+    "dir": false,
+    "size": 18231,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/res/values-it",
+    "name": "values-it",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/res/values-it/strings_linux.xml",
+    "name": "strings_linux.xml",
+    "dir": false,
+    "size": 19370,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/res/values-ja",
+    "name": "values-ja",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/res/values-ja/strings_linux.xml",
+    "name": "strings_linux.xml",
+    "dir": false,
+    "size": 21585,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/res/values-ko",
+    "name": "values-ko",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/res/values-ko/strings_linux.xml",
+    "name": "strings_linux.xml",
+    "dir": false,
+    "size": 23733,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/res/values-pl",
+    "name": "values-pl",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/res/values-pl/strings_linux.xml",
+    "name": "strings_linux.xml",
+    "dir": false,
+    "size": 23204,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/res/values-pt",
+    "name": "values-pt",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/res/values-pt/strings_linux.xml",
+    "name": "strings_linux.xml",
+    "dir": false,
+    "size": 19457,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/res/values-ru",
+    "name": "values-ru",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/res/values-ru/strings_linux.xml",
+    "name": "strings_linux.xml",
+    "dir": false,
+    "size": 24894,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/res/values-tr",
+    "name": "values-tr",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/res/values-tr/strings_linux.xml",
+    "name": "strings_linux.xml",
+    "dir": false,
+    "size": 18954,
+    "modified": 1797093406,
+    "modified_iso": "2026-12-12T16:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/res/values-uk",
+    "name": "values-uk",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093407,
+    "modified_iso": "2026-12-12T16:36:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/res/values-uk/strings_linux.xml",
+    "name": "strings_linux.xml",
+    "dir": false,
+    "size": 24620,
+    "modified": 1797093407,
+    "modified_iso": "2026-12-12T16:36:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/res/values-vi",
+    "name": "values-vi",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093407,
+    "modified_iso": "2026-12-12T16:36:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/res/values-vi/strings_linux.xml",
+    "name": "strings_linux.xml",
+    "dir": false,
+    "size": 21066,
+    "modified": 1797093407,
+    "modified_iso": "2026-12-12T16:36:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/res/values-zh",
+    "name": "values-zh",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093407,
+    "modified_iso": "2026-12-12T16:36:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/res/values-zh/strings_linux.xml",
+    "name": "strings_linux.xml",
+    "dir": false,
+    "size": 17883,
+    "modified": 1797093407,
+    "modified_iso": "2026-12-12T16:36:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/test",
+    "name": "test",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093407,
+    "modified_iso": "2026-12-12T16:36:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/test/kotlin",
+    "name": "kotlin",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093407,
+    "modified_iso": "2026-12-12T16:36:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/test/kotlin/dev",
+    "name": "dev",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093407,
+    "modified_iso": "2026-12-12T16:36:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/test/kotlin/dev/omalauncher",
+    "name": "omalauncher",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093407,
+    "modified_iso": "2026-12-12T16:36:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/test/kotlin/dev/omalauncher/linux",
+    "name": "linux",
+    "dir": true,
+    "size": 0,
+    "modified": 1797093407,
+    "modified_iso": "2026-12-12T16:36:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/test/kotlin/dev/omalauncher/linux/GpuTest.kt",
+    "name": "GpuTest.kt",
+    "dir": false,
+    "size": 14186,
+    "modified": 1797093407,
+    "modified_iso": "2026-12-12T16:36:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/test/kotlin/dev/omalauncher/linux/ShellTest.kt",
+    "name": "ShellTest.kt",
+    "dir": false,
+    "size": 537,
+    "modified": 1797093407,
+    "modified_iso": "2026-12-12T16:36:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/BUILD.md",
+    "name": "BUILD.md",
+    "dir": false,
+    "size": 4955,
+    "modified": 1797093407,
+    "modified_iso": "2026-12-12T16:36:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/COMPATIBILITY.md",
+    "name": "COMPATIBILITY.md",
+    "dir": false,
+    "size": 1886,
+    "modified": 1797093407,
+    "modified_iso": "2026-12-12T16:36:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/INTEGRATION.md",
+    "name": "INTEGRATION.md",
+    "dir": false,
+    "size": 3973,
+    "modified": 1797096199,
+    "modified_iso": "2026-12-12T17:23:19+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/KNOWN-LIMITATIONS.md",
+    "name": "KNOWN-LIMITATIONS.md",
+    "dir": false,
+    "size": 2623,
+    "modified": 1797093407,
+    "modified_iso": "2026-12-12T16:36:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/PR-DESCRIPTION.md",
+    "name": "PR-DESCRIPTION.md",
+    "dir": false,
+    "size": 6561,
+    "modified": 1797093407,
+    "modified_iso": "2026-12-12T16:36:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/PR-TITLE.txt",
+    "name": "PR-TITLE.txt",
+    "dir": false,
+    "size": 79,
+    "modified": 1797093407,
+    "modified_iso": "2026-12-12T16:36:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/pr2-xclipse-gpu.bundle",
+    "name": "pr2-xclipse-gpu.bundle",
+    "dir": false,
+    "size": 379499912,
+    "modified": 1797096199,
+    "modified_iso": "2026-12-12T17:23:19+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/README.md",
+    "name": "README.md",
+    "dir": false,
+    "size": 3324,
+    "modified": 1797093407,
+    "modified_iso": "2026-12-12T16:36:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "name": "SHA256SUMS",
+    "dir": false,
+    "size": 5571,
+    "modified": 1797096199,
+    "modified_iso": "2026-12-12T17:23:19+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/TEST-REPORT.md",
+    "name": "TEST-REPORT.md",
+    "dir": false,
+    "size": 3216,
+    "modified": 1797093407,
+    "modified_iso": "2026-12-12T16:36:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/THIRD_PARTY_NOTICES.md",
+    "name": "THIRD_PARTY_NOTICES.md",
+    "dir": false,
+    "size": 2702,
+    "modified": 1797093407,
+    "modified_iso": "2026-12-12T16:36:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU/xclipse-gpu.patch",
+    "name": "xclipse-gpu.patch",
+    "dir": false,
+    "size": 72078,
+    "modified": 1797096199,
+    "modified_iso": "2026-12-12T17:23:19+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/EXPORT-VERIFICATION.md",
+    "name": "EXPORT-VERIFICATION.md",
+    "dir": false,
+    "size": 2927,
+    "modified": 1797096224,
+    "modified_iso": "2026-12-12T17:23:44+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-01-Pacman-Fix.zip",
+    "name": "PR-01-Pacman-Fix.zip",
+    "dir": false,
+    "size": 379274300,
+    "modified": 1797096186,
+    "modified_iso": "2026-12-12T17:23:06+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/PR-02-Xclipse-GPU.zip",
+    "name": "PR-02-Xclipse-GPU.zip",
+    "dir": false,
+    "size": 379527973,
+    "modified": 1797096200,
+    "modified_iso": "2026-12-12T17:23:20+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/Contributions-OmaLauncher/README.md",
+    "name": "README.md",
+    "dir": false,
+    "size": 3324,
+    "modified": 1797093364,
+    "modified_iso": "2026-12-12T16:36:04+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/toolchain-recovery",
+    "name": "toolchain-recovery",
+    "dir": true,
+    "size": 0,
+    "modified": 1796978206,
+    "modified_iso": "2026-12-11T08:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/toolchain-recovery/config",
+    "name": "config",
+    "dir": true,
+    "size": 0,
+    "modified": 1796978055,
+    "modified_iso": "2026-12-11T08:34:15+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/toolchain-recovery/config/app.build.gradle.kts.reference",
+    "name": "app.build.gradle.kts.reference",
+    "dir": false,
+    "size": 11130,
+    "modified": 1796970110,
+    "modified_iso": "2026-12-11T06:21:50+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/toolchain-recovery/config/build.gradle.kts",
+    "name": "build.gradle.kts",
+    "dir": false,
+    "size": 166,
+    "modified": 1796924446,
+    "modified_iso": "2026-12-10T17:40:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/toolchain-recovery/config/gradle-wrapper.properties",
+    "name": "gradle-wrapper.properties",
+    "dir": false,
+    "size": 281,
+    "modified": 1796924447,
+    "modified_iso": "2026-12-10T17:40:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/toolchain-recovery/config/gradle.properties",
+    "name": "gradle.properties",
+    "dir": false,
+    "size": 323,
+    "modified": 1796924447,
+    "modified_iso": "2026-12-10T17:40:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/toolchain-recovery/config/libs.versions.toml",
+    "name": "libs.versions.toml",
+    "dir": false,
+    "size": 1703,
+    "modified": 1796924447,
+    "modified_iso": "2026-12-10T17:40:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/toolchain-recovery/config/local.properties.example",
+    "name": "local.properties.example",
+    "dir": false,
+    "size": 147,
+    "modified": 1796978055,
+    "modified_iso": "2026-12-11T08:34:15+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/toolchain-recovery/config/settings.gradle.kts",
+    "name": "settings.gradle.kts",
+    "dir": false,
+    "size": 713,
+    "modified": 1796924447,
+    "modified_iso": "2026-12-10T17:40:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/toolchain-recovery/evidence",
+    "name": "evidence",
+    "dir": true,
+    "size": 0,
+    "modified": 1796978056,
+    "modified_iso": "2026-12-11T08:34:16+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/toolchain-recovery/evidence/apk-native-libs.txt",
+    "name": "apk-native-libs.txt",
+    "dir": false,
+    "size": 2629,
+    "modified": 1796978056,
+    "modified_iso": "2026-12-11T08:34:16+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/toolchain-recovery/evidence/apk-signature.txt",
+    "name": "apk-signature.txt",
+    "dir": false,
+    "size": 1067,
+    "modified": 1796972926,
+    "modified_iso": "2026-12-11T07:08:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/toolchain-recovery/evidence/cmake-compiler.txt",
+    "name": "cmake-compiler.txt",
+    "dir": false,
+    "size": 1409,
+    "modified": 1796978055,
+    "modified_iso": "2026-12-11T08:34:15+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/toolchain-recovery/evidence/gradle-daemon-java.txt",
+    "name": "gradle-daemon-java.txt",
+    "dir": false,
+    "size": 594,
+    "modified": 1796978055,
+    "modified_iso": "2026-12-11T08:34:15+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/toolchain-recovery/scripts",
+    "name": "scripts",
+    "dir": true,
+    "size": 0,
+    "modified": 1796978046,
+    "modified_iso": "2026-12-11T08:34:06+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/toolchain-recovery/scripts/check-toolchain.sh",
+    "name": "check-toolchain.sh",
+    "dir": false,
+    "size": 4552,
+    "modified": 1796978191,
+    "modified_iso": "2026-12-11T08:36:31+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/toolchain-recovery/scripts/fetch-ghostty-vt.sh",
+    "name": "fetch-ghostty-vt.sh",
+    "dir": false,
+    "size": 4029,
+    "modified": 1796924447,
+    "modified_iso": "2026-12-10T17:40:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/toolchain-recovery/scripts/fetch-proot.sh",
+    "name": "fetch-proot.sh",
+    "dir": false,
+    "size": 8107,
+    "modified": 1796924447,
+    "modified_iso": "2026-12-10T17:40:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/toolchain-recovery/scripts/fetch-sherpa.sh",
+    "name": "fetch-sherpa.sh",
+    "dir": false,
+    "size": 3967,
+    "modified": 1796924447,
+    "modified_iso": "2026-12-10T17:40:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/toolchain-recovery/scripts/install-ndk-arm64-wrappers.sh",
+    "name": "install-ndk-arm64-wrappers.sh",
+    "dir": false,
+    "size": 3101,
+    "modified": 1796978172,
+    "modified_iso": "2026-12-11T08:36:12+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/toolchain-recovery/scripts/install-sdk-cmake-symlinks.sh",
+    "name": "install-sdk-cmake-symlinks.sh",
+    "dir": false,
+    "size": 1104,
+    "modified": 1796978172,
+    "modified_iso": "2026-12-11T08:36:12+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/toolchain-recovery/wrappers",
+    "name": "wrappers",
+    "dir": true,
+    "size": 0,
+    "modified": 1796978055,
+    "modified_iso": "2026-12-11T08:34:15+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/toolchain-recovery/wrappers/llvm-strip",
+    "name": "llvm-strip",
+    "dir": false,
+    "size": 136,
+    "modified": 1796969745,
+    "modified_iso": "2026-12-11T06:15:45+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/toolchain-recovery/wrappers/README.md",
+    "name": "README.md",
+    "dir": false,
+    "size": 2410,
+    "modified": 1796978055,
+    "modified_iso": "2026-12-11T08:34:15+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/toolchain-recovery/BUILD-REPRODUCTION.md",
+    "name": "BUILD-REPRODUCTION.md",
+    "dir": false,
+    "size": 10995,
+    "modified": 1796978177,
+    "modified_iso": "2026-12-11T08:36:17+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/toolchain-recovery/GHOSTTY-BUILD.md",
+    "name": "GHOSTTY-BUILD.md",
+    "dir": false,
+    "size": 6638,
+    "modified": 1796978132,
+    "modified_iso": "2026-12-11T08:35:32+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/toolchain-recovery/SHA256SUMS",
+    "name": "SHA256SUMS",
+    "dir": false,
+    "size": 2225,
+    "modified": 1796978206,
+    "modified_iso": "2026-12-11T08:36:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/toolchain-recovery/SIGNING-STATUS.md",
+    "name": "SIGNING-STATUS.md",
+    "dir": false,
+    "size": 5230,
+    "modified": 1796978159,
+    "modified_iso": "2026-12-11T08:35:59+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/toolchain-recovery/TOOLCHAIN-INVENTORY.md",
+    "name": "TOOLCHAIN-INVENTORY.md",
+    "dir": false,
+    "size": 13687,
+    "modified": 1796978112,
+    "modified_iso": "2026-12-11T08:35:12+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/toolchain-recovery/TOOLS-FINGERPRINTS.txt",
+    "name": "TOOLS-FINGERPRINTS.txt",
+    "dir": false,
+    "size": 9832,
+    "modified": 1796978084,
+    "modified_iso": "2026-12-11T08:34:44+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.0-vulkan",
+    "name": "v0.1.0-vulkan",
+    "dir": true,
+    "size": 0,
+    "modified": 1796974261,
+    "modified_iso": "2026-12-11T07:31:01+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.0-vulkan/omalauncher-xclipse-exp-1.19.0-55.apk",
+    "name": "omalauncher-xclipse-exp-1.19.0-55.apk",
+    "dir": false,
+    "size": 66323490,
+    "modified": 1796974106,
+    "modified_iso": "2026-12-11T07:28:26+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.0-vulkan/README.md",
+    "name": "README.md",
+    "dir": false,
+    "size": 4796,
+    "modified": 1796974089,
+    "modified_iso": "2026-12-11T07:28:09+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.0-vulkan/REFERENCE-COMMIT.txt",
+    "name": "REFERENCE-COMMIT.txt",
+    "dir": false,
+    "size": 1473,
+    "modified": 1796974106,
+    "modified_iso": "2026-12-11T07:28:26+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.0-vulkan/Ruraam-Xclipse-v0.1.0-vulkan-reconstruction.tar.zst",
+    "name": "Ruraam-Xclipse-v0.1.0-vulkan-reconstruction.tar.zst",
+    "dir": false,
+    "size": 352850782,
+    "modified": 1796974111,
+    "modified_iso": "2026-12-11T07:28:31+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.0-vulkan/SHA256SUMS",
+    "name": "SHA256SUMS",
+    "dir": false,
+    "size": 560,
+    "modified": 1796974261,
+    "modified_iso": "2026-12-11T07:31:01+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.0-vulkan/verification-baseline.log",
+    "name": "verification-baseline.log",
+    "dir": false,
+    "size": 298455,
+    "modified": 1796974106,
+    "modified_iso": "2026-12-11T07:28:26+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.0-vulkan/VERIFICATION.txt",
+    "name": "VERIFICATION.txt",
+    "dir": false,
+    "size": 2460,
+    "modified": 1796974235,
+    "modified_iso": "2026-12-11T07:30:35+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.1-vulkan",
+    "name": "v0.1.1-vulkan",
+    "dir": true,
+    "size": 0,
+    "modified": 1796985270,
+    "modified_iso": "2026-12-11T10:34:30+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.1-vulkan/backup-pre-v011-2026-12-11",
+    "name": "backup-pre-v011-2026-12-11",
+    "dir": true,
+    "size": 0,
+    "modified": 1796985403,
+    "modified_iso": "2026-12-11T10:36:43+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.1-vulkan/backup-pre-v011-2026-12-11/04-linux-env",
+    "name": "04-linux-env",
+    "dir": true,
+    "size": 0,
+    "modified": 1796985403,
+    "modified_iso": "2026-12-11T10:36:43+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.1-vulkan/backup-pre-v011-2026-12-11/04-linux-env/AGENTS.md.home",
+    "name": "AGENTS.md.home",
+    "dir": false,
+    "size": 5704,
+    "modified": 1796970974,
+    "modified_iso": "2026-12-11T06:36:14+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.1-vulkan/backup-pre-v011-2026-12-11/04-linux-env/archive-tars.txt",
+    "name": "archive-tars.txt",
+    "dir": false,
+    "size": 304,
+    "modified": 1796985352,
+    "modified_iso": "2026-12-11T10:35:52+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.1-vulkan/backup-pre-v011-2026-12-11/04-linux-env/bashrc",
+    "name": "bashrc",
+    "dir": false,
+    "size": 201,
+    "modified": 1796970974,
+    "modified_iso": "2026-12-11T06:36:14+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.1-vulkan/backup-pre-v011-2026-12-11/04-linux-env/disk-and-apk.txt",
+    "name": "disk-and-apk.txt",
+    "dir": false,
+    "size": 1809,
+    "modified": 1796985371,
+    "modified_iso": "2026-12-11T10:36:11+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.1-vulkan/backup-pre-v011-2026-12-11/04-linux-env/env-var-names.txt",
+    "name": "env-var-names.txt",
+    "dir": false,
+    "size": 455,
+    "modified": 1796985325,
+    "modified_iso": "2026-12-11T10:35:25+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.1-vulkan/backup-pre-v011-2026-12-11/04-linux-env/git-inventory.txt",
+    "name": "git-inventory.txt",
+    "dir": false,
+    "size": 11336,
+    "modified": 1796985331,
+    "modified_iso": "2026-12-11T10:35:31+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.1-vulkan/backup-pre-v011-2026-12-11/04-linux-env/mise-config.toml",
+    "name": "mise-config.toml",
+    "dir": false,
+    "size": 58,
+    "modified": 1796970974,
+    "modified_iso": "2026-12-11T06:36:14+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.1-vulkan/backup-pre-v011-2026-12-11/04-linux-env/mise.txt",
+    "name": "mise.txt",
+    "dir": false,
+    "size": 380,
+    "modified": 1796985325,
+    "modified_iso": "2026-12-11T10:35:25+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.1-vulkan/backup-pre-v011-2026-12-11/04-linux-env/pacman-Q.txt",
+    "name": "pacman-Q.txt",
+    "dir": false,
+    "size": 127,
+    "modified": 1796985363,
+    "modified_iso": "2026-12-11T10:36:03+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.1-vulkan/backup-pre-v011-2026-12-11/04-linux-env/system.txt",
+    "name": "system.txt",
+    "dir": false,
+    "size": 1609,
+    "modified": 1796985324,
+    "modified_iso": "2026-12-11T10:35:24+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.1-vulkan/backup-pre-v011-2026-12-11/04-linux-env/tools-versions.txt",
+    "name": "tools-versions.txt",
+    "dir": false,
+    "size": 806,
+    "modified": 1796985325,
+    "modified_iso": "2026-12-11T10:35:25+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.1-vulkan/backup-pre-v011-2026-12-11/git-bundles",
+    "name": "git-bundles",
+    "dir": true,
+    "size": 0,
+    "modified": 1796985403,
+    "modified_iso": "2026-12-11T10:36:43+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.1-vulkan/backup-pre-v011-2026-12-11/git-bundles/bundle-verify.txt",
+    "name": "bundle-verify.txt",
+    "dir": false,
+    "size": 1068,
+    "modified": 1796985324,
+    "modified_iso": "2026-12-11T10:35:24+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.1-vulkan/backup-pre-v011-2026-12-11/git-bundles/omalauncher-xclipse-exp-v0.1.1.bundle",
+    "name": "omalauncher-xclipse-exp-v0.1.1.bundle",
+    "dir": false,
+    "size": 216318839,
+    "modified": 1796985324,
+    "modified_iso": "2026-12-11T10:35:24+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.1-vulkan/backup-pre-v011-2026-12-11/01-workspace-sources-rapports.tar.zst",
+    "name": "01-workspace-sources-rapports.tar.zst",
+    "dir": false,
+    "size": 1202287713,
+    "modified": 1796985287,
+    "modified_iso": "2026-12-11T10:34:47+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.1-vulkan/backup-pre-v011-2026-12-11/02-toolchain-arm64.tar.zst",
+    "name": "02-toolchain-arm64.tar.zst",
+    "dir": false,
+    "size": 2063508492,
+    "modified": 1796985323,
+    "modified_iso": "2026-12-11T10:35:23+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.1-vulkan/backup-pre-v011-2026-12-11/03-config-omalauncher.tar.zst",
+    "name": "03-config-omalauncher.tar.zst",
+    "dir": false,
+    "size": 265920,
+    "modified": 1796985323,
+    "modified_iso": "2026-12-11T10:35:23+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.1-vulkan/backup-pre-v011-2026-12-11/BILAN-PRE-V011.md",
+    "name": "BILAN-PRE-V011.md",
+    "dir": false,
+    "size": 7809,
+    "modified": 1796985386,
+    "modified_iso": "2026-12-11T10:36:26+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.1-vulkan/backup-pre-v011-2026-12-11/make-backup.log",
+    "name": "make-backup.log",
+    "dir": false,
+    "size": 7045,
+    "modified": 1796985352,
+    "modified_iso": "2026-12-11T10:35:52+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.1-vulkan/backup-pre-v011-2026-12-11/make-backup.sh",
+    "name": "make-backup.sh",
+    "dir": false,
+    "size": 7941,
+    "modified": 1796985281,
+    "modified_iso": "2026-12-11T10:34:41+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.1-vulkan/backup-pre-v011-2026-12-11/SHA256SUMS",
+    "name": "SHA256SUMS",
+    "dir": false,
+    "size": 1820,
+    "modified": 1796985398,
+    "modified_iso": "2026-12-11T10:36:38+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.1-vulkan/P5-BACKUP-AND-ROLLBACK.md",
+    "name": "P5-BACKUP-AND-ROLLBACK.md",
+    "dir": false,
+    "size": 8880,
+    "modified": 1796984999,
+    "modified_iso": "2026-12-11T10:29:59+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.1-vulkan/Ruraam-Xclipse-v0.1.1-vulkan-signed.apk",
+    "name": "Ruraam-Xclipse-v0.1.1-vulkan-signed.apk",
+    "dir": false,
+    "size": 62610035,
+    "modified": 1796984960,
+    "modified_iso": "2026-12-11T10:29:20+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.1-vulkan/Ruraam-Xclipse-v0.1.1-vulkan-signed.apk.sha256",
+    "name": "Ruraam-Xclipse-v0.1.1-vulkan-signed.apk.sha256",
+    "dir": false,
+    "size": 106,
+    "modified": 1796984979,
+    "modified_iso": "2026-12-11T10:29:39+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.1-vulkan/Ruraam-Xclipse-v0.1.1-vulkan-unsigned (2).apk",
+    "name": "Ruraam-Xclipse-v0.1.1-vulkan-unsigned (2).apk",
+    "dir": false,
+    "size": 62603330,
+    "modified": 1796984864,
+    "modified_iso": "2026-12-11T10:27:44+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.1-vulkan/Ruraam-Xclipse-v0.1.1-vulkan-unsigned.apk",
+    "name": "Ruraam-Xclipse-v0.1.1-vulkan-unsigned.apk",
+    "dir": false,
+    "size": 62603330,
+    "modified": 1796984561,
+    "modified_iso": "2026-12-11T10:22:41+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.1-vulkan/SHA256SUMS",
+    "name": "SHA256SUMS",
+    "dir": false,
+    "size": 108,
+    "modified": 1796984561,
+    "modified_iso": "2026-12-11T10:22:41+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.1-vulkan/SHA256SUMS (2)",
+    "name": "SHA256SUMS (2)",
+    "dir": false,
+    "size": 108,
+    "modified": 1796984864,
+    "modified_iso": "2026-12-11T10:27:44+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.1-vulkan/SIGNING-AND-ROLLBACK (2).md",
+    "name": "SIGNING-AND-ROLLBACK (2).md",
+    "dir": false,
+    "size": 7639,
+    "modified": 1796984864,
+    "modified_iso": "2026-12-11T10:27:44+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.1.1-vulkan/SIGNING-AND-ROLLBACK.md",
+    "name": "SIGNING-AND-ROLLBACK.md",
+    "dir": false,
+    "size": 7639,
+    "modified": 1796984561,
+    "modified_iso": "2026-12-11T10:22:41+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2-zink",
+    "name": "v0.2-zink",
+    "dir": true,
+    "size": 0,
+    "modified": 1797006645,
+    "modified_iso": "2026-12-11T16:30:45+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2-zink/APK-INTEGRATION-REPORT.md",
+    "name": "APK-INTEGRATION-REPORT.md",
+    "dir": false,
+    "size": 6591,
+    "modified": 1797006079,
+    "modified_iso": "2026-12-11T16:21:19+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2-zink/APK-V02-SIGNING-AND-ROLLBACK.md",
+    "name": "APK-V02-SIGNING-AND-ROLLBACK.md",
+    "dir": false,
+    "size": 3236,
+    "modified": 1797006079,
+    "modified_iso": "2026-12-11T16:21:19+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2-zink/README-EXPORT.md",
+    "name": "README-EXPORT.md",
+    "dir": false,
+    "size": 1948,
+    "modified": 1797006222,
+    "modified_iso": "2026-12-11T16:23:42+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2-zink/Ruraam-Xclipse-v0.2.0-zink-signed.apk",
+    "name": "Ruraam-Xclipse-v0.2.0-zink-signed.apk",
+    "dir": false,
+    "size": 71048279,
+    "modified": 1797006645,
+    "modified_iso": "2026-12-11T16:30:45+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2-zink/Ruraam-Xclipse-v0.2.0-zink-signed.apk.sha256",
+    "name": "Ruraam-Xclipse-v0.2.0-zink-signed.apk.sha256",
+    "dir": false,
+    "size": 104,
+    "modified": 1797006648,
+    "modified_iso": "2026-12-11T16:30:48+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2-zink/Ruraam-Xclipse-v0.2.0-zink-unsigned.apk",
+    "name": "Ruraam-Xclipse-v0.2.0-zink-unsigned.apk",
+    "dir": false,
+    "size": 71041519,
+    "modified": 1797005971,
+    "modified_iso": "2026-12-11T16:19:31+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2-zink/SHA256SUMS",
+    "name": "SHA256SUMS",
+    "dir": false,
+    "size": 379,
+    "modified": 1797006228,
+    "modified_iso": "2026-12-11T16:23:48+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2.1-zink",
+    "name": "v0.2.1-zink",
+    "dir": true,
+    "size": 0,
+    "modified": 1797078978,
+    "modified_iso": "2026-12-12T12:36:18+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2.1-zink/BUILD-REPORT-v0.2.1.md",
+    "name": "BUILD-REPORT-v0.2.1.md",
+    "dir": false,
+    "size": 4747,
+    "modified": 1797076614,
+    "modified_iso": "2026-12-12T11:56:54+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2.1-zink/Ruraam-Xclipse-v0.2.1-zink-signed.apk",
+    "name": "Ruraam-Xclipse-v0.2.1-zink-signed.apk",
+    "dir": false,
+    "size": 70409303,
+    "modified": 1797078979,
+    "modified_iso": "2026-12-12T12:36:19+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2.1-zink/Ruraam-Xclipse-v0.2.1-zink-unsigned.apk",
+    "name": "Ruraam-Xclipse-v0.2.1-zink-unsigned.apk",
+    "dir": false,
+    "size": 70401082,
+    "modified": 1797076575,
+    "modified_iso": "2026-12-12T11:56:15+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2.1-zink/SHA256SUMS",
+    "name": "SHA256SUMS",
+    "dir": false,
+    "size": 152,
+    "modified": 1797076582,
+    "modified_iso": "2026-12-12T11:56:22+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2.1-zink/VALIDATION-POST-INSTALL.md",
+    "name": "VALIDATION-POST-INSTALL.md",
+    "dir": false,
+    "size": 4527,
+    "modified": 1797076624,
+    "modified_iso": "2026-12-12T11:57:04+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2.2-zink",
+    "name": "v0.2.2-zink",
+    "dir": true,
+    "size": 0,
+    "modified": 1797081318,
+    "modified_iso": "2026-12-12T13:15:18+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2.2-zink/BILAN-CORRECTIONS-v0.2.2.md",
+    "name": "BILAN-CORRECTIONS-v0.2.2.md",
+    "dir": false,
+    "size": 8560,
+    "modified": 1797080789,
+    "modified_iso": "2026-12-12T13:06:29+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2.2-zink/Ruraam-Xclipse-v0.2.2-zink-signed.apk",
+    "name": "Ruraam-Xclipse-v0.2.2-zink-signed.apk",
+    "dir": false,
+    "size": 70413399,
+    "modified": 1797081318,
+    "modified_iso": "2026-12-12T13:15:18+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2.2-zink/Ruraam-Xclipse-v0.2.2-zink-signed.apk.sha256",
+    "name": "Ruraam-Xclipse-v0.2.2-zink-signed.apk.sha256",
+    "dir": false,
+    "size": 104,
+    "modified": 1797081318,
+    "modified_iso": "2026-12-12T13:15:18+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2.2-zink/Ruraam-Xclipse-v0.2.2-zink-unsigned.apk",
+    "name": "Ruraam-Xclipse-v0.2.2-zink-unsigned.apk",
+    "dir": false,
+    "size": 70407698,
+    "modified": 1797080789,
+    "modified_iso": "2026-12-12T13:06:29+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2.2-zink/SHA256SUMS",
+    "name": "SHA256SUMS",
+    "dir": false,
+    "size": 300,
+    "modified": 1797080790,
+    "modified_iso": "2026-12-12T13:06:30+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2.2-zink/VALIDATION-POST-INSTALL-v0.2.2.md",
+    "name": "VALIDATION-POST-INSTALL-v0.2.2.md",
+    "dir": false,
+    "size": 2808,
+    "modified": 1797080789,
+    "modified_iso": "2026-12-12T13:06:29+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2.3-zink",
+    "name": "v0.2.3-zink",
+    "dir": true,
+    "size": 0,
+    "modified": 1797087270,
+    "modified_iso": "2026-12-12T14:54:30+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2.3-zink/MATRICE-VALIDATION-POSTINSTALL-v0.2.3.md",
+    "name": "MATRICE-VALIDATION-POSTINSTALL-v0.2.3.md",
+    "dir": false,
+    "size": 3525,
+    "modified": 1797087004,
+    "modified_iso": "2026-12-12T14:50:04+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2.3-zink/RAPPORT-PORTAGE-v0.2.3.md",
+    "name": "RAPPORT-PORTAGE-v0.2.3.md",
+    "dir": false,
+    "size": 7149,
+    "modified": 1797087004,
+    "modified_iso": "2026-12-12T14:50:04+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2.3-zink/Ruraam-Xclipse-v0.2.3-zink-signed.apk",
+    "name": "Ruraam-Xclipse-v0.2.3-zink-signed.apk",
+    "dir": false,
+    "size": 70659245,
+    "modified": 1797087270,
+    "modified_iso": "2026-12-12T14:54:30+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2.3-zink/Ruraam-Xclipse-v0.2.3-zink-signed.apk.sha256",
+    "name": "Ruraam-Xclipse-v0.2.3-zink-signed.apk.sha256",
+    "dir": false,
+    "size": 104,
+    "modified": 1797087270,
+    "modified_iso": "2026-12-12T14:54:30+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2.3-zink/Ruraam-Xclipse-v0.2.3-zink-unsigned.apk",
+    "name": "Ruraam-Xclipse-v0.2.3-zink-unsigned.apk",
+    "dir": false,
+    "size": 70652372,
+    "modified": 1797087004,
+    "modified_iso": "2026-12-12T14:50:04+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2.3-zink/SHA256SUMS",
+    "name": "SHA256SUMS",
+    "dir": false,
+    "size": 305,
+    "modified": 1797087004,
+    "modified_iso": "2026-12-12T14:50:04+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2.4-zink",
+    "name": "v0.2.4-zink",
+    "dir": true,
+    "size": 0,
+    "modified": 1797112171,
+    "modified_iso": "2026-12-12T21:49:31+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2.4-zink/PR525-COMPATIBILITY-COMPLEMENT.md",
+    "name": "PR525-COMPATIBILITY-COMPLEMENT.md",
+    "dir": false,
+    "size": 3464,
+    "modified": 1797112171,
+    "modified_iso": "2026-12-12T21:49:31+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2.4-zink/Ruraam-Xclipse-v0.2.4-zink-signed.apk",
+    "name": "Ruraam-Xclipse-v0.2.4-zink-signed.apk",
+    "dir": false,
+    "size": 70663341,
+    "modified": 1797108732,
+    "modified_iso": "2026-12-12T20:52:12+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2.4-zink/Ruraam-Xclipse-v0.2.4-zink-signed.apk.sha256",
+    "name": "Ruraam-Xclipse-v0.2.4-zink-signed.apk.sha256",
+    "dir": false,
+    "size": 104,
+    "modified": 1797108732,
+    "modified_iso": "2026-12-12T20:52:12+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2.4-zink/Ruraam-Xclipse-v0.2.4-zink-unsigned.apk",
+    "name": "Ruraam-Xclipse-v0.2.4-zink-unsigned.apk",
+    "dir": false,
+    "size": 70654944,
+    "modified": 1797108102,
+    "modified_iso": "2026-12-12T20:41:42+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2.4-zink/SHA256SUMS",
+    "name": "SHA256SUMS",
+    "dir": false,
+    "size": 106,
+    "modified": 1797108102,
+    "modified_iso": "2026-12-12T20:41:42+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.2.4-zink/VALIDATION-v0.2.4.sh",
+    "name": "VALIDATION-v0.2.4.sh",
+    "dir": false,
+    "size": 10413,
+    "modified": 1797109003,
+    "modified_iso": "2026-12-12T20:56:43+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.3.0-glvnd",
+    "name": "v0.3.0-glvnd",
+    "dir": true,
+    "size": 0,
+    "modified": 1797192896,
+    "modified_iso": "2026-12-13T20:14:56+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.3.0-glvnd/BILAN-VALIDATION-v0.3.0.md",
+    "name": "BILAN-VALIDATION-v0.3.0.md",
+    "dir": false,
+    "size": 6033,
+    "modified": 1797192657,
+    "modified_iso": "2026-12-13T20:10:57+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.3.0-glvnd/Ruraam-Xclipse-v0.3.0-glvnd-signed.apk",
+    "name": "Ruraam-Xclipse-v0.3.0-glvnd-signed.apk",
+    "dir": false,
+    "size": 78351947,
+    "modified": 1797192896,
+    "modified_iso": "2026-12-13T20:14:56+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.3.0-glvnd/Ruraam-Xclipse-v0.3.0-glvnd-signed.apk.sha256",
+    "name": "Ruraam-Xclipse-v0.3.0-glvnd-signed.apk.sha256",
+    "dir": false,
+    "size": 104,
+    "modified": 1797192896,
+    "modified_iso": "2026-12-13T20:14:56+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.3.0-glvnd/Ruraam-Xclipse-v0.3.0-glvnd-unsigned.apk",
+    "name": "Ruraam-Xclipse-v0.3.0-glvnd-unsigned.apk",
+    "dir": false,
+    "size": 78343814,
+    "modified": 1797191748,
+    "modified_iso": "2026-12-13T19:55:48+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.3.0-glvnd/Ruraam-Xclipse-v0.3.0-glvnd-unsigned.apk.sha256",
+    "name": "Ruraam-Xclipse-v0.3.0-glvnd-unsigned.apk.sha256",
+    "dir": false,
+    "size": 152,
+    "modified": 1797191780,
+    "modified_iso": "2026-12-13T19:56:20+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.3.0-glvnd/VALIDATION-v0.3.0.sh",
+    "name": "VALIDATION-v0.3.0.sh",
+    "dir": false,
+    "size": 6943,
+    "modified": 1797192657,
+    "modified_iso": "2026-12-13T20:10:57+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.3.0-glvnd-diag63",
+    "name": "v0.3.0-glvnd-diag63",
+    "dir": true,
+    "size": 0,
+    "modified": 1797195132,
+    "modified_iso": "2026-12-13T20:52:12+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.3.0-glvnd-diag63/Ruraam-Xclipse-v0.3.0-glvnd-diag63-signed.apk",
+    "name": "Ruraam-Xclipse-v0.3.0-glvnd-diag63-signed.apk",
+    "dir": false,
+    "size": 78360217,
+    "modified": 1797195132,
+    "modified_iso": "2026-12-13T20:52:12+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.3.0-glvnd-diag63/Ruraam-Xclipse-v0.3.0-glvnd-diag63-signed.apk.sha256",
+    "name": "Ruraam-Xclipse-v0.3.0-glvnd-diag63-signed.apk.sha256",
+    "dir": false,
+    "size": 111,
+    "modified": 1797195132,
+    "modified_iso": "2026-12-13T20:52:12+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.3.0-glvnd-diag63/Ruraam-Xclipse-v0.3.0-glvnd-diag63-unsigned.apk",
+    "name": "Ruraam-Xclipse-v0.3.0-glvnd-diag63-unsigned.apk",
+    "dir": false,
+    "size": 78352728,
+    "modified": 1797194868,
+    "modified_iso": "2026-12-13T20:47:48+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.3.0-glvnd-diag63/Ruraam-Xclipse-v0.3.0-glvnd-diag63-unsigned.apk.sha256",
+    "name": "Ruraam-Xclipse-v0.3.0-glvnd-diag63-unsigned.apk.sha256",
+    "dir": false,
+    "size": 166,
+    "modified": 1797194890,
+    "modified_iso": "2026-12-13T20:48:10+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.3.0-glvnd-diag64",
+    "name": "v0.3.0-glvnd-diag64",
+    "dir": true,
+    "size": 0,
+    "modified": 1797198336,
+    "modified_iso": "2026-12-13T21:45:36+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.3.0-glvnd-diag64/Ruraam-Xclipse-v0.3.0-glvnd-diag64-signed.apk",
+    "name": "Ruraam-Xclipse-v0.3.0-glvnd-diag64-signed.apk",
+    "dir": false,
+    "size": 78364313,
+    "modified": 1797198336,
+    "modified_iso": "2026-12-13T21:45:36+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.3.0-glvnd-diag64/Ruraam-Xclipse-v0.3.0-glvnd-diag64-signed.apk.sha256",
+    "name": "Ruraam-Xclipse-v0.3.0-glvnd-diag64-signed.apk.sha256",
+    "dir": false,
+    "size": 111,
+    "modified": 1797198336,
+    "modified_iso": "2026-12-13T21:45:36+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.3.0-glvnd-diag64/Ruraam-Xclipse-v0.3.0-glvnd-diag64-unsigned.apk",
+    "name": "Ruraam-Xclipse-v0.3.0-glvnd-diag64-unsigned.apk",
+    "dir": false,
+    "size": 78358512,
+    "modified": 1797197917,
+    "modified_iso": "2026-12-13T21:38:37+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.3.0-glvnd-diag64/Ruraam-Xclipse-v0.3.0-glvnd-diag64-unsigned.apk.sha256",
+    "name": "Ruraam-Xclipse-v0.3.0-glvnd-diag64-unsigned.apk.sha256",
+    "dir": false,
+    "size": 166,
+    "modified": 1797197917,
+    "modified_iso": "2026-12-13T21:38:37+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.3.0-glvnd-diag65",
+    "name": "v0.3.0-glvnd-diag65",
+    "dir": true,
+    "size": 0,
+    "modified": 1797270349,
+    "modified_iso": "2026-12-14T17:45:49+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.3.0-glvnd-diag65/Ruraam-Xclipse-v0.3.0-glvnd-diag65-signed.apk",
+    "name": "Ruraam-Xclipse-v0.3.0-glvnd-diag65-signed.apk",
+    "dir": false,
+    "size": 78372505,
+    "modified": 1797270348,
+    "modified_iso": "2026-12-14T17:45:48+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.3.0-glvnd-diag65/Ruraam-Xclipse-v0.3.0-glvnd-diag65-signed.apk.sha256",
+    "name": "Ruraam-Xclipse-v0.3.0-glvnd-diag65-signed.apk.sha256",
+    "dir": false,
+    "size": 111,
+    "modified": 1797270349,
+    "modified_iso": "2026-12-14T17:45:49+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.3.0-glvnd-diag65/Ruraam-Xclipse-v0.3.0-glvnd-diag65-unsigned.apk",
+    "name": "Ruraam-Xclipse-v0.3.0-glvnd-diag65-unsigned.apk",
+    "dir": false,
+    "size": 78366940,
+    "modified": 1797200266,
+    "modified_iso": "2026-12-13T22:17:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.3.0-glvnd-diag65/Ruraam-Xclipse-v0.3.0-glvnd-diag65-unsigned.apk.sha256",
+    "name": "Ruraam-Xclipse-v0.3.0-glvnd-diag65-unsigned.apk.sha256",
+    "dir": false,
+    "size": 114,
+    "modified": 1797200266,
+    "modified_iso": "2026-12-13T22:17:46+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.3.0-glvnd-fix66",
+    "name": "v0.3.0-glvnd-fix66",
+    "dir": true,
+    "size": 0,
+    "modified": 1797273342,
+    "modified_iso": "2026-12-14T18:35:42+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.3.0-glvnd-fix66/Ruraam-Xclipse-v0.3.0-glvnd-fix66-signed.apk",
+    "name": "Ruraam-Xclipse-v0.3.0-glvnd-fix66-signed.apk",
+    "dir": false,
+    "size": 78384793,
+    "modified": 1797273342,
+    "modified_iso": "2026-12-14T18:35:42+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.3.0-glvnd-fix66/Ruraam-Xclipse-v0.3.0-glvnd-fix66-signed.apk.sha256",
+    "name": "Ruraam-Xclipse-v0.3.0-glvnd-fix66-signed.apk.sha256",
+    "dir": false,
+    "size": 110,
+    "modified": 1797273342,
+    "modified_iso": "2026-12-14T18:35:42+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.3.0-glvnd-fix66/Ruraam-Xclipse-v0.3.0-glvnd-fix66-unsigned.apk",
+    "name": "Ruraam-Xclipse-v0.3.0-glvnd-fix66-unsigned.apk",
+    "dir": false,
+    "size": 78378288,
+    "modified": 1797272020,
+    "modified_iso": "2026-12-14T18:13:40+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/v0.3.0-glvnd-fix66/Ruraam-Xclipse-v0.3.0-glvnd-fix66-unsigned.apk.sha256",
+    "name": "Ruraam-Xclipse-v0.3.0-glvnd-fix66-unsigned.apk.sha256",
+    "dir": false,
+    "size": 113,
+    "modified": 1797272020,
+    "modified_iso": "2026-12-14T18:13:40+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/wayland-opt68",
+    "name": "wayland-opt68",
+    "dir": true,
+    "size": 0,
+    "modified": 1797292089,
+    "modified_iso": "2026-12-14T23:48:09+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/wayland-opt68/Ruraam-Xclipse-v0.3.0-wayland-opt68-signed.apk",
+    "name": "Ruraam-Xclipse-v0.3.0-wayland-opt68-signed.apk",
+    "dir": false,
+    "size": 78405273,
+    "modified": 1797292089,
+    "modified_iso": "2026-12-14T23:48:09+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/wayland-opt68/Ruraam-Xclipse-v0.3.0-wayland-opt68-signed.apk.sha256",
+    "name": "Ruraam-Xclipse-v0.3.0-wayland-opt68-signed.apk.sha256",
+    "dir": false,
+    "size": 112,
+    "modified": 1797292089,
+    "modified_iso": "2026-12-14T23:48:09+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/wayland-opt68/Ruraam-Xclipse-v0.3.0-wayland-opt68-unsigned.apk",
+    "name": "Ruraam-Xclipse-v0.3.0-wayland-opt68-unsigned.apk",
+    "dir": false,
+    "size": 78400476,
+    "modified": 1797290725,
+    "modified_iso": "2026-12-14T23:25:25+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/wayland-opt68/Ruraam-Xclipse-v0.3.0-wayland-opt68-unsigned.apk.sha256",
+    "name": "Ruraam-Xclipse-v0.3.0-wayland-opt68-unsigned.apk.sha256",
+    "dir": false,
+    "size": 115,
+    "modified": 1797290725,
+    "modified_iso": "2026-12-14T23:25:25+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/wayland-opt69",
+    "name": "wayland-opt69",
+    "dir": true,
+    "size": 0,
+    "modified": 1797298235,
+    "modified_iso": "2026-12-15T01:30:35+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/wayland-opt69/Ruraam-Xclipse-v0.3.0-wayland-opt69-signed.apk",
+    "name": "Ruraam-Xclipse-v0.3.0-wayland-opt69-signed.apk",
+    "dir": false,
+    "size": 78409369,
+    "modified": 1797298235,
+    "modified_iso": "2026-12-15T01:30:35+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/wayland-opt69/Ruraam-Xclipse-v0.3.0-wayland-opt69-signed.apk.sha256",
+    "name": "Ruraam-Xclipse-v0.3.0-wayland-opt69-signed.apk.sha256",
+    "dir": false,
+    "size": 112,
+    "modified": 1797298235,
+    "modified_iso": "2026-12-15T01:30:35+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/wayland-opt69/Ruraam-Xclipse-v0.3.0-wayland-opt69-unsigned.apk",
+    "name": "Ruraam-Xclipse-v0.3.0-wayland-opt69-unsigned.apk",
+    "dir": false,
+    "size": 78401900,
+    "modified": 1797296751,
+    "modified_iso": "2026-12-15T01:05:51+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/wayland-opt69/Ruraam-Xclipse-v0.3.0-wayland-opt69-unsigned.apk.sha256",
+    "name": "Ruraam-Xclipse-v0.3.0-wayland-opt69-unsigned.apk.sha256",
+    "dir": false,
+    "size": 115,
+    "modified": 1797296755,
+    "modified_iso": "2026-12-15T01:05:55+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/wayland-trace67",
+    "name": "wayland-trace67",
+    "dir": true,
+    "size": 0,
+    "modified": 1797285695,
+    "modified_iso": "2026-12-14T22:01:35+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/wayland-trace67/Ruraam-Xclipse-v0.3.0-wayland-trace67-signed.apk",
+    "name": "Ruraam-Xclipse-v0.3.0-wayland-trace67-signed.apk",
+    "dir": false,
+    "size": 78397081,
+    "modified": 1797285695,
+    "modified_iso": "2026-12-14T22:01:35+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/wayland-trace67/Ruraam-Xclipse-v0.3.0-wayland-trace67-signed.apk.sha256",
+    "name": "Ruraam-Xclipse-v0.3.0-wayland-trace67-signed.apk.sha256",
+    "dir": false,
+    "size": 114,
+    "modified": 1797285695,
+    "modified_iso": "2026-12-14T22:01:35+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/wayland-trace67/Ruraam-Xclipse-v0.3.0-wayland-trace67-unsigned.apk",
+    "name": "Ruraam-Xclipse-v0.3.0-wayland-trace67-unsigned.apk",
+    "dir": false,
+    "size": 78390220,
+    "modified": 1797285037,
+    "modified_iso": "2026-12-14T21:50:37+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/wayland-trace67/Ruraam-Xclipse-v0.3.0-wayland-trace67-unsigned.apk.sha256",
+    "name": "Ruraam-Xclipse-v0.3.0-wayland-trace67-unsigned.apk.sha256",
+    "dir": false,
+    "size": 117,
+    "modified": 1797285037,
+    "modified_iso": "2026-12-14T21:50:37+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/toolchain-recovery.tar.zst",
+    "name": "toolchain-recovery.tar.zst",
+    "dir": false,
+    "size": 33395,
+    "modified": 1796978545,
+    "modified_iso": "2026-12-11T08:42:25+00:00"
+  },
+  {
+    "path": "Ruraam-Xclipse/toolchain-recovery.tar.zst.sha256",
+    "name": "toolchain-recovery.tar.zst.sha256",
+    "dir": false,
+    "size": 93,
+    "modified": 1796978562,
+    "modified_iso": "2026-12-11T08:42:42+00:00"
+  }
+]

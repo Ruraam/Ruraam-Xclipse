@@ -1,0 +1,28 @@
+{
+  "source": "omalauncher folder Ruraam-Xclipse/recovery-20261227/ (extracted by Rom from guest OmaLauncher env, 2026-12-27)",
+  "verified_at": "2026-12-27T21:17:XXZ (PRoot /root)",
+  "files": [
+    {
+      "name": "omalauncher-xclipse-exp-780ba030.tar.gz",
+      "size": 240427397,
+      "sha256": "a001eb093d4f5e9f22a1fc247bf067b478dc5adc697c55ace9243c84efec987b",
+      "expected_sha256_from_extraction_note": "a001eb093d4f5e9f22a1fc247bf067b478dc5adc697c55ace9243c84efec987b",
+      "match": true
+    },
+    {
+      "name": "omalauncher-xclipse-exp-95b094f5.tar.gz",
+      "size": 240432858,
+      "sha256": "0fd023c6ade81fbaa01b9626b06ae762e15c38215aa2979d0874af1cd16599ae",
+      "expected_sha256_from_extraction_note": "0fd023c6ade81fbaa01b9626b06ae762e15c38215aa2979d0874af1cd16599ae",
+      "match": true
+    },
+    {
+      "name": "documents-vc66-vc69.tar.gz",
+      "size": 48095713,
+      "sha256": "3dfc6fadafdfa633d0ca0c71180aec15743970deda9b8297e18e6e3679fe775f",
+      "expected_sha256_from_extraction_note": null,
+      "match": null,
+      "note": "hash not listed in extraction note; computed locally"
+    }
+  ]
+}

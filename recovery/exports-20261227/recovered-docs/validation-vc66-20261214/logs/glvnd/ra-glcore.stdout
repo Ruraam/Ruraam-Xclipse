@@ -1,0 +1,125 @@
+[WARN] [GameMode] GameMode cannot be enabled on this system ("dlopen failed - libgamemode.so: cannot open shared object file: No such file or directory.") https://github.com/FeralInteractive/gamemode needs to be installed.
+[WARN] [Config] GameMode unsupported - disabling...
+[INFO] --libretro argument "nestopia" matches core file "/usr/lib/libretro/nestopia_libretro.so".
+[INFO] RetroArch 1.22.2 (Git 69a4f0ea1e)
+[INFO] === Build =======================================
+[INFO] Capabilities: ASIMD 
+[INFO] Version: 1.22.2
+[INFO] Git: 69a4f0ea1e
+[INFO] Built: Nov 11 2026
+[INFO] =================================================
+[ERROR] Couldn't find any video driver named "glcore"
+[INFO] Available video drivers are:
+[INFO] 	vulkan
+[INFO] 	gl
+[INFO] 	sdl2
+[INFO] 	null
+[WARN] Going to default to first video driver...
+[INFO] [Input] Found input driver: "wayland".
+[INFO] [Core] Loading dynamic libretro core from: "/usr/lib/libretro/nestopia_libretro.so".
+[INFO] [Config] Loading config: "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/config/retroarch-gl.cfg".
+[INFO] [Config] Appending config: "/root/Ruraam-Xclipse-dev/validation-phase4e-public-prep-20261213/notes/append-glcore-scale1.cfg".
+[INFO] [Override] Redirecting save file to "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/saves/Nestopia/240pee.srm".
+[INFO] [Override] Redirecting save state to "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/states/Nestopia/240pee.state".
+[INFO] [Environ] GET_CORE_OPTIONS_VERSION.
+[INFO] [Environ] GET_LANGUAGE: "0".
+[INFO] [Environ] SET_CORE_OPTIONS_V2_INTL.
+[INFO] [Environ] GET_VFS_INTERFACE. Core requested version >= V2, providing V3.
+[INFO] [Environ] SET_CONTROLLER_INFO.
+[INFO] [Environ] GET_LOG_INTERFACE.
+[INFO] [Environ] SET_PERFORMANCE_LEVEL: 6.
+[INFO] [Content] Loading content file: "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/roms/240pee.nes".
+[INFO] [Environ] SET_INPUT_DESCRIPTORS.
+[INFO] [Environ] GET_SYSTEM_DIRECTORY: "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/system".
+[libretro INFO] Custom palette path: /root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/system/custom.pal
+[libretro INFO] custom.pal not found in system directory.
+[libretro INFO] NstDatabase.xml path: /root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/system/NstDatabase.xml
+[libretro INFO] Using baked in XML database
+[INFO] [Environ] SET_PIXEL_FORMAT: XRGB8888.
+[INFO] [Environ] GET_SAVE_DIRECTORY: "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/saves/Nestopia".
+[INFO] [Environ] SET_GEOMETRY: 602x224, Aspect: 1.316.
+[libretro INFO] [Nestopia]: memory map: CPU    $00000000  2048 bytes
+[libretro INFO] [Nestopia]: memory map: CPU    $00000800  2048 bytes
+[libretro INFO] [Nestopia]: memory map: CPU    $00001000  2048 bytes
+[libretro INFO] [Nestopia]: memory map: CPU    $00001800  2048 bytes
+[libretro INFO] [Nestopia]: memory map: CPU    $00006000  8192 bytes
+[libretro INFO] [Nestopia]: memory map: CPU    $00008000  8192 bytes ro
+[libretro INFO] [Nestopia]: memory map: CPU    $0000A000  8192 bytes ro
+[libretro INFO] [Nestopia]: memory map: CPU    $0000C000  8192 bytes ro
+[libretro INFO] [Nestopia]: memory map: CPU    $0000E000  8192 bytes ro
+[libretro INFO] [Nestopia]: memory map: PPUCHR $80000000  1024 bytes
+[libretro INFO] [Nestopia]: memory map: PPUCHR $80000400  1024 bytes
+[libretro INFO] [Nestopia]: memory map: PPUCHR $80000800  1024 bytes
+[libretro INFO] [Nestopia]: memory map: PPUCHR $80000C00  1024 bytes
+[libretro INFO] [Nestopia]: memory map: PPUCHR $80001000  1024 bytes
+[libretro INFO] [Nestopia]: memory map: PPUCHR $80001400  1024 bytes
+[libretro INFO] [Nestopia]: memory map: PPUCHR $80001800  1024 bytes
+[libretro INFO] [Nestopia]: memory map: PPUCHR $80001C00  1024 bytes
+[libretro INFO] [Nestopia]: memory map: PPUNTA $80002000  4096 bytes
+[libretro INFO] [Nestopia]: memory map: PPUPAL $80003F00    32 bytes
+[libretro INFO] [Nestopia]: memory map: PPUOAM $80004000   256 bytes
+[INFO] [Environ] SET_MEMORY_MAPS.
+[INFO] [Environ] SET_GEOMETRY.
+[libretro INFO] [Nestopia]: Machine is NTSC.
+[INFO] [SRAM] Skipping SRAM load.
+[INFO] [Core] Version of libretro API: 1, Compiled against API: 1
+[INFO] [Core] Geometry: 602x224, Aspect: 1.316, FPS: 60.10, Sample rate: 48000.00 Hz.
+[INFO] [Video] Set video size to: 295x224.
+[ERROR] Couldn't find any video driver named "glcore"
+[INFO] Available video drivers are:
+[INFO] 	vulkan
+[INFO] 	gl
+[INFO] 	sdl2
+[INFO] 	null
+[WARN] Going to default to first video driver...
+[INFO] [Wayland] Registered interface wl_compositor at version 4.
+[INFO] [Wayland] Registered interface wl_shm at version 1.
+[INFO] [Wayland] Registered interface wl_output at version 3.
+[INFO] [Wayland] Registered interface wl_seat at version 5.
+[INFO] [Wayland] Registered interface wl_data_device_manager at version 3.
+[INFO] [Wayland] Registered interface xdg_wm_base at version 3.
+[INFO] [Wayland] Registered interface zxdg_decoration_manager_v1 at version 1.
+[INFO] [Wayland] Compositor doesn't support the zwp_idle_inhibit_manager_v1 protocol.
+[INFO] [Wayland] Compositor doesn't support the wp_viewporter protocol.
+[INFO] [Wayland] Compositor doesn't support the wp_fractional_scale_manager_v1 protocol.
+[INFO] [Wayland] Compositor doesn't support the wp_cursor_shape_manager_v1 protocol.
+[INFO] [Wayland] Compositor doesn't support the wp_content_type_manager_v1 protocol.
+[INFO] [Wayland] Compositor doesn't support the zwp_pointer_constraints_v1 protocol.
+[INFO] [Wayland] Compositor doesn't support the zwp_relative_pointer_manager_v1 protocol.
+[INFO] [Wayland] Compositor doesn't support the wp_single_pixel_buffer_manager_v1 protocol.
+[INFO] [Wayland] Compositor doesn't support the xdg_toplevel_icon_manager_v1 protocol.
+Failed to load plugin: 'libgtk-3.so.0: cannot open shared object file: No such file or directory'
+[INFO] [Vulkan] Vulkan dynamic library loaded.
+amdgpu: DRM version is 3.42.0 (< 3.59); continuing.
+[INFO] [Vulkan] Found GPU at index 0: "AMD Radeon Graphics (RADV MAGELLAN CARL)".
+[INFO] [Vulkan] Using GPU index 0.
+[INFO] [Vulkan] Using semaphores for WSI acquire.
+[INFO] [Vulkan] Using GPU: "AMD Radeon Graphics (RADV MAGELLAN CARL)".
+[INFO] [Vulkan] Queue family 0 supports 1 sub-queues.
+[INFO] [Vulkan] Got 3 swapchain images.
+[INFO] [Vulkan] Using resolution 885x672.
+[INFO] [Vulkan] Using BGRA8888 format.
+[INFO] [Vulkan] Loading stock shader.
+[INFO] [Input] Found joypad driver: "udev".
+[ERROR] [DBus] Failed to suspend screensaver via DBus.
+[INFO] [Video] Found display server: "null".
+[INFO] [Audio] Set audio input rate to: 47921.08 Hz.
+[INFO] [PulseAudio] Requested 24576 bytes buffer, got 20480.
+[INFO] [Audio] Started synchronous audio driver.
+[INFO] [ALSA] Using ALSA version 1.2.16.1
+[INFO] [Microphone] Initialized microphone driver.
+[INFO] [Display] Found display driver: "vulkan".
+ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: Permission denied
+[ERROR] [MIDI] snd_seq_open failed with error -13.
+[ERROR] [MIDI] Initialization failed.
+[INFO] [NetCMD] bringing_up_command_interface_at_port 55355.
+[INFO] [Playlist] Loading favorites file: "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/playlists/builtin/content_favorites.lpl".
+[INFO] [Playlist] Loading history file: "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/playlists/builtin/content_history.lpl".
+[INFO] [Playlist] Loading history file: "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/playlists/builtin/content_image_history.lpl".
+[INFO] [Playlist] Loading history file: "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/playlists/builtin/content_music_history.lpl".
+[INFO] [Playlist] Loading history file: "/root/Ruraam-Xclipse-dev/validation-phase4a-retroarch-20261213/playlists/builtin/content_video_history.lpl".
+[INFO] [Runtime] Content ran for a total of: 00 hours, 00 minutes, 04 seconds.
+[INFO] [Core] Unloading game...
+[INFO] [Core] Unloading core...
+[INFO] [Core] Unloading core symbols...
+[INFO] [Core] Saved core options file to "/root/.config/retroarch/config/Nestopia/Nestopia.opt".

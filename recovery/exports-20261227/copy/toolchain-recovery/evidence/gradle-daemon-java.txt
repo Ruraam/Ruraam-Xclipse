@@ -1,0 +1,4 @@
+daemon-26383.out.log: javaHome=/root/.gradle/jdks/eclipse_adoptium-25-aarch64-linux.2 javaVersion=25 javaVendor=Eclipse Adoptium
+daemon-31264.out.log: javaHome=/root/.gradle/jdks/eclipse_adoptium-25-aarch64-linux.2 javaVersion=25 javaVendor=Eclipse Adoptium
+system java (2026-12-11 read-only check): openjdk version "17.0.21.1" 2026-11-17, /usr/lib/jvm/java-17-openjdk (aarch64)
+note: baseline docs/BUILD-REPRODUCIBLE.md lists only Java 17.0.21.1 for the APK; the Gradle daemon logs above show the assemble ran on JDK 25 (Adoptium Temurin 25.0.3+9). JDK 17 is the one fetch-sherpa.sh requires.

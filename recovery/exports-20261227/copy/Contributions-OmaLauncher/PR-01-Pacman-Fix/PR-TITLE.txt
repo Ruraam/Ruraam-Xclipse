@@ -1,0 +1,1 @@
+Fix destructive Pacman database cleanup: copy the local database instead of linking it

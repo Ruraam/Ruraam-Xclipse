@@ -1,0 +1,86 @@
+{
+ "assets/xclipse-glvnd/METADATA.txt": {
+  "size": 2533,
+  "sha256": "1d7501d98d3f31641b31d8761c5ffbd4d3459d501500913d8bbc2fe2adc493f5"
+ },
+ "assets/xclipse-glvnd/gbm/dri_gbm.so": {
+  "size": 644264,
+  "sha256": "932a99ad80e22158500cde49a25775637e4a46777bf2966fb086d4bd47441a57"
+ },
+ "assets/xclipse-glvnd/libEGL_mesa.so.0": {
+  "size": 756368,
+  "sha256": "2ebf3122bfe027da58bc32e750a1927c2078661dd2f5d88cd551a7a8316fcf06"
+ },
+ "assets/xclipse-glvnd/libgallium-27.0.0-devel.so": {
+  "size": 18744976,
+  "sha256": "ad4a429046e5c995be7309cb2872649618762776de4c48bd9e24a631f2cadc6b"
+ },
+ "assets/xclipse-glvnd/libgbm.so.1": {
+  "size": 221192,
+  "sha256": "9d030e9c9500700a006ff3ac989f9e6f4ca4e1e795c3001871210e4b146f5f3b"
+ },
+ "assets/xclipse-zink/METADATA.txt": {
+  "size": 1975,
+  "sha256": "8aac373565fc0534f1f8fef6bd67e3f9490177d55885dec1b0ef04e2e9b70966"
+ },
+ "assets/xclipse-zink/gbm/dri_gbm.so": {
+  "size": 644264,
+  "sha256": "41c81b48f9afdfe5b1e7554700b66205212e0029a48e728c93d9b581906cd3ba"
+ },
+ "assets/xclipse-zink/libEGL.so.1": {
+  "size": 753168,
+  "sha256": "d0915f95e294c45a9e19a956ca34c1bcd417f32caf64453390c527344e70ee23"
+ },
+ "assets/xclipse-zink/libGLESv2.so.2": {
+  "size": 441064,
+  "sha256": "c75075cae8ed8b90e28707c1ca3440d75aeac51b5e5e44ea8c2f91878295196b"
+ },
+ "assets/xclipse-zink/libgallium-27.0.0-devel.so": {
+  "size": 18744976,
+  "sha256": "0904513eff49c217b15fa1c0506995fa1deb62bd4ea1bcb788b7686b64f61f34"
+ },
+ "assets/xclipse-zink/libgbm.so.1": {
+  "size": 221192,
+  "sha256": "83fe1f08073eb13dece884dac97c93758dbdbd0fe7173e09bde055ffec1d7060"
+ },
+ "assets/xclipse/0001-wsi-drm-no-implicit-sync-for-cpu-shm.patch": {
+  "size": 2210,
+  "sha256": "9a677282bacbba3694875b4395f8a8948ad84c3ea3be5eb90a6377055da4af95"
+ },
+ "assets/xclipse/MESA-LICENSE.rst": {
+  "size": 1816,
+  "sha256": "0d1a0472ecc81830e75c20d59b0ea02841e3db21255e0ebad97ab682c54d6615"
+ },
+ "assets/xclipse/METADATA.txt": {
+  "size": 752,
+  "sha256": "2c54c69cd90a5d059620e203bbff493317aabfed00488121f2bdb9b5882586fa"
+ },
+ "assets/xclipse/SHA256SUMS": {
+  "size": 86,
+  "sha256": "6765e51b23bfa7e03961e39c853b851d38a410c91da5976ece47339b3889bc68"
+ },
+ "assets/xclipse/libvulkan_radeon.so": {
+  "size": 20698608,
+  "sha256": "a38bd5478344b37d352d6bf1fc40f00700f9342805ff42f5f1e1e2e9246ed9df"
+ },
+ "lib/arm64-v8a/libproot-loader.so": {
+  "size": 18280,
+  "sha256": "478fd9b314271a0fb04cecebe4059efd7126ad5a4cb6903908e06d4c3a919252"
+ },
+ "lib/arm64-v8a/libproot.so": {
+  "size": 288720,
+  "sha256": "262fc0ebfa4a8e83a3962df7a03a8675fee6fbc943c8a6943c5f9410a1bc57e2"
+ },
+ "lib/arm64-v8a/libsherpa-onnx-jni.so": {
+  "size": 5394872,
+  "sha256": "706a292e0685b3034b833d6476a8673ec839629a87d2cda9eb3fa9d39b9757a1"
+ },
+ "lib/arm64-v8a/libterminal.so": {
+  "size": 2103840,
+  "sha256": "3fde2bd7aa314e1c94f8e6457f41042da9f6f2a5810024f60c9d058253ad82c9"
+ },
+ "lib/arm64-v8a/libxclipseprobe.so": {
+  "size": 13136,
+  "sha256": "cf280b2fc73f9db8fb33e9db801d024b5fd4e433da65969ff5c876ecadc8d9fe"
+ }
+}

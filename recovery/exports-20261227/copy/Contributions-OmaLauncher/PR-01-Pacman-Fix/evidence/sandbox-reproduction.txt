@@ -1,0 +1,25 @@
+Sandbox reproduction of the destructive-cleanup mechanism (anonymized)
+
+Setup (disposable tree, no real database involved):
+  realdb/local/                 fake "real" local database
+  realdb/local/SENTINEL         marker that must never be deleted
+  oldcopy/local -> realdb/local symbolic link (pre-fix CHECK_SCRIPT)
+  newcopy/local/                real copy made with cp -aL (post-fix)
+
+Operation: recursive delete of the copy with follow-links semantics
+(the traversal behaviour of Kotlin File.walkTopDown(), which
+deleteRecursively() is built on; modelled here with os.walk
+followlinks=True). The post-fix code additionally uses
+LauncherData.deleteTree(), which does not follow links at all.
+
+Results:
+  OLD (symlink copy): sentinel exists before cleanup  = True
+  OLD (symlink copy): sentinel exists AFTER cleanup   = False   <-- real DB destroyed
+  NEW (cp -aL copy):  sentinel exists AFTER cleanup   = True    <-- real DB intact
+  NEW copy symlinks: 0
+
+The authoritative regression test shipped in the PR
+(SystemUpdatesTest) performs the equivalent check against the real
+CHECK_SCRIPT with a fake pacman and asserts the real (fake) database,
+sentinel included, survives check + cleanup, and that the copy
+contains no symlinks.

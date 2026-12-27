@@ -1,0 +1,1094 @@
+[
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-01-Pacman-Fix/SHA256SUMS",
+    "expected": "a3a2a9dcffe4af8b367cfb80dca6db2cd1d4df3e55dc216fd9b29c4d65e1948b",
+    "target": "./INTEGRATION.md",
+    "actual": "a3a2a9dcffe4af8b367cfb80dca6db2cd1d4df3e55dc216fd9b29c4d65e1948b",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-01-Pacman-Fix/SHA256SUMS",
+    "expected": "8db8cee397ff38e09d3782f49c3001508ad707f9ef08ae1230a5c13293e37e06",
+    "target": "./PR-DESCRIPTION.md",
+    "actual": "8db8cee397ff38e09d3782f49c3001508ad707f9ef08ae1230a5c13293e37e06",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-01-Pacman-Fix/SHA256SUMS",
+    "expected": "510bdb0029d97ce7dea2ba311f4e09a5d375e862f00593b059aaa66504afd357",
+    "target": "./PR-TITLE.txt",
+    "actual": "510bdb0029d97ce7dea2ba311f4e09a5d375e862f00593b059aaa66504afd357",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-01-Pacman-Fix/SHA256SUMS",
+    "expected": "86345bbd80d6b6aad7ae2d890df50447ce8b140436cb7567698d34436f479f65",
+    "target": "./README.md",
+    "actual": "86345bbd80d6b6aad7ae2d890df50447ce8b140436cb7567698d34436f479f65",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-01-Pacman-Fix/SHA256SUMS",
+    "expected": "1ad1f25fb901b384198277cf1aee1b6472c3ed1d0bf65a2431360f281af467e0",
+    "target": "./TEST-REPORT.md",
+    "actual": "1ad1f25fb901b384198277cf1aee1b6472c3ed1d0bf65a2431360f281af467e0",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-01-Pacman-Fix/SHA256SUMS",
+    "expected": "6ca374f55572506181c1a0939ae5b186c1d61772d754f3abd185133fbb5ea18d",
+    "target": "./evidence/sandbox-reproduction.txt",
+    "actual": "6ca374f55572506181c1a0939ae5b186c1d61772d754f3abd185133fbb5ea18d",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-01-Pacman-Fix/SHA256SUMS",
+    "expected": "6694ca79ec3f2f92d75bafbd9119e19a9ed7661e6fe22bf4bcba0c0d0f81e5ef",
+    "target": "./pacman-fix.patch",
+    "actual": "6694ca79ec3f2f92d75bafbd9119e19a9ed7661e6fe22bf4bcba0c0d0f81e5ef",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-01-Pacman-Fix/SHA256SUMS",
+    "expected": "991e3ae9edb0287429a7192430c68b91bc816cf6383f0bf6c8fbe9e1779c6de2",
+    "target": "./pr1-pacman-copy-fix.bundle",
+    "actual": null,
+    "status": "NOT_CHECKED_FILE_NOT_PRESENT_LOCALLY"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-01-Pacman-Fix/SHA256SUMS",
+    "expected": "2557ff081b98b63afe35b36c95454708bd984a230b008d61f4f2041e4ea848bc",
+    "target": "./sources/app/src/main/assets/widgets/examples/95-updates.owl",
+    "actual": "2557ff081b98b63afe35b36c95454708bd984a230b008d61f4f2041e4ea848bc",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-01-Pacman-Fix/SHA256SUMS",
+    "expected": "2362c5640dacd89c00ea2b32d2df1876c0d49f01f514d0677cad9b6d068e1368",
+    "target": "./sources/app/src/main/kotlin/dev/omalauncher/linux/SystemUpdates.kt",
+    "actual": "2362c5640dacd89c00ea2b32d2df1876c0d49f01f514d0677cad9b6d068e1368",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-01-Pacman-Fix/SHA256SUMS",
+    "expected": "8e779feafafac8cca6ddf80032785d02afa7d06568bbb92a005af1d9ad53d7bd",
+    "target": "./sources/app/src/main/kotlin/dev/omalauncher/voice/ModelFiles.kt",
+    "actual": "8e779feafafac8cca6ddf80032785d02afa7d06568bbb92a005af1d9ad53d7bd",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-01-Pacman-Fix/SHA256SUMS",
+    "expected": "15afd5e90ee7a95a4b52bca39a20101ff28f6a7b2e67bb39508ca89684249d98",
+    "target": "./sources/app/src/main/kotlin/dev/omalauncher/wayland/Keymap.kt",
+    "actual": "15afd5e90ee7a95a4b52bca39a20101ff28f6a7b2e67bb39508ca89684249d98",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-01-Pacman-Fix/SHA256SUMS",
+    "expected": "847bfc66f6d7c7fc4cd2a9597d4e4fa111cf5d0042c186fc24c4438f4c14fb0f",
+    "target": "./sources/app/src/test/kotlin/dev/omalauncher/linux/SystemUpdatesTest.kt",
+    "actual": "847bfc66f6d7c7fc4cd2a9597d4e4fa111cf5d0042c186fc24c4438f4c14fb0f",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "47b8d756a54a28765775b83a2bf7312ea7363c3667f63685c6f6b31b7243fd5c",
+    "target": "./BUILD.md",
+    "actual": "47b8d756a54a28765775b83a2bf7312ea7363c3667f63685c6f6b31b7243fd5c",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "3f859634f1e0250ca48ac7bdbd10d1c0b42b10ae8e09d633ba166d8968c85c6b",
+    "target": "./COMPATIBILITY.md",
+    "actual": "3f859634f1e0250ca48ac7bdbd10d1c0b42b10ae8e09d633ba166d8968c85c6b",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "96c3e13875ab4c0db7eca18cc408cdb85df695de3129ad3fe2fa3309b52f3c82",
+    "target": "./INTEGRATION.md",
+    "actual": "96c3e13875ab4c0db7eca18cc408cdb85df695de3129ad3fe2fa3309b52f3c82",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "283c1bc52253c9c125375357f18dc781732d41e1a7cd99573f636c53aca8ac7e",
+    "target": "./KNOWN-LIMITATIONS.md",
+    "actual": "283c1bc52253c9c125375357f18dc781732d41e1a7cd99573f636c53aca8ac7e",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "efcef878bc08b257c2dca0a180302ee6259a9641fce41cde0651ea0f41e58053",
+    "target": "./PR-DESCRIPTION.md",
+    "actual": "efcef878bc08b257c2dca0a180302ee6259a9641fce41cde0651ea0f41e58053",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "a5f31b1fd45c4acca4e3ce6a01d5c81aebf87e58563407045e828b7b46baf570",
+    "target": "./PR-TITLE.txt",
+    "actual": "a5f31b1fd45c4acca4e3ce6a01d5c81aebf87e58563407045e828b7b46baf570",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "86345bbd80d6b6aad7ae2d890df50447ce8b140436cb7567698d34436f479f65",
+    "target": "./README.md",
+    "actual": "86345bbd80d6b6aad7ae2d890df50447ce8b140436cb7567698d34436f479f65",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "769fe59f6a339f9ff0a04e1639dd21122eae27412e9b4097317a9005e0cdba56",
+    "target": "./TEST-REPORT.md",
+    "actual": "769fe59f6a339f9ff0a04e1639dd21122eae27412e9b4097317a9005e0cdba56",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "a149c68b072dce4c7ce80c71c6c2af84e80e59d5ae1ac0bc1a545c8fa74f28b3",
+    "target": "./THIRD_PARTY_NOTICES.md",
+    "actual": "a149c68b072dce4c7ce80c71c6c2af84e80e59d5ae1ac0bc1a545c8fa74f28b3",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "cb26ff562c27654029391570fd2d02807c3d9ac4e1774fa7cb815915ec56a85d",
+    "target": "./build-scripts/build-mesa-zink.sh",
+    "actual": "cb26ff562c27654029391570fd2d02807c3d9ac4e1774fa7cb815915ec56a85d",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "e1ee9be8e93267a2ddba4fafc57827881a60bc412723cb3f7c87a384394403ea",
+    "target": "./build-scripts/build-radv-xclipse.sh",
+    "actual": "e1ee9be8e93267a2ddba4fafc57827881a60bc412723cb3f7c87a384394403ea",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "701f0a14c3cac6e4492c0c87b4d3ef6a6ad04ea64fc42db5f3b54f686d3fcc2c",
+    "target": "./evidence/hardware-summary.txt",
+    "actual": "701f0a14c3cac6e4492c0c87b4d3ef6a6ad04ea64fc42db5f3b54f686d3fcc2c",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "25235cd7632caac9eed14e55b96c45cd3bc2bad06dc2bbcf2824f8e1615c5936",
+    "target": "./licenses/MESA-RADV-XCLIPSE-LICENSE.txt",
+    "actual": "25235cd7632caac9eed14e55b96c45cd3bc2bad06dc2bbcf2824f8e1615c5936",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "6a6de3405b081ff3ac170540d89555bdcffba95808b4d37d2d32dfee9637e9c4",
+    "target": "./licenses/RADV-XCLIPSE-NOTICE.txt",
+    "actual": "6a6de3405b081ff3ac170540d89555bdcffba95808b4d37d2d32dfee9637e9c4",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "bdcec44fdf8cdb59f047ef04c49e4c1c1806a6fc21d9f730c3047a00b8274d9b",
+    "target": "./mesa-patches/0001-egl-wayland-wl-shm-render-node-fallback.patch",
+    "actual": "bdcec44fdf8cdb59f047ef04c49e4c1c1806a6fc21d9f730c3047a00b8274d9b",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "561da398e7c4039c8a72385eef4dd78a0bc86c09800773cd17381f5d4196b7d0",
+    "target": "./mesa-patches/0001-wsi-drm-no-implicit-sync-for-cpu-shm.recount-fixed.patch",
+    "actual": "561da398e7c4039c8a72385eef4dd78a0bc86c09800773cd17381f5d4196b7d0",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "7d4b9e1b4267783c13b82f29139b694ce3db70584a25c51da71820c74e68431f",
+    "target": "./mesa-patches/0005-wlshmfix-plus-config-fix-functional.patch",
+    "actual": "7d4b9e1b4267783c13b82f29139b694ce3db70584a25c51da71820c74e68431f",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "9d8809da5759d20f0005894bbe0158034bc2b02760d02ff275deba2b2ab0c7dc",
+    "target": "./pr2-xclipse-gpu.bundle",
+    "actual": null,
+    "status": "NOT_CHECKED_FILE_NOT_PRESENT_LOCALLY"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "610ec0bce669067d1390ad02f07a5e0ef6e5786f51d5b4c947cb2a15dd45cf33",
+    "target": "./sources/app/src/main/assets/xclipse-zink/METADATA.txt",
+    "actual": "610ec0bce669067d1390ad02f07a5e0ef6e5786f51d5b4c947cb2a15dd45cf33",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "9a677282bacbba3694875b4395f8a8948ad84c3ea3be5eb90a6377055da4af95",
+    "target": "./sources/app/src/main/assets/xclipse/0001-wsi-drm-no-implicit-sync-for-cpu-shm.patch",
+    "actual": "9a677282bacbba3694875b4395f8a8948ad84c3ea3be5eb90a6377055da4af95",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "0d1a0472ecc81830e75c20d59b0ea02841e3db21255e0ebad97ab682c54d6615",
+    "target": "./sources/app/src/main/assets/xclipse/MESA-LICENSE.rst",
+    "actual": "0d1a0472ecc81830e75c20d59b0ea02841e3db21255e0ebad97ab682c54d6615",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "2c54c69cd90a5d059620e203bbff493317aabfed00488121f2bdb9b5882586fa",
+    "target": "./sources/app/src/main/assets/xclipse/METADATA.txt",
+    "actual": "2c54c69cd90a5d059620e203bbff493317aabfed00488121f2bdb9b5882586fa",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "1c41d829e17156750d79aea6debc63dea95749692d56a1a0a4af8a84586f449a",
+    "target": "./sources/app/src/main/kotlin/dev/omalauncher/Runtime.kt",
+    "actual": "1c41d829e17156750d79aea6debc63dea95749692d56a1a0a4af8a84586f449a",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "64fe94ab5645bcf5a67c4bd34d4986412f27938cf0180b02eb775be972eed2ed",
+    "target": "./sources/app/src/main/kotlin/dev/omalauncher/linux/Gpu.kt",
+    "actual": "64fe94ab5645bcf5a67c4bd34d4986412f27938cf0180b02eb775be972eed2ed",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "e8c92b0272a1a431ca388ab3fdaded1896d7b094ad1751f4bff2660d4774f823",
+    "target": "./sources/app/src/main/kotlin/dev/omalauncher/linux/GpuDrivers.kt",
+    "actual": "e8c92b0272a1a431ca388ab3fdaded1896d7b094ad1751f4bff2660d4774f823",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "5b284e174aaf9bbe84359eae5ccb99b73656d3ebf2e598dbcec494d7c0b84aca",
+    "target": "./sources/app/src/main/kotlin/dev/omalauncher/linux/Proot.kt",
+    "actual": "5b284e174aaf9bbe84359eae5ccb99b73656d3ebf2e598dbcec494d7c0b84aca",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "c95dfd1e198847ee6684d7afc7fc4d35040753ae66a30e1a8c580693292edb3c",
+    "target": "./sources/app/src/main/kotlin/dev/omalauncher/linux/Shell.kt",
+    "actual": "c95dfd1e198847ee6684d7afc7fc4d35040753ae66a30e1a8c580693292edb3c",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "b84534b3e8eb5b13261fef64f9193029109983dfafd4c76e944c33e49d751ad3",
+    "target": "./sources/app/src/main/kotlin/dev/omalauncher/ui/settings/LinuxScreen.kt",
+    "actual": "b84534b3e8eb5b13261fef64f9193029109983dfafd4c76e944c33e49d751ad3",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "33d018e5939a2c8392ca309c19cc2079c975f274527fae4a83303e3eea358b23",
+    "target": "./sources/app/src/main/res/values-ar/strings_linux.xml",
+    "actual": "33d018e5939a2c8392ca309c19cc2079c975f274527fae4a83303e3eea358b23",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "955215920c7b91316e4caf923c04843599051f2de1232d832416036250606e1e",
+    "target": "./sources/app/src/main/res/values-b+zh+Hant/strings_linux.xml",
+    "actual": "955215920c7b91316e4caf923c04843599051f2de1232d832416036250606e1e",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "4658108d09e0dbabe01ff08b87872db502b05da4cd1c94117483c720f3944603",
+    "target": "./sources/app/src/main/res/values-de/strings_linux.xml",
+    "actual": "4658108d09e0dbabe01ff08b87872db502b05da4cd1c94117483c720f3944603",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "de5976579e9ac5e4d5d5d39cd52047f44250886b11e061db2d0feba87a7ae7cb",
+    "target": "./sources/app/src/main/res/values-es/strings_linux.xml",
+    "actual": "de5976579e9ac5e4d5d5d39cd52047f44250886b11e061db2d0feba87a7ae7cb",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "ce00bf58e913f609e0c78c1994971dd555c9a1635bd837a6b005bff2d1dd734d",
+    "target": "./sources/app/src/main/res/values-fa/strings_linux.xml",
+    "actual": "ce00bf58e913f609e0c78c1994971dd555c9a1635bd837a6b005bff2d1dd734d",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "de0e062336eea71e7f24cde27447b5a17a8b93a185091a6eb532189c3d2df240",
+    "target": "./sources/app/src/main/res/values-fr/strings_linux.xml",
+    "actual": "de0e062336eea71e7f24cde27447b5a17a8b93a185091a6eb532189c3d2df240",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "532f631a3fa462b19f6ac2bf3e554b86f7552f9bda4c32a723170ba82b98aafc",
+    "target": "./sources/app/src/main/res/values-in/strings_linux.xml",
+    "actual": "532f631a3fa462b19f6ac2bf3e554b86f7552f9bda4c32a723170ba82b98aafc",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "26bf8de0b2c9ad8c454fdeabb63b4a7bb0903f211d3e4231eedb46dbcdcffa24",
+    "target": "./sources/app/src/main/res/values-it/strings_linux.xml",
+    "actual": "26bf8de0b2c9ad8c454fdeabb63b4a7bb0903f211d3e4231eedb46dbcdcffa24",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "532f9f1be957373438da1fc578d9ac064176bf3a66ed649b977f47368b53171b",
+    "target": "./sources/app/src/main/res/values-ja/strings_linux.xml",
+    "actual": "532f9f1be957373438da1fc578d9ac064176bf3a66ed649b977f47368b53171b",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "89ca623fec8ada41a6932ae49a763d44f834a6c349a25d20baeb6d85eea5a304",
+    "target": "./sources/app/src/main/res/values-ko/strings_linux.xml",
+    "actual": "89ca623fec8ada41a6932ae49a763d44f834a6c349a25d20baeb6d85eea5a304",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "eaa16487732512976142951bb31b9473c0f0751c528037902efd748dbbc078ec",
+    "target": "./sources/app/src/main/res/values-pl/strings_linux.xml",
+    "actual": "eaa16487732512976142951bb31b9473c0f0751c528037902efd748dbbc078ec",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "1bfc1c4783efbcad2b23af92267c8099b2afb5f6d4be40ae6db4838919cc4a58",
+    "target": "./sources/app/src/main/res/values-pt/strings_linux.xml",
+    "actual": "1bfc1c4783efbcad2b23af92267c8099b2afb5f6d4be40ae6db4838919cc4a58",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "71a0015d9296beeb555da5d2446f9a4af44a512d116327b275283316a34dbc50",
+    "target": "./sources/app/src/main/res/values-ru/strings_linux.xml",
+    "actual": "71a0015d9296beeb555da5d2446f9a4af44a512d116327b275283316a34dbc50",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "2050ce2ce9869b9bd5c52ae2a9a58bd902d644090eaf914df9d032fc533a4e3d",
+    "target": "./sources/app/src/main/res/values-tr/strings_linux.xml",
+    "actual": "2050ce2ce9869b9bd5c52ae2a9a58bd902d644090eaf914df9d032fc533a4e3d",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "120e0f8b09e605a4d7725ab3ebdc5698fdc700afc9c6f7d0df0381a5fe336f02",
+    "target": "./sources/app/src/main/res/values-uk/strings_linux.xml",
+    "actual": "120e0f8b09e605a4d7725ab3ebdc5698fdc700afc9c6f7d0df0381a5fe336f02",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "47e41908313ee25f0989c49a1ff75fab30a849c03337d75acc59b54ffcbb896c",
+    "target": "./sources/app/src/main/res/values-vi/strings_linux.xml",
+    "actual": "47e41908313ee25f0989c49a1ff75fab30a849c03337d75acc59b54ffcbb896c",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "78cde6f842b4d9a44ad07b76f9e40db679641fc424be908b289646eb20c82db6",
+    "target": "./sources/app/src/main/res/values-zh/strings_linux.xml",
+    "actual": "78cde6f842b4d9a44ad07b76f9e40db679641fc424be908b289646eb20c82db6",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "76d0b8517f732277a0cdeffc6c28a1ddd4720dd6a56f41dd495b60e7450742d5",
+    "target": "./sources/app/src/main/res/values/strings_linux.xml",
+    "actual": "76d0b8517f732277a0cdeffc6c28a1ddd4720dd6a56f41dd495b60e7450742d5",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "3696d149940ceb3fa660a0d2afd22fc4c3a8c5f3c1c3544e136241d2cf0074ac",
+    "target": "./sources/app/src/test/kotlin/dev/omalauncher/linux/GpuTest.kt",
+    "actual": "3696d149940ceb3fa660a0d2afd22fc4c3a8c5f3c1c3544e136241d2cf0074ac",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "dbd3eec3985c277a3bef2d081e11d751796908b151b1034713fb7604aa4ec352",
+    "target": "./sources/app/src/test/kotlin/dev/omalauncher/linux/ShellTest.kt",
+    "actual": "dbd3eec3985c277a3bef2d081e11d751796908b151b1034713fb7604aa4ec352",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/SHA256SUMS",
+    "expected": "f970ad6088dd8dfc0f6d94b08f65016414259408f93eb0f3d3ee6155d3c6f579",
+    "target": "./xclipse-gpu.patch",
+    "actual": "f970ad6088dd8dfc0f6d94b08f65016414259408f93eb0f3d3ee6155d3c6f579",
+    "status": "OK"
+  },
+  {
+    "sha_file": "Contributions-OmaLauncher/PR-02-Xclipse-GPU/sources/app/src/main/assets/xclipse/SHA256SUMS",
+    "expected": "a38bd5478344b37d352d6bf1fc40f00700f9342805ff42f5f1e1e2e9246ed9df",
+    "target": "libvulkan_radeon.so",
+    "actual": null,
+    "status": "NOT_CHECKED_FILE_NOT_PRESENT_LOCALLY"
+  },
+  {
+    "sha_file": "baselines/v0.1.1-vulkan/SHA256SUMS",
+    "expected": "5412731df14f1ed3ef8e5c4e6ce6bee3bfa1302f605c4d0b76d95342e5257e5c",
+    "target": "Ruraam-Xclipse-v0.1.1-vulkan-reconstruction.tar.zst",
+    "actual": "5412731df14f1ed3ef8e5c4e6ce6bee3bfa1302f605c4d0b76d95342e5257e5c",
+    "status": "OK"
+  },
+  {
+    "sha_file": "baselines/v0.1.1-vulkan/SHA256SUMS",
+    "expected": "8497e279e0ff67a78e8546d4b7fbdf5ff0f1b9fa40d4d37056f8c3b14dc5125b",
+    "target": "Ruraam-Xclipse-v0.1.1-vulkan-signed.apk",
+    "actual": "8497e279e0ff67a78e8546d4b7fbdf5ff0f1b9fa40d4d37056f8c3b14dc5125b",
+    "status": "OK"
+  },
+  {
+    "sha_file": "baselines/v0.1.1-vulkan/SHA256SUMS",
+    "expected": "fcd4a0155cfd666f243ca8f8d7d47a99647041d4876f7deb3d9e9cff63f18902",
+    "target": "README.md",
+    "actual": "fcd4a0155cfd666f243ca8f8d7d47a99647041d4876f7deb3d9e9cff63f18902",
+    "status": "OK"
+  },
+  {
+    "sha_file": "baselines/v0.1.1-vulkan/SHA256SUMS",
+    "expected": "d036412c0f8c4b7ff59a5aef8a27a57578cebc23ac568472ba7bd14d5b232e24",
+    "target": "verification-baseline.log",
+    "actual": "d036412c0f8c4b7ff59a5aef8a27a57578cebc23ac568472ba7bd14d5b232e24",
+    "status": "OK"
+  },
+  {
+    "sha_file": "baselines/v0.2-zink/SHA256SUMS",
+    "expected": "32a36f8390e0dd3df08fe4a0655ada5894907a5d6507b01960a62ace51ac710c",
+    "target": "Ruraam-Xclipse-v0.2.0-zink-reconstruction.tar.zst",
+    "actual": "32a36f8390e0dd3df08fe4a0655ada5894907a5d6507b01960a62ace51ac710c",
+    "status": "OK"
+  },
+  {
+    "sha_file": "baselines/v0.2-zink/SHA256SUMS",
+    "expected": "1d9314b66bc6a61cb68f12b2825abab5bf349c2b0e81dab08d2052e0e30472df",
+    "target": "Ruraam-Xclipse-v0.2.0-zink-signed.apk",
+    "actual": "1d9314b66bc6a61cb68f12b2825abab5bf349c2b0e81dab08d2052e0e30472df",
+    "status": "OK"
+  },
+  {
+    "sha_file": "baselines/v0.2-zink/SHA256SUMS",
+    "expected": "9d4df424ba2e40896539211ccec0a2e3d1e93e015a8876ff143a6492560a3e39",
+    "target": "README.md",
+    "actual": "9d4df424ba2e40896539211ccec0a2e3d1e93e015a8876ff143a6492560a3e39",
+    "status": "OK"
+  },
+  {
+    "sha_file": "baselines/v0.2-zink/SHA256SUMS",
+    "expected": "c5a09aa984fc01f7ab1e695a63f2090f5cba758a47b634333080628e60941113",
+    "target": "verification-baseline.log",
+    "actual": "c5a09aa984fc01f7ab1e695a63f2090f5cba758a47b634333080628e60941113",
+    "status": "OK"
+  },
+  {
+    "sha_file": "toolchain-recovery.tar.zst.sha256",
+    "expected": "dcd9917017862655366550d553e420b6e14265e29a9a6d9c806d0b7f22ff03cc",
+    "target": "toolchain-recovery.tar.zst",
+    "actual": "dcd9917017862655366550d553e420b6e14265e29a9a6d9c806d0b7f22ff03cc",
+    "status": "OK"
+  },
+  {
+    "sha_file": "toolchain-recovery/SHA256SUMS",
+    "expected": "677f663714988ded03bd8d2e2c5805a2dbbf6bd43892ffdeec3380f3d0d61fe5",
+    "target": "BUILD-REPRODUCTION.md",
+    "actual": "677f663714988ded03bd8d2e2c5805a2dbbf6bd43892ffdeec3380f3d0d61fe5",
+    "status": "OK"
+  },
+  {
+    "sha_file": "toolchain-recovery/SHA256SUMS",
+    "expected": "441aff9c677e567a87ba1035270f2a1a09cc5da0070926b7fb32b9b1c23ecd41",
+    "target": "GHOSTTY-BUILD.md",
+    "actual": "441aff9c677e567a87ba1035270f2a1a09cc5da0070926b7fb32b9b1c23ecd41",
+    "status": "OK"
+  },
+  {
+    "sha_file": "toolchain-recovery/SHA256SUMS",
+    "expected": "5df26541fea6b6f5c3bf48fbbd08da7a6f9bd0aa85add468a6d8af2ca752995a",
+    "target": "SIGNING-STATUS.md",
+    "actual": "5df26541fea6b6f5c3bf48fbbd08da7a6f9bd0aa85add468a6d8af2ca752995a",
+    "status": "OK"
+  },
+  {
+    "sha_file": "toolchain-recovery/SHA256SUMS",
+    "expected": "ea6ede7e3e22170cb11099bfe7bcf88820964f034c7364b4340d3397569740fa",
+    "target": "TOOLCHAIN-INVENTORY.md",
+    "actual": "ea6ede7e3e22170cb11099bfe7bcf88820964f034c7364b4340d3397569740fa",
+    "status": "OK"
+  },
+  {
+    "sha_file": "toolchain-recovery/SHA256SUMS",
+    "expected": "d47fb9452b18c1c87d99f9d759e410e31138ba872c7b94bc7884542cf0b40618",
+    "target": "TOOLS-FINGERPRINTS.txt",
+    "actual": "d47fb9452b18c1c87d99f9d759e410e31138ba872c7b94bc7884542cf0b40618",
+    "status": "OK"
+  },
+  {
+    "sha_file": "toolchain-recovery/SHA256SUMS",
+    "expected": "d4e821d59677e0052f7c67f0907c33ea0f883def30490c23e8a20c55897e11d9",
+    "target": "config/app.build.gradle.kts.reference",
+    "actual": "d4e821d59677e0052f7c67f0907c33ea0f883def30490c23e8a20c55897e11d9",
+    "status": "OK"
+  },
+  {
+    "sha_file": "toolchain-recovery/SHA256SUMS",
+    "expected": "13bf8f5288aefc1f04d42690f44136743c458eb73c9f333610104a16c24d5b3f",
+    "target": "config/build.gradle.kts",
+    "actual": "13bf8f5288aefc1f04d42690f44136743c458eb73c9f333610104a16c24d5b3f",
+    "status": "OK"
+  },
+  {
+    "sha_file": "toolchain-recovery/SHA256SUMS",
+    "expected": "167684dd5d3408df3a4c62192d50c29f89bb2544cda2c783cfa9713d8a8fd80a",
+    "target": "config/gradle-wrapper.properties",
+    "actual": "167684dd5d3408df3a4c62192d50c29f89bb2544cda2c783cfa9713d8a8fd80a",
+    "status": "OK"
+  },
+  {
+    "sha_file": "toolchain-recovery/SHA256SUMS",
+    "expected": "44c6de5030a37c77bdcea2bfc3a0c096b59f41d57a8c1818512139c4937c5520",
+    "target": "config/gradle.properties",
+    "actual": "44c6de5030a37c77bdcea2bfc3a0c096b59f41d57a8c1818512139c4937c5520",
+    "status": "OK"
+  },
+  {
+    "sha_file": "toolchain-recovery/SHA256SUMS",
+    "expected": "35f28a6db5dab0c12cb753036576c9343543f239e7ee7bec88feb5ec99ba92fe",
+    "target": "config/libs.versions.toml",
+    "actual": "35f28a6db5dab0c12cb753036576c9343543f239e7ee7bec88feb5ec99ba92fe",
+    "status": "OK"
+  },
+  {
+    "sha_file": "toolchain-recovery/SHA256SUMS",
+    "expected": "a00e4bc6903cd521559a12db78fab2a77010dcbcf3161650549b4ce5df97f9de",
+    "target": "config/local.properties.example",
+    "actual": "a00e4bc6903cd521559a12db78fab2a77010dcbcf3161650549b4ce5df97f9de",
+    "status": "OK"
+  },
+  {
+    "sha_file": "toolchain-recovery/SHA256SUMS",
+    "expected": "884196703d11c12d59b44d4e8295ac6e8cddae7d2909eafdcc369af0ff8f2f78",
+    "target": "config/settings.gradle.kts",
+    "actual": "884196703d11c12d59b44d4e8295ac6e8cddae7d2909eafdcc369af0ff8f2f78",
+    "status": "OK"
+  },
+  {
+    "sha_file": "toolchain-recovery/SHA256SUMS",
+    "expected": "edaacbc7bc0be1ea9ce6c82d6b2a6abd989708fb4500c6da50951602cad6f507",
+    "target": "evidence/apk-native-libs.txt",
+    "actual": "edaacbc7bc0be1ea9ce6c82d6b2a6abd989708fb4500c6da50951602cad6f507",
+    "status": "OK"
+  },
+  {
+    "sha_file": "toolchain-recovery/SHA256SUMS",
+    "expected": "98375e914707dea0854545f9ba8d92395a114ac8ff9059fe7a695d258a591220",
+    "target": "evidence/apk-signature.txt",
+    "actual": "98375e914707dea0854545f9ba8d92395a114ac8ff9059fe7a695d258a591220",
+    "status": "OK"
+  },
+  {
+    "sha_file": "toolchain-recovery/SHA256SUMS",
+    "expected": "67e69b9a81bf2a961cdfae64fecb9bd514026415a053491b67015363f08d1935",
+    "target": "evidence/cmake-compiler.txt",
+    "actual": "67e69b9a81bf2a961cdfae64fecb9bd514026415a053491b67015363f08d1935",
+    "status": "OK"
+  },
+  {
+    "sha_file": "toolchain-recovery/SHA256SUMS",
+    "expected": "3aeb0453623e0bb566451c9157f4d47e27ae9590bffce03c1c01aca8cfb2c7aa",
+    "target": "evidence/gradle-daemon-java.txt",
+    "actual": "3aeb0453623e0bb566451c9157f4d47e27ae9590bffce03c1c01aca8cfb2c7aa",
+    "status": "OK"
+  },
+  {
+    "sha_file": "toolchain-recovery/SHA256SUMS",
+    "expected": "d29524e3d47ceaa94e823912dd4c15ae55da2fba025c06665c62df0120087665",
+    "target": "scripts/check-toolchain.sh",
+    "actual": "d29524e3d47ceaa94e823912dd4c15ae55da2fba025c06665c62df0120087665",
+    "status": "OK"
+  },
+  {
+    "sha_file": "toolchain-recovery/SHA256SUMS",
+    "expected": "416243281e316c159f84aa50b8ce4fa33bb015e8dd93bfedcf652261219307c7",
+    "target": "scripts/fetch-ghostty-vt.sh",
+    "actual": "416243281e316c159f84aa50b8ce4fa33bb015e8dd93bfedcf652261219307c7",
+    "status": "OK"
+  },
+  {
+    "sha_file": "toolchain-recovery/SHA256SUMS",
+    "expected": "6fe78a30fab08b7aaf19418dad66f78239813db31152da20b82cbafd845e2361",
+    "target": "scripts/fetch-proot.sh",
+    "actual": "6fe78a30fab08b7aaf19418dad66f78239813db31152da20b82cbafd845e2361",
+    "status": "OK"
+  },
+  {
+    "sha_file": "toolchain-recovery/SHA256SUMS",
+    "expected": "83a4e09b4b4a115a67ebd3e13919d90af7bbe38e7eda12e4d94dc75b7c3ad86e",
+    "target": "scripts/fetch-sherpa.sh",
+    "actual": "83a4e09b4b4a115a67ebd3e13919d90af7bbe38e7eda12e4d94dc75b7c3ad86e",
+    "status": "OK"
+  },
+  {
+    "sha_file": "toolchain-recovery/SHA256SUMS",
+    "expected": "967352347ea3545f2fd6c0a8281044d5e1929b8af9f60713acae865f6917bf48",
+    "target": "scripts/install-ndk-arm64-wrappers.sh",
+    "actual": "967352347ea3545f2fd6c0a8281044d5e1929b8af9f60713acae865f6917bf48",
+    "status": "OK"
+  },
+  {
+    "sha_file": "toolchain-recovery/SHA256SUMS",
+    "expected": "a1231882d1c60816eeae8d3ca4d2822ec3f2503563fe11454608c437bf0c7691",
+    "target": "scripts/install-sdk-cmake-symlinks.sh",
+    "actual": "a1231882d1c60816eeae8d3ca4d2822ec3f2503563fe11454608c437bf0c7691",
+    "status": "OK"
+  },
+  {
+    "sha_file": "toolchain-recovery/SHA256SUMS",
+    "expected": "985152429fb903176e0c0f51c4384e3af93d27b93340ce67da41f7d5d15ea7be",
+    "target": "wrappers/README.md",
+    "actual": "985152429fb903176e0c0f51c4384e3af93d27b93340ce67da41f7d5d15ea7be",
+    "status": "OK"
+  },
+  {
+    "sha_file": "toolchain-recovery/SHA256SUMS",
+    "expected": "57e043b2be7124150dc41e5d3d526b4db4c06e033a99d878639044abbd62bf18",
+    "target": "wrappers/llvm-strip",
+    "actual": "57e043b2be7124150dc41e5d3d526b4db4c06e033a99d878639044abbd62bf18",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.1.0-vulkan/SHA256SUMS",
+    "expected": "708c77bbc14c5e34e17769f9d014f2f2deb5245eb02e46aeb426e361fff5275c",
+    "target": "README.md",
+    "actual": "708c77bbc14c5e34e17769f9d014f2f2deb5245eb02e46aeb426e361fff5275c",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.1.0-vulkan/SHA256SUMS",
+    "expected": "dabdcd35ee05c6a851a44de8f2a3703ff9382f224c1dcdf3e7ed4bb787ed67f7",
+    "target": "REFERENCE-COMMIT.txt",
+    "actual": "dabdcd35ee05c6a851a44de8f2a3703ff9382f224c1dcdf3e7ed4bb787ed67f7",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.1.0-vulkan/SHA256SUMS",
+    "expected": "c8d8882736fce0fda7f675383af6b77fcf9a4cbdea04af8c9e3ebea7a927389d",
+    "target": "VERIFICATION.txt",
+    "actual": "c8d8882736fce0fda7f675383af6b77fcf9a4cbdea04af8c9e3ebea7a927389d",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.1.0-vulkan/SHA256SUMS",
+    "expected": "8ee5f1c7eee461c1659e9aede3b4dac749170df2bb67f3ffcf7abb2005c06fcd",
+    "target": "verification-baseline.log",
+    "actual": "8ee5f1c7eee461c1659e9aede3b4dac749170df2bb67f3ffcf7abb2005c06fcd",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.1.0-vulkan/SHA256SUMS",
+    "expected": "240c16583ef2a263f91a4eb2b02436c7466af85559a1ab9c64ba67a52964abe8",
+    "target": "omalauncher-xclipse-exp-1.19.0-55.apk",
+    "actual": "240c16583ef2a263f91a4eb2b02436c7466af85559a1ab9c64ba67a52964abe8",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.1.0-vulkan/SHA256SUMS",
+    "expected": "9ccd91d2d854cb08d142f9fb1ea6d13e61bf0dac86b91a4af6c7150a6d58cc4f",
+    "target": "Ruraam-Xclipse-v0.1.0-vulkan-reconstruction.tar.zst",
+    "actual": "9ccd91d2d854cb08d142f9fb1ea6d13e61bf0dac86b91a4af6c7150a6d58cc4f",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.1.1-vulkan/Ruraam-Xclipse-v0.1.1-vulkan-signed.apk.sha256",
+    "expected": "8497e279e0ff67a78e8546d4b7fbdf5ff0f1b9fa40d4d37056f8c3b14dc5125b",
+    "target": "Ruraam-Xclipse-v0.1.1-vulkan-signed.apk",
+    "actual": "8497e279e0ff67a78e8546d4b7fbdf5ff0f1b9fa40d4d37056f8c3b14dc5125b",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.1.1-vulkan/SHA256SUMS",
+    "expected": "290cbb292a5b71fee76d30b85c17c82756e02fe36bd20103445e0dc01e90a557",
+    "target": "Ruraam-Xclipse-v0.1.1-vulkan-unsigned.apk",
+    "actual": "290cbb292a5b71fee76d30b85c17c82756e02fe36bd20103445e0dc01e90a557",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.1.1-vulkan/SHA256SUMS (2)",
+    "expected": "290cbb292a5b71fee76d30b85c17c82756e02fe36bd20103445e0dc01e90a557",
+    "target": "Ruraam-Xclipse-v0.1.1-vulkan-unsigned.apk",
+    "actual": "290cbb292a5b71fee76d30b85c17c82756e02fe36bd20103445e0dc01e90a557",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.1.1-vulkan/backup-pre-v011-2026-12-11/SHA256SUMS",
+    "expected": "7d61954ac25c882f73a17892b7496c9e8113d598b01d18387acdfaff03573843",
+    "target": "./01-workspace-sources-rapports.tar.zst",
+    "actual": "7d61954ac25c882f73a17892b7496c9e8113d598b01d18387acdfaff03573843",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.1.1-vulkan/backup-pre-v011-2026-12-11/SHA256SUMS",
+    "expected": "17c37b8308f8c446e89ecbfbf02eca27571dfe9a2604882fe2ac80e0dd6b4713",
+    "target": "./02-toolchain-arm64.tar.zst",
+    "actual": "17c37b8308f8c446e89ecbfbf02eca27571dfe9a2604882fe2ac80e0dd6b4713",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.1.1-vulkan/backup-pre-v011-2026-12-11/SHA256SUMS",
+    "expected": "53d912fd58cb32e7df46e96f51b9f038547214fe384b2ec73b8f3de0cdfebc06",
+    "target": "./03-config-omalauncher.tar.zst",
+    "actual": "53d912fd58cb32e7df46e96f51b9f038547214fe384b2ec73b8f3de0cdfebc06",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.1.1-vulkan/backup-pre-v011-2026-12-11/SHA256SUMS",
+    "expected": "50430169b75ab31af708b2702451f0811f9a67bf3c50794ec84f0a14567994de",
+    "target": "./04-linux-env/AGENTS.md.home",
+    "actual": "50430169b75ab31af708b2702451f0811f9a67bf3c50794ec84f0a14567994de",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.1.1-vulkan/backup-pre-v011-2026-12-11/SHA256SUMS",
+    "expected": "a3528fbfe50655ecb1120fa0b3ce3d359a6807ff8d3cb5828a2216a13cd814ab",
+    "target": "./04-linux-env/archive-tars.txt",
+    "actual": "a3528fbfe50655ecb1120fa0b3ce3d359a6807ff8d3cb5828a2216a13cd814ab",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.1.1-vulkan/backup-pre-v011-2026-12-11/SHA256SUMS",
+    "expected": "6e20b4cd463d882a0b4f740bfad10dbfea9bbf4339c8ea41201709c889b50dd0",
+    "target": "./04-linux-env/bashrc",
+    "actual": "6e20b4cd463d882a0b4f740bfad10dbfea9bbf4339c8ea41201709c889b50dd0",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.1.1-vulkan/backup-pre-v011-2026-12-11/SHA256SUMS",
+    "expected": "30513bb03b890c104994eee48e0f0ecde8339e62292f3afdb4da04f7a7df0f51",
+    "target": "./04-linux-env/disk-and-apk.txt",
+    "actual": "30513bb03b890c104994eee48e0f0ecde8339e62292f3afdb4da04f7a7df0f51",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.1.1-vulkan/backup-pre-v011-2026-12-11/SHA256SUMS",
+    "expected": "64b465057f50fe2ff0b7825d0c02693f6e9c54bc0f0400e64b5dc15671fdb368",
+    "target": "./04-linux-env/env-var-names.txt",
+    "actual": "64b465057f50fe2ff0b7825d0c02693f6e9c54bc0f0400e64b5dc15671fdb368",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.1.1-vulkan/backup-pre-v011-2026-12-11/SHA256SUMS",
+    "expected": "d4403b56ec300d71e3e29fad2011d610faf8e8d45943ff25a9847408ca76d385",
+    "target": "./04-linux-env/git-inventory.txt",
+    "actual": "d4403b56ec300d71e3e29fad2011d610faf8e8d45943ff25a9847408ca76d385",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.1.1-vulkan/backup-pre-v011-2026-12-11/SHA256SUMS",
+    "expected": "1898c3c5f3fb82471d37c218aa76b06f48c915bd9da0596562eff72df6e0c1bf",
+    "target": "./04-linux-env/mise-config.toml",
+    "actual": "1898c3c5f3fb82471d37c218aa76b06f48c915bd9da0596562eff72df6e0c1bf",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.1.1-vulkan/backup-pre-v011-2026-12-11/SHA256SUMS",
+    "expected": "f2e1cec86fd55558346534bfb95cf68917230b58eb94af4892a3e34024f3799f",
+    "target": "./04-linux-env/mise.txt",
+    "actual": "f2e1cec86fd55558346534bfb95cf68917230b58eb94af4892a3e34024f3799f",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.1.1-vulkan/backup-pre-v011-2026-12-11/SHA256SUMS",
+    "expected": "1af05127427f3af803e0870cc24d091a1c5ee621638a73225d95aa14845204e3",
+    "target": "./04-linux-env/pacman-Q.txt",
+    "actual": "1af05127427f3af803e0870cc24d091a1c5ee621638a73225d95aa14845204e3",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.1.1-vulkan/backup-pre-v011-2026-12-11/SHA256SUMS",
+    "expected": "a8e7f60fefea63e8f9e74a98a64814ebc44eea928c281686df4443a8c0edbd98",
+    "target": "./04-linux-env/system.txt",
+    "actual": "a8e7f60fefea63e8f9e74a98a64814ebc44eea928c281686df4443a8c0edbd98",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.1.1-vulkan/backup-pre-v011-2026-12-11/SHA256SUMS",
+    "expected": "b0d8d54481d18442d79c361045f55203d549f505809e33c9f53643dbdd9c0753",
+    "target": "./04-linux-env/tools-versions.txt",
+    "actual": "b0d8d54481d18442d79c361045f55203d549f505809e33c9f53643dbdd9c0753",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.1.1-vulkan/backup-pre-v011-2026-12-11/SHA256SUMS",
+    "expected": "e48d6ba854763b2f75c8e84fd8863945c2eca4dda447878fefcd6d513113b99a",
+    "target": "./BILAN-PRE-V011.md",
+    "actual": "e48d6ba854763b2f75c8e84fd8863945c2eca4dda447878fefcd6d513113b99a",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.1.1-vulkan/backup-pre-v011-2026-12-11/SHA256SUMS",
+    "expected": "0551b36a860674827880f20a63f03959caa0d363723dedf6bfda06de6b6c07f7",
+    "target": "./git-bundles/bundle-verify.txt",
+    "actual": "0551b36a860674827880f20a63f03959caa0d363723dedf6bfda06de6b6c07f7",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.1.1-vulkan/backup-pre-v011-2026-12-11/SHA256SUMS",
+    "expected": "88227f7c9ca7fc3bb9f62643aa3ea49bc8684291bae112f3306134361e332ead",
+    "target": "./git-bundles/omalauncher-xclipse-exp-v0.1.1.bundle",
+    "actual": "88227f7c9ca7fc3bb9f62643aa3ea49bc8684291bae112f3306134361e332ead",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.1.1-vulkan/backup-pre-v011-2026-12-11/SHA256SUMS",
+    "expected": "68920ec775c0b2b0fea852e794a4e668a21426cb568c389796e7d8398bb544ea",
+    "target": "./make-backup.log",
+    "actual": "68920ec775c0b2b0fea852e794a4e668a21426cb568c389796e7d8398bb544ea",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.1.1-vulkan/backup-pre-v011-2026-12-11/SHA256SUMS",
+    "expected": "bb911dd8dd39664aedec1f91b05cb53004696aac8f513103f8230034f8f97616",
+    "target": "./make-backup.sh",
+    "actual": "bb911dd8dd39664aedec1f91b05cb53004696aac8f513103f8230034f8f97616",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.2-zink/Ruraam-Xclipse-v0.2.0-zink-signed.apk.sha256",
+    "expected": "1d9314b66bc6a61cb68f12b2825abab5bf349c2b0e81dab08d2052e0e30472df",
+    "target": "Ruraam-Xclipse-v0.2.0-zink-signed.apk",
+    "actual": "1d9314b66bc6a61cb68f12b2825abab5bf349c2b0e81dab08d2052e0e30472df",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.2-zink/SHA256SUMS",
+    "expected": "f27f49ec2ddc62d91a6e2566b6595fc933fa8f65285f6f2283726b3d2f0aaf4f",
+    "target": "Ruraam-Xclipse-v0.2.0-zink-unsigned.apk",
+    "actual": "f27f49ec2ddc62d91a6e2566b6595fc933fa8f65285f6f2283726b3d2f0aaf4f",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.2-zink/SHA256SUMS",
+    "expected": "909ba4c47a175d276e2a02dcf69c6ff3aded0a2d073af6efaea423575fbe0262",
+    "target": "APK-INTEGRATION-REPORT.md",
+    "actual": "909ba4c47a175d276e2a02dcf69c6ff3aded0a2d073af6efaea423575fbe0262",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.2-zink/SHA256SUMS",
+    "expected": "bf9cd6579fa65c1b5b14bd7868c5df55bf5d59ad8a8a798697a36b184ac3a9d5",
+    "target": "APK-V02-SIGNING-AND-ROLLBACK.md",
+    "actual": "bf9cd6579fa65c1b5b14bd7868c5df55bf5d59ad8a8a798697a36b184ac3a9d5",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.2-zink/SHA256SUMS",
+    "expected": "f6820a5d191c787253a08174002e369efcd90763c218eec544720d2e491fd38b",
+    "target": "README-EXPORT.md",
+    "actual": "f6820a5d191c787253a08174002e369efcd90763c218eec544720d2e491fd38b",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.2.1-zink/SHA256SUMS",
+    "expected": "b9d57b7a2530c75d5fec230805d2c258396b3fa47d7dfcbb21896fbdb8bcd688",
+    "target": "/root/Ruraam-Xclipse-dev/releases/v0.2.1-zink/Ruraam-Xclipse-v0.2.1-zink-unsigned.apk",
+    "actual": "b9d57b7a2530c75d5fec230805d2c258396b3fa47d7dfcbb21896fbdb8bcd688",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.2.2-zink/Ruraam-Xclipse-v0.2.2-zink-signed.apk.sha256",
+    "expected": "62d835aa09c146616f6c302de1aef4f6353e1a92fa9207789e66de237d6fa289",
+    "target": "Ruraam-Xclipse-v0.2.2-zink-signed.apk",
+    "actual": "62d835aa09c146616f6c302de1aef4f6353e1a92fa9207789e66de237d6fa289",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.2.2-zink/SHA256SUMS",
+    "expected": "39b8190abe739db4365bcd457c8259789488485ae75c55162e98a66fba71aa36",
+    "target": "Ruraam-Xclipse-v0.2.2-zink-unsigned.apk",
+    "actual": "39b8190abe739db4365bcd457c8259789488485ae75c55162e98a66fba71aa36",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.2.2-zink/SHA256SUMS",
+    "expected": "e00175a6df22e68c1b471a61cb00e21875db144d4fbfcd414eac2b005d02678c",
+    "target": "BILAN-CORRECTIONS-v0.2.2.md",
+    "actual": "e00175a6df22e68c1b471a61cb00e21875db144d4fbfcd414eac2b005d02678c",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.2.2-zink/SHA256SUMS",
+    "expected": "00127d23d6ff4bedbfd0df0e4e403e3cd34db90cc8882cdf26c73a1cf67c78bc",
+    "target": "VALIDATION-POST-INSTALL-v0.2.2.md",
+    "actual": "00127d23d6ff4bedbfd0df0e4e403e3cd34db90cc8882cdf26c73a1cf67c78bc",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.2.3-zink/Ruraam-Xclipse-v0.2.3-zink-signed.apk.sha256",
+    "expected": "40cba72f50afa305ead55995774787e51a066d9d64fd5dd013702757aebbba82",
+    "target": "Ruraam-Xclipse-v0.2.3-zink-signed.apk",
+    "actual": "40cba72f50afa305ead55995774787e51a066d9d64fd5dd013702757aebbba82",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.2.3-zink/SHA256SUMS",
+    "expected": "78465d9e5ca41b9aa5b71838f22c5dc2c4a408ef78a76fd9e516179a90ff7d66",
+    "target": "Ruraam-Xclipse-v0.2.3-zink-unsigned.apk",
+    "actual": "78465d9e5ca41b9aa5b71838f22c5dc2c4a408ef78a76fd9e516179a90ff7d66",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.2.3-zink/SHA256SUMS",
+    "expected": "481f0ef2bdf7cb85aa5123819bbe194ff817da69f26f6d520de375e9ce7c6977",
+    "target": "RAPPORT-PORTAGE-v0.2.3.md",
+    "actual": "481f0ef2bdf7cb85aa5123819bbe194ff817da69f26f6d520de375e9ce7c6977",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.2.3-zink/SHA256SUMS",
+    "expected": "ab762d1dda9cc57dad75ee4f8f053e87e4eafff2c3f123b56d1ec224130caf56",
+    "target": "MATRICE-VALIDATION-POSTINSTALL-v0.2.3.md",
+    "actual": "ab762d1dda9cc57dad75ee4f8f053e87e4eafff2c3f123b56d1ec224130caf56",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.2.4-zink/Ruraam-Xclipse-v0.2.4-zink-signed.apk.sha256",
+    "expected": "0747fa5f8fd3b29da77b0ea8ee64eb44f9ccaa627ba008b7c4efeaa1993ab0f5",
+    "target": "Ruraam-Xclipse-v0.2.4-zink-signed.apk",
+    "actual": "0747fa5f8fd3b29da77b0ea8ee64eb44f9ccaa627ba008b7c4efeaa1993ab0f5",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.2.4-zink/SHA256SUMS",
+    "expected": "7ee3c5d4b9d14f39fb638c1c239cc29b80d32d247cbe4299ddfb4c6d0db933ee",
+    "target": "Ruraam-Xclipse-v0.2.4-zink-unsigned.apk",
+    "actual": "7ee3c5d4b9d14f39fb638c1c239cc29b80d32d247cbe4299ddfb4c6d0db933ee",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.3.0-glvnd-diag63/Ruraam-Xclipse-v0.3.0-glvnd-diag63-signed.apk.sha256",
+    "expected": "26c2bb7c117583cf9880e331680678ffe3c25b1d928c8a36d59c0fcbbd846edc",
+    "target": "Ruraam-Xclipse-v0.3.0-glvnd-diag63-signed.apk",
+    "actual": "26c2bb7c117583cf9880e331680678ffe3c25b1d928c8a36d59c0fcbbd846edc",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.3.0-glvnd-diag63/Ruraam-Xclipse-v0.3.0-glvnd-diag63-unsigned.apk.sha256",
+    "expected": "1a6e66a4622171e596cbb52ff785da164bfc1c4d0957bc78b5165784d626b8d7",
+    "target": "/sdcard/Download/Ruraam-Xclipse/v0.3.0-glvnd-diag63/Ruraam-Xclipse-v0.3.0-glvnd-diag63-unsigned.apk",
+    "actual": "1a6e66a4622171e596cbb52ff785da164bfc1c4d0957bc78b5165784d626b8d7",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.3.0-glvnd-diag64/Ruraam-Xclipse-v0.3.0-glvnd-diag64-signed.apk.sha256",
+    "expected": "19e156c603ac49b4476eab14bbc261a342c1d4319b629a843d41c2c25919e013",
+    "target": "Ruraam-Xclipse-v0.3.0-glvnd-diag64-signed.apk",
+    "actual": "19e156c603ac49b4476eab14bbc261a342c1d4319b629a843d41c2c25919e013",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.3.0-glvnd-diag64/Ruraam-Xclipse-v0.3.0-glvnd-diag64-unsigned.apk.sha256",
+    "expected": "c21b0b3e6052ac2a2cd0569c741e67ccef553ae95403a1d41e55c3c043d55033",
+    "target": "/sdcard/Download/Ruraam-Xclipse/v0.3.0-glvnd-diag64/Ruraam-Xclipse-v0.3.0-glvnd-diag64-unsigned.apk",
+    "actual": "c21b0b3e6052ac2a2cd0569c741e67ccef553ae95403a1d41e55c3c043d55033",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.3.0-glvnd-diag65/Ruraam-Xclipse-v0.3.0-glvnd-diag65-signed.apk.sha256",
+    "expected": "5df1712cf77ec60061b9dfc8a736ac1ca47957ebd9cdcb903d8f8af584a76e56",
+    "target": "Ruraam-Xclipse-v0.3.0-glvnd-diag65-signed.apk",
+    "actual": "5df1712cf77ec60061b9dfc8a736ac1ca47957ebd9cdcb903d8f8af584a76e56",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.3.0-glvnd-diag65/Ruraam-Xclipse-v0.3.0-glvnd-diag65-unsigned.apk.sha256",
+    "expected": "054097fb89be43dbc645c1dcacade74ad94bbbd1d93df1e74e1ee78a691d2ac7",
+    "target": "Ruraam-Xclipse-v0.3.0-glvnd-diag65-unsigned.apk",
+    "actual": "054097fb89be43dbc645c1dcacade74ad94bbbd1d93df1e74e1ee78a691d2ac7",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.3.0-glvnd-fix66/Ruraam-Xclipse-v0.3.0-glvnd-fix66-signed.apk.sha256",
+    "expected": "8adb2d0bac3c3745705b433441eab5ab27b80c09f9e84a89034f46bfba847f42",
+    "target": "Ruraam-Xclipse-v0.3.0-glvnd-fix66-signed.apk",
+    "actual": "8adb2d0bac3c3745705b433441eab5ab27b80c09f9e84a89034f46bfba847f42",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.3.0-glvnd-fix66/Ruraam-Xclipse-v0.3.0-glvnd-fix66-unsigned.apk.sha256",
+    "expected": "b48a80f05c22bf70b2ecd151730444010f133884f83856f5b04011f45b6c0aa1",
+    "target": "Ruraam-Xclipse-v0.3.0-glvnd-fix66-unsigned.apk",
+    "actual": "b48a80f05c22bf70b2ecd151730444010f133884f83856f5b04011f45b6c0aa1",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.3.0-glvnd/Ruraam-Xclipse-v0.3.0-glvnd-signed.apk.sha256",
+    "expected": "2a03f9a2f4db7d39adfd8a77e6541a62a579ca52c48f7613e78d3174d64d7926",
+    "target": "Ruraam-Xclipse-v0.3.0-glvnd-signed.apk",
+    "actual": "2a03f9a2f4db7d39adfd8a77e6541a62a579ca52c48f7613e78d3174d64d7926",
+    "status": "OK"
+  },
+  {
+    "sha_file": "v0.3.0-glvnd/Ruraam-Xclipse-v0.3.0-glvnd-unsigned.apk.sha256",
+    "expected": "110e7bee18d9ad39575083ad16bd422f0f297282b00410fb755e9664fec8bb98",
+    "target": "/sdcard/Download/Ruraam-Xclipse/v0.3.0-glvnd/Ruraam-Xclipse-v0.3.0-glvnd-unsigned.apk",
+    "actual": "110e7bee18d9ad39575083ad16bd422f0f297282b00410fb755e9664fec8bb98",
+    "status": "OK"
+  },
+  {
+    "sha_file": "wayland-opt68/Ruraam-Xclipse-v0.3.0-wayland-opt68-signed.apk.sha256",
+    "expected": "29ae0f0e8cddd4b0744701d63cca8046d6c3010644023c21f3448c53ab358372",
+    "target": "Ruraam-Xclipse-v0.3.0-wayland-opt68-signed.apk",
+    "actual": "29ae0f0e8cddd4b0744701d63cca8046d6c3010644023c21f3448c53ab358372",
+    "status": "OK"
+  },
+  {
+    "sha_file": "wayland-opt68/Ruraam-Xclipse-v0.3.0-wayland-opt68-unsigned.apk.sha256",
+    "expected": "a1ee61271c9241d27196adde5230c407b82655bb1b3b4b80fdfa40828b4cca5c",
+    "target": "Ruraam-Xclipse-v0.3.0-wayland-opt68-unsigned.apk",
+    "actual": "a1ee61271c9241d27196adde5230c407b82655bb1b3b4b80fdfa40828b4cca5c",
+    "status": "OK"
+  },
+  {
+    "sha_file": "wayland-opt69/Ruraam-Xclipse-v0.3.0-wayland-opt69-signed.apk.sha256",
+    "expected": "838204f25b18117db0619dabf5f30fa359de11fd2242121df9b6f6bc8e9172b9",
+    "target": "Ruraam-Xclipse-v0.3.0-wayland-opt69-signed.apk",
+    "actual": "838204f25b18117db0619dabf5f30fa359de11fd2242121df9b6f6bc8e9172b9",
+    "status": "OK"
+  },
+  {
+    "sha_file": "wayland-opt69/Ruraam-Xclipse-v0.3.0-wayland-opt69-unsigned.apk.sha256",
+    "expected": "ca0b065724df845347cd3c976d50b2733f06c9c7ae61d9fc2eafc610b42c209b",
+    "target": "Ruraam-Xclipse-v0.3.0-wayland-opt69-unsigned.apk",
+    "actual": "ca0b065724df845347cd3c976d50b2733f06c9c7ae61d9fc2eafc610b42c209b",
+    "status": "OK"
+  },
+  {
+    "sha_file": "wayland-trace67/Ruraam-Xclipse-v0.3.0-wayland-trace67-signed.apk.sha256",
+    "expected": "a7f87d0167843bba4e01fbf1cc9ef7d206cce04651ef62c30cf9b1c54b950402",
+    "target": "Ruraam-Xclipse-v0.3.0-wayland-trace67-signed.apk",
+    "actual": "a7f87d0167843bba4e01fbf1cc9ef7d206cce04651ef62c30cf9b1c54b950402",
+    "status": "OK"
+  },
+  {
+    "sha_file": "wayland-trace67/Ruraam-Xclipse-v0.3.0-wayland-trace67-unsigned.apk.sha256",
+    "expected": "7baa829e180ba417bbd585371713bdfbd889bc4005908813b3c040d5af61f776",
+    "target": "Ruraam-Xclipse-v0.3.0-wayland-trace67-unsigned.apk",
+    "actual": "7baa829e180ba417bbd585371713bdfbd889bc4005908813b3c040d5af61f776",
+    "status": "OK"
+  }
+]

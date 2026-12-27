@@ -1,0 +1,4 @@
+MESA-EGL: warning: ruraam wl_shm fallback: opened validated Xclipse render node /dev/dri/renderD128 (amdgpu 0x144d:0x73a0)
+amdgpu: DRM version is 3.42.0 (< 3.59); continuing.
+QTGL vendor=Mesa renderer=zink Vulkan 1.4(AMD Radeon Graphics (RADV MAGELLAN CARL) (MESA_RADV)) version=4.6 (Compatibility Profile) Mesa 27.0.0-devel (git-f390577db1)
+QTGL exit=0

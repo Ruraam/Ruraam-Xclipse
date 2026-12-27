@@ -1,0 +1,34 @@
+Ruraam-Xclipse v0.1.0-vulkan — external seal (kept OUTSIDE the frozen baseline)
+
+baseline directory: /root/Ruraam-Xclipse/baselines/v0.1.0-vulkan
+sealed (UTC):       2026-12-11T07:23:13Z
+tag:                ruraam-xclipse-v0.1.0-vulkan
+
+baseline git repository
+  commit:      9cb55ed7f476e9b83606301a95ed1881aad9db15
+  tree:        1bcadd98edb9a1e775087b987ef2d077f766b0ac
+  tag object:  290609e7594564389e4169ed3616a75f858ba84e
+  fsck:        clean
+
+manifest
+  file:        SHA256SUMS (4028 entries)
+  sha256:      24c1a25e99cf660f511b7d7c82ea99332520c7c7e38fc8ee3d72fe7128ad5527
+  manifest covers every file except .git/, SHA256SUMS and SHA256SUMS.sha256
+
+verification
+  command:     ./scripts/verify-baseline.sh
+  result:      PASS (no GPU test executed)
+  full log:    /root/Ruraam-Xclipse/baselines/v0.1.0-vulkan-verify.log
+
+source references (original working clones)
+  radv:        cc87fdf71267dd0acc3b470920a6566a1a46f0be (tree ad21588d652d3c6a7962bc7b7097f7f5d6eda9fe)
+  omalauncher: cc483051d2767e9aec04327ac782119b9082cfc7 (tree 5fbd250902a5a4b1b486caafdd6928d7ee77a0e5)
+  both local tags ruraam-xclipse-v0.1.0-vulkan exist in the two source repositories
+
+APK
+  file:   artifacts/apk/omalauncher-xclipse-exp-1.19.0-55.apk
+  sha256: 240c16583ef2a263f91a4eb2b02436c7466af85559a1ab9c64ba67a52964abe8
+
+To re-verify later:
+  cd /root/Ruraam-Xclipse/baselines/v0.1.0-vulkan && sha256sum -c SHA256SUMS && sha256sum -c SHA256SUMS.sha256
+  ./scripts/verify-baseline.sh

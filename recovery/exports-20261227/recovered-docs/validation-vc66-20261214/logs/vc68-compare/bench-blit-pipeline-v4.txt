@@ -1,0 +1,135 @@
+===== RUN 1 =====
+-- 480x600 x1 packed (src 480x600 dst 480x600) --
+hist storecopy+blit          med=  0.527ms p95=  0.601ms p99=  0.757ms    546.5 Mpx/s(dst)  PIXELS-OK
+generic scalar (P-A)         med=  0.410ms p95=  0.514ms p99=  0.923ms    702.4 Mpx/s(dst)  PIXELS-OK
+unscaled xrgb branchless     med=  0.428ms p95=  0.485ms p99=  0.588ms    672.9 Mpx/s(dst)  PIXELS-OK
+unscaled xrgb NEON           med=  0.463ms p95=  0.530ms p99=  0.550ms    622.0 Mpx/s(dst)  PIXELS-OK
+-- 480x600 x1 stride+64B (src 480x600 dst 480x600) --
+hist storecopy+blit          med=  0.530ms p95=  0.843ms p99=  1.151ms    543.4 Mpx/s(dst)  PIXELS-OK
+generic scalar (P-A)         med=  0.410ms p95=  0.722ms p99=  0.929ms    702.4 Mpx/s(dst)  PIXELS-OK
+unscaled xrgb branchless     med=  0.428ms p95=  0.728ms p99=  0.804ms    672.9 Mpx/s(dst)  PIXELS-OK
+unscaled xrgb NEON           med=  0.463ms p95=  0.603ms p99=  1.058ms    622.0 Mpx/s(dst)  PIXELS-OK
+-- 885x672 x1 packed (src 885x672 dst 885x672) --
+hist storecopy+blit          med=  1.295ms p95=  1.998ms p99=  2.452ms    459.2 Mpx/s(dst)  PIXELS-OK
+generic scalar (P-A)         med=  0.962ms p95=  1.776ms p99=  1.981ms    618.2 Mpx/s(dst)  PIXELS-OK
+unscaled xrgb branchless     med=  0.983ms p95=  1.830ms p99=  2.010ms    605.0 Mpx/s(dst)  PIXELS-OK
+unscaled xrgb NEON           med=  1.027ms p95=  1.760ms p99=  3.791ms    579.1 Mpx/s(dst)  PIXELS-OK
+-- 1440x3120 x1 packed (src 1440x3120 dst 1440x3120) --
+hist storecopy+blit          med=  8.597ms p95= 12.589ms p99= 13.607ms    522.6 Mpx/s(dst)  PIXELS-OK
+generic scalar (P-A)         med=  6.542ms p95=  9.893ms p99= 10.892ms    686.8 Mpx/s(dst)  PIXELS-OK
+unscaled xrgb branchless     med=  6.806ms p95=  9.215ms p99= 11.128ms    660.1 Mpx/s(dst)  PIXELS-OK
+unscaled xrgb NEON           med=  7.372ms p95= 10.348ms p99= 10.965ms    609.4 Mpx/s(dst)  PIXELS-OK
+-- 885x672 -> x2 upscale (src 885x672 dst 1770x1344) --
+hist storecopy+blit          med=  7.322ms p95= 10.212ms p99= 11.832ms    324.9 Mpx/s(dst)  PIXELS-OK
+generic scalar (P-A)         med= 11.588ms p95= 16.276ms p99= 16.759ms    205.3 Mpx/s(dst)  PIXELS-OK
+upscale fixed direct         med=  8.753ms p95= 12.174ms p99= 13.399ms    271.8 Mpx/s(dst)  PIXELS-OK
+upscale fixed temp-row       med=  8.442ms p95= 10.976ms p99= 11.805ms    281.8 Mpx/s(dst)  PIXELS-OK
+upscale switch direct        med=  8.464ms p95= 10.525ms p99= 10.858ms    281.1 Mpx/s(dst)  PIXELS-OK
+upscale switch temp          med=  8.144ms p95= 10.988ms p99= 11.149ms    292.1 Mpx/s(dst)  PIXELS-OK
+up2 replicate direct         med=  2.611ms p95=  3.161ms p99=  3.331ms    911.1 Mpx/s(dst)  PIXELS-OK
+up2 replicate temp           med=  2.898ms p95=  4.970ms p99=  5.532ms    820.9 Mpx/s(dst)  PIXELS-OK
+-- 885x672 -> x3 upscale (src 885x672 dst 2655x2016) --
+hist storecopy+blit          med= 15.006ms p95= 20.821ms p99= 21.526ms    356.7 Mpx/s(dst)  PIXELS-OK
+generic scalar (P-A)         med= 25.758ms p95= 33.155ms p99= 38.850ms    207.8 Mpx/s(dst)  PIXELS-OK
+upscale fixed direct         med= 10.976ms p95= 14.763ms p99= 15.000ms    487.7 Mpx/s(dst)  PIXELS-OK
+upscale fixed temp-row       med= 10.478ms p95= 14.699ms p99= 16.499ms    510.8 Mpx/s(dst)  PIXELS-OK
+upscale switch direct        med= 10.433ms p95= 14.877ms p99= 18.130ms    513.0 Mpx/s(dst)  PIXELS-OK
+upscale switch temp          med=  9.991ms p95= 15.034ms p99= 15.539ms    535.7 Mpx/s(dst)  PIXELS-OK
+-- 2655x2016 -> /3 downscale (src 2655x2016 dst 885x672) --
+hist storecopy+blit          med= 10.773ms p95= 11.217ms p99= 14.474ms     55.2 Mpx/s(dst)  PIXELS-OK
+generic scalar (P-A)         med=  3.556ms p95=  6.493ms p99=  7.385ms    167.2 Mpx/s(dst)  PIXELS-OK
+downscale stepping           med=  2.376ms p95=  3.622ms p99=  3.996ms    250.3 Mpx/s(dst)  PIXELS-OK
+-- 1770x1344 -> /2 downscale (src 1770x1344 dst 885x672) --
+hist storecopy+blit          med=  5.788ms p95=  7.841ms p99=  8.515ms    102.8 Mpx/s(dst)  PIXELS-OK
+generic scalar (P-A)         med=  3.267ms p95=  3.528ms p99=  3.619ms    182.0 Mpx/s(dst)  PIXELS-OK
+downscale stepping           med=  2.307ms p95=  3.650ms p99=  4.325ms    257.8 Mpx/s(dst)  PIXELS-OK
+===== RUN 2 =====
+-- 480x600 x1 packed (src 480x600 dst 480x600) --
+hist storecopy+blit          med=  0.510ms p95=  0.671ms p99=  0.846ms    564.7 Mpx/s(dst)  PIXELS-OK
+generic scalar (P-A)         med=  0.410ms p95=  0.696ms p99=  0.934ms    702.4 Mpx/s(dst)  PIXELS-OK
+unscaled xrgb branchless     med=  0.428ms p95=  0.774ms p99=  1.035ms    672.9 Mpx/s(dst)  PIXELS-OK
+unscaled xrgb NEON           med=  0.463ms p95=  0.786ms p99=  1.061ms    622.0 Mpx/s(dst)  PIXELS-OK
+-- 480x600 x1 stride+64B (src 480x600 dst 480x600) --
+hist storecopy+blit          med=  0.538ms p95=  0.926ms p99=  0.981ms    535.3 Mpx/s(dst)  PIXELS-OK
+generic scalar (P-A)         med=  0.410ms p95=  0.697ms p99=  0.703ms    702.4 Mpx/s(dst)  PIXELS-OK
+unscaled xrgb branchless     med=  0.428ms p95=  0.730ms p99=  0.852ms    672.9 Mpx/s(dst)  PIXELS-OK
+unscaled xrgb NEON           med=  0.463ms p95=  0.832ms p99=  0.916ms    622.0 Mpx/s(dst)  PIXELS-OK
+-- 885x672 x1 packed (src 885x672 dst 885x672) --
+hist storecopy+blit          med=  1.265ms p95=  1.473ms p99=  2.251ms    470.1 Mpx/s(dst)  PIXELS-OK
+generic scalar (P-A)         med=  0.962ms p95=  1.588ms p99=  2.903ms    618.2 Mpx/s(dst)  PIXELS-OK
+unscaled xrgb branchless     med=  0.986ms p95=  1.656ms p99=  1.719ms    603.2 Mpx/s(dst)  PIXELS-OK
+unscaled xrgb NEON           med=  1.031ms p95=  1.366ms p99=  1.756ms    576.8 Mpx/s(dst)  PIXELS-OK
+-- 1440x3120 x1 packed (src 1440x3120 dst 1440x3120) --
+hist storecopy+blit          med=  8.545ms p95= 12.118ms p99= 13.573ms    525.8 Mpx/s(dst)  PIXELS-OK
+generic scalar (P-A)         med=  6.517ms p95=  8.352ms p99=  9.770ms    689.4 Mpx/s(dst)  PIXELS-OK
+unscaled xrgb branchless     med=  6.823ms p95=  7.305ms p99=  9.848ms    658.5 Mpx/s(dst)  PIXELS-OK
+unscaled xrgb NEON           med=  7.376ms p95= 10.672ms p99= 13.518ms    609.1 Mpx/s(dst)  PIXELS-OK
+-- 885x672 -> x2 upscale (src 885x672 dst 1770x1344) --
+hist storecopy+blit          med=  7.316ms p95=  9.596ms p99=  9.746ms    325.2 Mpx/s(dst)  PIXELS-OK
+generic scalar (P-A)         med= 11.554ms p95= 15.703ms p99= 16.411ms    205.9 Mpx/s(dst)  PIXELS-OK
+upscale fixed direct         med=  8.700ms p95= 11.809ms p99= 12.228ms    273.4 Mpx/s(dst)  PIXELS-OK
+upscale fixed temp-row       med=  8.450ms p95= 11.560ms p99= 14.272ms    281.5 Mpx/s(dst)  PIXELS-OK
+upscale switch direct        med=  8.383ms p95= 11.513ms p99= 13.686ms    283.8 Mpx/s(dst)  PIXELS-OK
+upscale switch temp          med=  8.119ms p95=  8.772ms p99= 10.383ms    293.0 Mpx/s(dst)  PIXELS-OK
+up2 replicate direct         med=  2.450ms p95=  3.083ms p99=  5.734ms    971.0 Mpx/s(dst)  PIXELS-OK
+up2 replicate temp           med=  2.796ms p95=  4.423ms p99=  4.722ms    850.8 Mpx/s(dst)  PIXELS-OK
+-- 885x672 -> x3 upscale (src 885x672 dst 2655x2016) --
+hist storecopy+blit          med= 15.139ms p95= 19.451ms p99= 23.173ms    353.6 Mpx/s(dst)  PIXELS-OK
+generic scalar (P-A)         med= 25.789ms p95= 33.683ms p99= 37.467ms    207.5 Mpx/s(dst)  PIXELS-OK
+upscale fixed direct         med= 10.471ms p95= 13.173ms p99= 16.894ms    511.2 Mpx/s(dst)  PIXELS-OK
+upscale fixed temp-row       med= 10.472ms p95= 13.961ms p99= 16.198ms    511.1 Mpx/s(dst)  PIXELS-OK
+upscale switch direct        med=  9.860ms p95= 12.549ms p99= 12.950ms    542.8 Mpx/s(dst)  PIXELS-OK
+upscale switch temp          med=  9.925ms p95= 13.021ms p99= 13.384ms    539.3 Mpx/s(dst)  PIXELS-OK
+-- 2655x2016 -> /3 downscale (src 2655x2016 dst 885x672) --
+hist storecopy+blit          med= 10.806ms p95= 14.482ms p99= 20.719ms     55.0 Mpx/s(dst)  PIXELS-OK
+generic scalar (P-A)         med=  3.585ms p95=  6.016ms p99=  7.527ms    165.9 Mpx/s(dst)  PIXELS-OK
+downscale stepping           med=  2.391ms p95=  4.514ms p99=  5.862ms    248.7 Mpx/s(dst)  PIXELS-OK
+-- 1770x1344 -> /2 downscale (src 1770x1344 dst 885x672) --
+hist storecopy+blit          med=  5.691ms p95=  7.741ms p99= 14.661ms    104.5 Mpx/s(dst)  PIXELS-OK
+generic scalar (P-A)         med=  3.226ms p95=  6.734ms p99=  6.833ms    184.4 Mpx/s(dst)  PIXELS-OK
+downscale stepping           med=  2.264ms p95=  4.331ms p99=  6.285ms    262.7 Mpx/s(dst)  PIXELS-OK
+===== RUN 3 =====
+-- 480x600 x1 packed (src 480x600 dst 480x600) --
+hist storecopy+blit          med=  0.512ms p95=  0.584ms p99=  0.622ms    562.5 Mpx/s(dst)  PIXELS-OK
+generic scalar (P-A)         med=  0.410ms p95=  0.444ms p99=  0.492ms    702.4 Mpx/s(dst)  PIXELS-OK
+unscaled xrgb branchless     med=  0.428ms p95=  0.491ms p99=  0.572ms    672.9 Mpx/s(dst)  PIXELS-OK
+unscaled xrgb NEON           med=  0.462ms p95=  0.507ms p99=  0.530ms    623.4 Mpx/s(dst)  PIXELS-OK
+-- 480x600 x1 stride+64B (src 480x600 dst 480x600) --
+hist storecopy+blit          med=  0.518ms p95=  0.905ms p99=  1.301ms    556.0 Mpx/s(dst)  PIXELS-OK
+generic scalar (P-A)         med=  0.410ms p95=  0.697ms p99=  1.061ms    702.4 Mpx/s(dst)  PIXELS-OK
+unscaled xrgb branchless     med=  0.428ms p95=  0.735ms p99=  1.103ms    672.9 Mpx/s(dst)  PIXELS-OK
+unscaled xrgb NEON           med=  0.462ms p95=  0.796ms p99=  0.898ms    623.4 Mpx/s(dst)  PIXELS-OK
+-- 885x672 x1 packed (src 885x672 dst 885x672) --
+hist storecopy+blit          med=  1.306ms p95=  2.125ms p99=  3.872ms    455.4 Mpx/s(dst)  PIXELS-OK
+generic scalar (P-A)         med=  0.952ms p95=  1.812ms p99=  2.813ms    624.7 Mpx/s(dst)  PIXELS-OK
+unscaled xrgb branchless     med=  0.976ms p95=  2.124ms p99=  3.668ms    609.3 Mpx/s(dst)  PIXELS-OK
+unscaled xrgb NEON           med=  1.016ms p95=  1.897ms p99=  3.596ms    585.4 Mpx/s(dst)  PIXELS-OK
+-- 1440x3120 x1 packed (src 1440x3120 dst 1440x3120) --
+hist storecopy+blit          med=  8.664ms p95= 11.750ms p99= 12.266ms    518.6 Mpx/s(dst)  PIXELS-OK
+generic scalar (P-A)         med=  6.535ms p95=  8.372ms p99=  8.581ms    687.5 Mpx/s(dst)  PIXELS-OK
+unscaled xrgb branchless     med=  6.885ms p95= 10.175ms p99= 10.444ms    652.5 Mpx/s(dst)  PIXELS-OK
+unscaled xrgb NEON           med=  7.452ms p95= 12.131ms p99= 12.874ms    602.9 Mpx/s(dst)  PIXELS-OK
+-- 885x672 -> x2 upscale (src 885x672 dst 1770x1344) --
+hist storecopy+blit          med=  7.315ms p95= 10.347ms p99= 10.861ms    325.2 Mpx/s(dst)  PIXELS-OK
+generic scalar (P-A)         med= 11.552ms p95= 15.455ms p99= 15.725ms    205.9 Mpx/s(dst)  PIXELS-OK
+upscale fixed direct         med=  8.536ms p95= 11.922ms p99= 15.086ms    278.7 Mpx/s(dst)  PIXELS-OK
+upscale fixed temp-row       med=  8.400ms p95= 10.288ms p99= 11.706ms    283.2 Mpx/s(dst)  PIXELS-OK
+upscale switch direct        med=  8.122ms p95=  9.268ms p99=  9.356ms    292.9 Mpx/s(dst)  PIXELS-OK
+upscale switch temp          med=  8.095ms p95= 11.397ms p99= 11.906ms    293.9 Mpx/s(dst)  PIXELS-OK
+up2 replicate direct         med=  2.309ms p95=  3.272ms p99=  5.297ms   1030.3 Mpx/s(dst)  PIXELS-OK
+up2 replicate temp           med=  2.677ms p95=  3.131ms p99=  3.135ms    888.6 Mpx/s(dst)  PIXELS-OK
+-- 885x672 -> x3 upscale (src 885x672 dst 2655x2016) --
+hist storecopy+blit          med= 15.064ms p95= 19.219ms p99= 21.332ms    355.3 Mpx/s(dst)  PIXELS-OK
+generic scalar (P-A)         med= 25.818ms p95= 30.948ms p99= 32.315ms    207.3 Mpx/s(dst)  PIXELS-OK
+upscale fixed direct         med= 10.432ms p95= 12.432ms p99= 14.112ms    513.1 Mpx/s(dst)  PIXELS-OK
+upscale fixed temp-row       med= 10.513ms p95= 16.150ms p99= 17.038ms    509.1 Mpx/s(dst)  PIXELS-OK
+upscale switch direct        med=  9.959ms p95= 12.546ms p99= 14.755ms    537.5 Mpx/s(dst)  PIXELS-OK
+upscale switch temp          med= 10.042ms p95= 12.649ms p99= 13.717ms    533.0 Mpx/s(dst)  PIXELS-OK
+-- 2655x2016 -> /3 downscale (src 2655x2016 dst 885x672) --
+hist storecopy+blit          med= 10.741ms p95= 14.389ms p99= 16.613ms     55.4 Mpx/s(dst)  PIXELS-OK
+generic scalar (P-A)         med=  3.482ms p95=  4.137ms p99=  8.061ms    170.8 Mpx/s(dst)  PIXELS-OK
+downscale stepping           med=  2.362ms p95=  3.490ms p99=  4.974ms    251.8 Mpx/s(dst)  PIXELS-OK
+-- 1770x1344 -> /2 downscale (src 1770x1344 dst 885x672) --
+hist storecopy+blit          med=  5.685ms p95=  8.070ms p99=  8.433ms    104.6 Mpx/s(dst)  PIXELS-OK
+generic scalar (P-A)         med=  3.221ms p95=  5.043ms p99=  7.896ms    184.6 Mpx/s(dst)  PIXELS-OK
+downscale stepping           med=  2.286ms p95=  2.623ms p99=  2.709ms    260.2 Mpx/s(dst)  PIXELS-OK

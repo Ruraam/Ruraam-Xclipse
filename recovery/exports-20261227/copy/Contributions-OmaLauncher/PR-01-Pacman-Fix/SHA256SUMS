@@ -1,0 +1,13 @@
+a3a2a9dcffe4af8b367cfb80dca6db2cd1d4df3e55dc216fd9b29c4d65e1948b  ./INTEGRATION.md
+8db8cee397ff38e09d3782f49c3001508ad707f9ef08ae1230a5c13293e37e06  ./PR-DESCRIPTION.md
+510bdb0029d97ce7dea2ba311f4e09a5d375e862f00593b059aaa66504afd357  ./PR-TITLE.txt
+86345bbd80d6b6aad7ae2d890df50447ce8b140436cb7567698d34436f479f65  ./README.md
+1ad1f25fb901b384198277cf1aee1b6472c3ed1d0bf65a2431360f281af467e0  ./TEST-REPORT.md
+6ca374f55572506181c1a0939ae5b186c1d61772d754f3abd185133fbb5ea18d  ./evidence/sandbox-reproduction.txt
+6694ca79ec3f2f92d75bafbd9119e19a9ed7661e6fe22bf4bcba0c0d0f81e5ef  ./pacman-fix.patch
+991e3ae9edb0287429a7192430c68b91bc816cf6383f0bf6c8fbe9e1779c6de2  ./pr1-pacman-copy-fix.bundle
+2557ff081b98b63afe35b36c95454708bd984a230b008d61f4f2041e4ea848bc  ./sources/app/src/main/assets/widgets/examples/95-updates.owl
+2362c5640dacd89c00ea2b32d2df1876c0d49f01f514d0677cad9b6d068e1368  ./sources/app/src/main/kotlin/dev/omalauncher/linux/SystemUpdates.kt
+8e779feafafac8cca6ddf80032785d02afa7d06568bbb92a005af1d9ad53d7bd  ./sources/app/src/main/kotlin/dev/omalauncher/voice/ModelFiles.kt
+15afd5e90ee7a95a4b52bca39a20101ff28f6a7b2e67bb39508ca89684249d98  ./sources/app/src/main/kotlin/dev/omalauncher/wayland/Keymap.kt
+847bfc66f6d7c7fc4cd2a9597d4e4fa111cf5d0042c186fc24c4438f4c14fb0f  ./sources/app/src/test/kotlin/dev/omalauncher/linux/SystemUpdatesTest.kt

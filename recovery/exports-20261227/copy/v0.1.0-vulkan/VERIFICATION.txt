@@ -1,0 +1,52 @@
+Vérification de la copie de transport — Ruraam-Xclipse v0.1.0-vulkan
+Date : 2026-12-11 (UTC)
+Aucun test GPU, aucune installation, aucune publication.
+
+1. Intégrité de l'archive
+   $ zstd -t Ruraam-Xclipse-v0.1.0-vulkan-reconstruction.tar.zst
+   OK — 564 838 400 octets décompressés.
+   $ tar -I zstd -tf <archive>
+   4915 entrées, 0 entrée .git (le dépôt Git de la baseline est volontairement exclu).
+
+2. Extraction de contrôle (répertoire temporaire, supprimé ensuite)
+   4030 fichiers extraits dans v0.1.0-vulkan/.
+   $ sha256sum -c SHA256SUMS
+   4028/4028 fichiers OK, 0 échec.
+   $ sha256sum -c SHA256SUMS.sha256
+   SHA256SUMS: OK
+
+3. Vérification complète de la baseline extraite
+   $ ./scripts/verify-baseline.sh
+   RESULT: PASS
+   - manifeste SHA-256 : OK
+   - hashes épinglés APK / pilotes / correctif : OK
+   - strip du pilote non strippé == pilote strippé : identique
+   - asset assets/xclipse/libvulkan_radeon.so de l'APK == pilote strippé : identique
+   - signature APK v2 et certificat public : OK
+   - clone + git fsck des deux bundles reconstruits : OK
+   - arbre du tag RADV      ad21588d652d3c6a7962bc7b7097f7f5d6eda9fe : MATCH
+   - arbre du tag OmaLauncher 5fbd250902a5a4b1b486caafdd6928d7ee77a0e5 : MATCH
+   - absence de clés privées : OK
+
+4. APK du kit
+   SHA-256 : 240c16583ef2a263f91a4eb2b02436c7466af85559a1ab9c64ba67a52964abe8
+   Comparaison byte à byte avec l'APK de la baseline : identique.
+   Package dev.omalauncher.xclipseexp, versionName 1.19.0-xclipse-exp, versionCode 55.
+   Signature v2, certificat Android Debug SHA-256
+   bf8453e038ac524d45829065ceeb92b0b1c3afe428f8d9b28ee738cd657a02f2.
+
+5. Confidentialité
+   Recherche sur l'arborescence extraite :
+   - aucun *.jks, *.keystore, *.p12, *.pem, id_rsa*, id_ed25519*, local.properties,
+     keystore.properties ;
+   - aucun bloc "BEGIN ... PRIVATE KEY" ;
+   - aucun motif de token (ghp_, github_pat_, AIza, xox*) ;
+   - aucune adresse e-mail dans docs/ et verification/.
+   Seule adresse IP présente : 192.0.2.1 (TEST-NET-1, réservée, dans un test unitaire).
+
+6. Baseline d'origine
+   /root/Ruraam-Xclipse/baselines/v0.1.0-vulkan/ est commitée, taguée
+   ruraam-xclipse-v0.1.0-vulkan et passée en lecture seule (chmod -R a-w).
+   Commit 9cb55ed7f476e9b83606301a95ed1881aad9db15, fsck propre.
+   Le script de vérification y a été rejoué après le passage en lecture seule : PASS.
+   Voir REFERENCE-COMMIT.txt et verification-baseline.log.

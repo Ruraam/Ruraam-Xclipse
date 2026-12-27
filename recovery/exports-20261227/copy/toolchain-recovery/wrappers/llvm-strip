@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# This NDK ships x86-64 host tools, but this machine is aarch64; use the native tool.
+exec /usr/bin/llvm-strip "$@"

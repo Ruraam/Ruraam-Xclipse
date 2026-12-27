@@ -1,0 +1,23 @@
+# versions outils
+git version 2.56.1
+*** Zstandard CLI (64-bit) v1.6.0, by Yann Collet ***
+tar (GNU tar) 1.35
+sha256sum (GNU coreutils) 9.12
+# venv pip freeze (pins toolchain)
+cmake==4.5.1
+Mako==1.4.3
+MarkupSafe==3.0.4
+meson==1.12.1
+ninja==1.13.2
+packaging==26.4
+PyYAML==6.0.4
+# gcc/clang wrappers isoles
+gcc (GCC) 16.1.1 20260430
+Copyright (C) 2026 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+clang version 23.1.5
+Target: aarch64-unknown-linux-gnu
+Thread model: posix
+# binaires publics toolchain (empreintes)
+97a11e5677386ad43ea3f40f5b235bb7c61000cea4b18cbcef414de0fdd1a5ba  /root/Ruraam-Xclipse-dev/.tools/aapt2-9.5.3-linux_arm64/aapt2
+4bfdb4268ddcd6532f441e0ba8fa3a9c524cc632db4513d561c038b2881da82b  /root/Ruraam-Xclipse-dev/.tools/env.sh

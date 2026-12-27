@@ -1,0 +1,7 @@
+867903543cdf2e126e601f913ce9803e1bca05e2 HEAD
+867903543cdf2e126e601f913ce9803e1bca05e2 refs/heads/pr2-xclipse-gpu
+
+=== verify ===
+
+STDERR:
+error: need a repository to verify a bundle

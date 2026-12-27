@@ -1,0 +1,46 @@
+== setup sync fake root ==
+ alarm downloading...
+ aur downloading...
+sync exit: 0
+== S1 live transaction: token claim must fail, flock would succeed ==
+---------- 1 root root 0 Dec 14 23:55 /tmp/opencode/fake-pacman-root3/var/lib/pacman/db.lck
+flock tryLock during live txn: SUCCEEDED (libalpm ignores flock)
+O_EXCL token claim during live txn: FileExists -> cleanup aborts (safe)
+txn exit: 0
+ls: cannot access '/tmp/opencode/fake-pacman-root3/var/lib/pacman/db.lck': No such file or directory
+lmdb 0.9.35-1
+== S2 killed transaction: stale token blocks pacman, lifecycle recovery ==
+after SIGKILL: db.lck:
+---------- 1 root root 0 Dec 14 23:55 /tmp/opencode/fake-pacman-root3/var/lib/pacman/db.lck
+ALPM_DB_VERSION
+filesystem-2025.10.12-1
+glibc-2.43+r22+g8362e8ce10b2-2
+iana-etc-20260617-1
+libgcc-16.1.1+r12+g301eb08fa2c5-1
+libstdc++-16.1.1+r12+g301eb08fa2c5-1
+linux-api-headers-7.3-1
+lmdb-0.9.35-1
+ncurses-6.6-2
+readline-8.3.6-1
+tzdata-2026f-1
+:: Synchronizing package databases...
+error: failed to synchronize all databases (unable to lock database)
+pacman with stale token exit: 1 (expect nonzero)
+simulating releasePacman at lifecycle point (previous guest processes dead): unlink stale token
+cleanup token claimed
+dropped: readline-8.3.6-1
+token released close->unlink (libalpm order)
+Optional dependencies for bash
+    bash-completion: for tab completion
+installing gdbm...
+recovery install exit: 0 (expect 0)
+gdbm 1.26-2
+lmdb 0.9.35-1
+:: Processing package changes...
+installing expat...
+successive normal transaction exit: 0 (expect 0)
+ncurses: 3967 total files, 0 missing files
+readline: 60 total files, 0 missing files
+tzdata: 1887 total files, 0 missing files
+ls: cannot access '/tmp/opencode/fake-pacman-root3/var/lib/pacman/db.lck': No such file or directory
+== done ==
