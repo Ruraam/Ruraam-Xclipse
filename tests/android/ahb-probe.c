@@ -17,7 +17,7 @@ static void fill(uint8_t*p,size_t n){for(size_t i=0;i<n;i++)p[i]=(uint8_t)(0x31+
 static int check(const uint8_t*p,size_t n){for(size_t i=0;i<n;i++)if(p[i]!=(uint8_t)(0x31+i*37u+(i>>7)))return (int)i;return -1;}
 #define VK(label,call) do{VkResult z=(call);P("VK %s=%d",label,z);if(z!=VK_SUCCESS){rc=20;goto out;}}while(0)
 int main(void){
- int rc=0,fd=-1,ev=0;uint64_t t,alloc=0,props_t=0,import_t=0,bind_t=0,wait_t=0;
+ int rc=0,fd=-1;uint64_t t,alloc=0,props_t=0,import_t=0,bind_t=0,wait_t=0;
  const uint32_t W=1920,H=1080;const VkDeviceSize bytes=(VkDeviceSize)W*H*4;
  AHardwareBuffer *ahb=NULL;VkInstance in=VK_NULL_HANDLE;VkPhysicalDevice ph=VK_NULL_HANDLE;VkDevice d=VK_NULL_HANDLE;
  VkImage im=VK_NULL_HANDLE;VkDeviceMemory mem=VK_NULL_HANDLE;VkBuffer buf=VK_NULL_HANDLE;VkDeviceMemory bm=VK_NULL_HANDLE;
@@ -45,7 +45,7 @@ int main(void){
  VkAndroidHardwareBufferFormatPropertiesANDROID fmt={.sType=VK_STRUCTURE_TYPE_ANDROID_HARDWARE_BUFFER_FORMAT_PROPERTIES_ANDROID};
  VkAndroidHardwareBufferPropertiesANDROID hp={.sType=VK_STRUCTURE_TYPE_ANDROID_HARDWARE_BUFFER_PROPERTIES_ANDROID,.pNext=&fmt};
  t=ns();VK("vkGetAndroidHardwareBufferPropertiesANDROID",getp(d,ahb,&hp));props_t=ns()-t;
- P("AHB_VK_PROPERTIES elapsed_ns=%"PRIu64" allocationSize=%"PRIu64" memoryTypeBits=0x%x format=%d externalFormat=%"PRIu64" features=0x%"PRIx64,props_t,hp.allocationSize,hp.memoryTypeBits,fmt.format,fmt.externalFormat,fmt.formatFeatures);
+ P("AHB_VK_PROPERTIES elapsed_ns=%"PRIu64" allocationSize=%"PRIu64" memoryTypeBits=0x%x format=%d externalFormat=%"PRIu64" features=0x%x,props_t,hp.allocationSize,hp.memoryTypeBits,fmt.format,fmt.externalFormat,fmt.formatFeatures);
  int format_match=fmt.format==VK_FORMAT_B8G8R8A8_UNORM;P("FORMAT_CHECK requested=VK_FORMAT_B8G8R8A8_UNORM returned=%d compatible=%d",fmt.format,format_match);
  if(fmt.format==VK_FORMAT_UNDEFINED||fmt.externalFormat){P("STOP external_format_not_supported_by_probe");rc=17;goto out;}
  VkPhysicalDeviceExternalImageFormatInfo exq={.sType=VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_IMAGE_FORMAT_INFO,.handleType=VK_EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID};
