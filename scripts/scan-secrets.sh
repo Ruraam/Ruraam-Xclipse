@@ -30,7 +30,7 @@ fi
 
 # 3) Personal paths that must not leak into current authored files.
 # Motifs intentionally unchanged; only the current working tree is scanned.
-paths='/root/Ruraam-Xclipse|/root/\\.cache|/sdcard/Download/Ruraam|Ruraam-Xclipse-dev'
+paths='/root/Ruraam-Xclipse|/root/\.cache|/sdcard/Download/Ruraam|Ruraam-Xclipse-dev'
 if grep -rInE "$paths" --exclude-dir=.git --exclude='scan-secrets.sh' . >/dev/null 2>&1; then
     bad "personal absolute paths found in current tree:"
     grep -rInE "$paths" --exclude-dir=.git --exclude='scan-secrets.sh' . | head -n 20 || true
