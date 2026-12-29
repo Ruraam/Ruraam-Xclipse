@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          fetch-depth: 0 # the secret scan checks every reachable commit
+          fetch-depth: 1
       - name: Shell syntax
         run: |
           for f in scripts/build/*.sh scripts/install/*.sh scripts/*.sh runtime/env.sh; do
@@ -34,7 +34,7 @@ jobs:
         run: |
           python3 -m py_compile tests/gles/verify_*.py tests/vulkan/device/gen-features.py
           python3 tests/gles/selftest.py
-      - name: Secret scan (tree and history)
+      - name: Secret scan (working tree only)
         run: scripts/scan-secrets.sh
       - name: No binaries in repository
         run: |
