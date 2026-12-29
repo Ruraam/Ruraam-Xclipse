@@ -12,58 +12,15 @@
 #include <string.h>
 #include <sys/ioctl.h>
 #include <unistd.h>
+#include <vulkan/vulkan.h>
+#include "xclipseprobe_props.h"
 
-typedef int32_t VkResult;
-typedef void* VkPhysicalDevice;
-typedef void* VkInstance;
-
-typedef struct VkApplicationInfoX {
-    uint32_t sType;
-    const void* pNext;
-    const char* pApplicationName;
-    uint32_t applicationVersion;
-    const char* pEngineName;
-    uint32_t engineVersion;
-    uint32_t apiVersion;
-} VkApplicationInfoX;
-
-typedef struct VkInstanceCreateInfoX {
-    uint32_t sType;
-    const void* pNext;
-    uint32_t flags;
-    const VkApplicationInfoX* pApplicationInfo;
-    uint32_t enabledLayerCount;
-    const char* const* ppEnabledLayerNames;
-    uint32_t enabledExtensionCount;
-    const char* const* ppEnabledExtensionNames;
-} VkInstanceCreateInfoX;
-
-typedef struct VkPhysicalDevicePropertiesX {
-    uint32_t apiVersion;
-    uint32_t driverVersion;
-    uint32_t vendorID;
-    uint32_t deviceID;
-    uint32_t deviceType;
-    char deviceName[256];
-    uint8_t pipelineCacheUUID[16];
-} VkPhysicalDevicePropertiesX;
-
-typedef VkResult (*PFN_createInstance)(const VkInstanceCreateInfoX*, const void*, VkInstance*);
-typedef VkResult (*PFN_enumerateDevices)(VkInstance, uint32_t*, VkPhysicalDevice*);
-typedef void (*PFN_getProperties)(VkPhysicalDevice, VkPhysicalDevicePropertiesX*);
-typedef void (*PFN_destroyInstance)(VkInstance, const void*);
-typedef VkResult (*PFN_enumerateVersion)(uint32_t*);
-
-_Static_assert(sizeof(VkPhysicalDevicePropertiesX) == 292, "VkPhysicalDeviceProperties size");
-_Static_assert(offsetof(VkPhysicalDevicePropertiesX, vendorID) == 8, "vendorID offset");
-_Static_assert(offsetof(VkPhysicalDevicePropertiesX, deviceID) == 12, "deviceID offset");
-_Static_assert(offsetof(VkPhysicalDevicePropertiesX, deviceType) == 16, "deviceType offset");
-_Static_assert(offsetof(VkPhysicalDevicePropertiesX, deviceName) == 20, "deviceName offset");
-_Static_assert(offsetof(VkPhysicalDevicePropertiesX, pipelineCacheUUID) == 276, "pipelineCacheUUID offset");
-_Static_assert(sizeof(VkApplicationInfoX) == 48, "VkApplicationInfo size");
-_Static_assert(offsetof(VkApplicationInfoX, apiVersion) == 44, "apiVersion offset");
-_Static_assert(sizeof(VkInstanceCreateInfoX) == 64, "VkInstanceCreateInfo size");
-_Static_assert(offsetof(VkInstanceCreateInfoX, pApplicationInfo) == 24, "pApplicationInfo offset");
+typedef PFN_vkCreateInstance PFN_createInstance;
+typedef PFN_vkEnumeratePhysicalDevices PFN_enumerateDevices;
+typedef PFN_vkGetPhysicalDeviceProperties PFN_getProperties;
+typedef PFN_vkDestroyInstance PFN_destroyInstance;
+typedef PFN_vkEnumerateInstanceVersion PFN_enumerateVersion;
+_Static_assert(sizeof(VkPhysicalDeviceProperties) > 292, "full Vulkan VkPhysicalDeviceProperties required");
 _Static_assert(offsetof(struct drm_amdgpu_info_device, device_id) == 0, "device_id offset");
 _Static_assert(offsetof(struct drm_amdgpu_info_device, chip_rev) == 4, "chip_rev offset");
 _Static_assert(offsetof(struct drm_amdgpu_info_device, family) == 16, "family offset");
@@ -296,17 +253,17 @@ JNIEXPORT jstring JNICALL Java_dev_omalauncher_linux_XclipseVulkanProbe_probe(JN
         apiVersion = 1u << 22;
     }
     appendf(out, "instance-api=%u.%u.%u\n", apiVersion >> 22, (apiVersion >> 12) & 0x3ffu, apiVersion & 0xfffu);
-    VkApplicationInfoX app;
+    VkApplicationInfo app;
     memset(&app, 0, sizeof(app));
-    app.sType = 1;
+    app.sType = VK_STRUCTURE_TYPE_APPLICATION_INFO;
     app.pApplicationName = "OmalauncherDiag";
     app.applicationVersion = 1;
     app.pEngineName = "OmalauncherDiag";
     app.engineVersion = 1;
     app.apiVersion = apiVersion;
-    VkInstanceCreateInfoX createInfo;
+    VkInstanceCreateInfo createInfo;
     memset(&createInfo, 0, sizeof(createInfo));
-    createInfo.sType = 1;
+    createInfo.sType = VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO;
     createInfo.pApplicationInfo = &app;
     VkInstance instance = NULL;
     VkResult result = createInstance(&createInfo, NULL, &instance);
@@ -356,14 +313,14 @@ JNIEXPORT jstring JNICALL Java_dev_omalauncher_linux_XclipseVulkanProbe_probe(JN
                 vulkan_stage |= STAGE_ENUMERATE_OK;
                 uint32_t limit = filled < capacity ? filled : capacity;
                 for (uint32_t i = 0; i < limit; i++) {
-                    VkPhysicalDevicePropertiesX* props = (VkPhysicalDevicePropertiesX*)calloc(1, sizeof(VkPhysicalDevicePropertiesX));
+                    VkPhysicalDeviceProperties* props = xclipseprobe_alloc_properties();
                     if (props == NULL) {
                         appendf(out, "error calloc props index=%u\n", i);
                         continue;
                     }
                     getProperties(devices[i], props);
                     vulkan_stage |= STAGE_PROPS_READ;
-                    props->deviceName[255] = '\0';
+                    props->deviceName[VK_MAX_PHYSICAL_DEVICE_NAME_SIZE - 1] = '\0';
                     char safeName[256];
                     if (sanitize(safeName, sizeof(safeName), props->deviceName)) {
                         vulkan_stage |= STAGE_SANITIZED;

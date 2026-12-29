@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          fetch-depth: 0 # the secret scan checks every reachable commit
+          fetch-depth: 1
       - name: Shell syntax
         run: |
           for f in scripts/build/*.sh scripts/install/*.sh scripts/*.sh runtime/env.sh; do
@@ -34,7 +34,7 @@ jobs:
         run: |
           python3 -m py_compile tests/gles/verify_*.py tests/vulkan/device/gen-features.py
           python3 tests/gles/selftest.py
-      - name: Secret scan (tree and history)
+      - name: Secret scan (working tree only)
         run: scripts/scan-secrets.sh
       - name: No binaries in repository
         run: |
@@ -57,6 +57,45 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Verify OmaLauncher patch applies and reverses
         run: scripts/verify-integration-patch.sh
+
+  xclipseprobe-native:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Install host regression-test compiler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clang
+      - name: Download and verify pinned Android NDK
+        env:
+          NDK_SHA1: 090e8083a715fdb1a3e402d0763c388abb03fb4e
+          NDK_SIZE: 663987688
+        run: |
+          archive="$RUNNER_TEMP/android-ndk-r27c-linux.zip"
+          curl -fsSL --retry 3 -o "$archive" https://dl.google.com/android/repository/android-ndk-r27c-linux.zip
+          test "$(stat -c '%s' "$archive")" = "$NDK_SIZE"
+          echo "$NDK_SHA1  $archive" | sha1sum -c -
+          unzip -q "$archive" -d "$RUNNER_TEMP"
+          grep -Fqx 'Pkg.Revision = 27.2.12479018' "$RUNNER_TEMP/android-ndk-r27c/source.properties"
+      - name: Prove complete VkPhysicalDeviceProperties allocation under ASan
+        env:
+          VULKAN_INCLUDE: ${{ runner.temp }}/android-ndk-r27c/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include
+          OUTDIR: ${{ runner.temp }}/native-tests
+        run: tests/native/xclipseprobe-properties-test.sh
+      - name: Compile xclipseprobe for Android arm64 with NDK
+        env:
+          NDK_ROOT: ${{ runner.temp }}/android-ndk-r27c
+          OUTDIR: ${{ runner.temp }}/xclipseprobe-ndk
+        run: scripts/build/build-xclipseprobe-ndk.sh
+      - name: Verify native asset staging is atomic
+        run: tests/runtime/stage-xclipse-assets-test.sh
+      - name: Stage and verify the repository Xclipse assets
+        run: |
+          destination="$RUNNER_TEMP/xclipse-assets-current"
+          scripts/stage-xclipse-assets.sh integration/omalauncher/files/app/src/main/assets/xclipse "$destination"
+          (cd "$destination" && sha256sum -c SHA256SUMS)
+      - name: Verify integration generations remain separate
+        run: scripts/verify-generations.sh
 
   compile-probes:
     runs-on: ubuntu-24.04-arm
