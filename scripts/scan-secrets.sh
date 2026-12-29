@@ -15,7 +15,7 @@ fail=0
 bad() { echo "FAIL: $*"; fail=1; }
 
 # 1) Secret-shaped file names (anywhere in the current tree)
-hits=$(find . -path ./.git -prune -o -type f \(
+hits=$(find . -path ./.git -prune -o -type f \( \
     -name '*.keystore' -o -name '*.jks' -o -name '*.p12' \
     -o -name 'keystore.properties' -o -name 'id_rsa*' -o -name 'id_ed25519*' \
     -o -name 'auth.json' -o -name 'local.properties' \) -print)
