@@ -28,7 +28,7 @@ une limite assumée et documentée ; aucun secret n'est concerné.
 Le run #32 sur `0946108faf604e540228ee39da808637062b0df2`
 a échoué uniquement à l'étape `Secret scan (tree and history)`.
 Le journal identifie un ancien message de commit contenant
-`Ruraam-Xclipse-dev` et des blobs des commits
+un ancien nom de répertoire local et des blobs des commits
 `6bc47ef6aa97346acdee0a13085b1cfbd74155b4` et
 `856e1e60d29d210c74fd5ee94c92b32fd6bb6acd` contenant les chemins
 locaux désormais corrigés dans l'arbre courant. Les signalements
