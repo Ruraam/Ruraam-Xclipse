@@ -191,3 +191,41 @@ extraction in `scripts/verify-patches.sh`), apply/reverse of the OmaLauncher
 integration patch, and a probes compile job. It does **not** compile the
 Android app or run Gradle, and GPU execution is **not** part of CI — both
 need separate environments (see `docs/VALIDATION.md`).
+
+
+## P0 native probe reconstruction (vc66 / experimental v0.3)
+
+The Android JNI probe is compiled from
+`integration/omalauncher/files/app/src/main/cpp/xclipseprobe.c`.
+The Vulkan output allocation uses the complete NDK
+`VkPhysicalDeviceProperties` ABI type; no hand-truncated substitute is
+permitted. The shared allocation helper is regression-tested by an
+AddressSanitizer host test that writes the entire structure.
+
+Pinned build inputs:
+- Android NDK r27c, revision `27.2.12479018`; official Linux archive size
+  `663987688` bytes and SHA-1
+  `090e8083a715fdb1a3e402d0763c388abb03fb4e`.
+- DRM UAPI headers from Linux v6.12, peeled commit
+  `adc218676eef25575469234709c2d87185ca223a`; exact SHA-256 values
+  are recorded in `integration/omalauncher/files/app/src/main/cpp/include/drm/SHA256SUMS`.
+
+From a clean checkout on an x86_64 Linux host:
+
+```sh
+curl -fsSL -o android-ndk-r27c-linux.zip https://dl.google.com/android/repository/android-ndk-r27c-linux.zip
+echo "090e8083a715fdb1a3e402d0763c388abb03fb4e  android-ndk-r27c-linux.zip" | sha1sum -c -
+test "$(stat -c '%s' android-ndk-r27c-linux.zip)" = 663987688
+unzip -q android-ndk-r27c-linux.zip
+export NDK_ROOT="$PWD/android-ndk-r27c"
+tests/native/xclipseprobe-properties-test.sh
+scripts/build/build-xclipseprobe-ndk.sh
+scripts/verify-generations.sh
+tests/runtime/stage-xclipse-assets-test.sh
+```
+
+The build script verifies the exact NDK revision, compiles for
+`aarch64-linux-android29`, checks ELF machine and all four JNI exports,
+and writes a local SHA-256 for the shared object. CI runs the same sequence.
+The NDK archive is verified against Google's published SHA-1 and byte size;
+DRM headers are verified by SHA-256.

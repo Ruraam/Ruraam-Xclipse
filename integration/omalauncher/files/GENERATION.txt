@@ -1,0 +1,6 @@
+generation=experimental-v0.3
+source_snapshot=vc66:780ba030;vc67-vc68:95b094f5
+scope=experimental-only
+not_for=OmaLauncher-PR-525
+tests=app/src/test/kotlin/dev/omalauncher/linux/GpuTest.kt;ShellTest.kt
+native_probe=app/src/main/cpp/xclipseprobe.c

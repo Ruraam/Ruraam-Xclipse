@@ -32,7 +32,7 @@ diff --git a/src/vulkan/wsi/wsi_common_drm.c b/src/vulkan/wsi/wsi_common_drm.c
 index 1111111..2222222 100644
 --- a/src/vulkan/wsi/wsi_common_drm.c
 +++ b/src/vulkan/wsi/wsi_common_drm.c
-@@ -376,6 +376,14 @@ wsi_drm_init_swapchain_implicit_sync(struct wsi_swapchain *chain)
+@@ -376,6 +376,13 @@ wsi_drm_init_swapchain_implicit_sync(struct wsi_swapchain *chain)
     if (chain->image_info.explicit_sync)
        return VK_SUCCESS;
  
