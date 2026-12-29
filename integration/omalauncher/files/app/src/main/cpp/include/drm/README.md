@@ -1,7 +1,7 @@
 # Pinned Linux DRM UAPI headers
 
 Vendored only to compile the Xclipse diagnostic probe against Android NDK.
-Source: torvalds/linux, signed upstream tag v6.12, peeled commit
+Source: torvalds/linux, upstream tag v6.12, peeled commit
 adc218676eef25575469234709c2d87185ca223a.
 
 Unmodified copies of include/uapi/drm/amdgpu_drm.h, drm.h and drm_mode.h.
