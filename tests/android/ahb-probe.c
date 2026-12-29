@@ -46,8 +46,8 @@ int main(void){
  VkAndroidHardwareBufferPropertiesANDROID hp={.sType=VK_STRUCTURE_TYPE_ANDROID_HARDWARE_BUFFER_PROPERTIES_ANDROID,.pNext=&fmt};
  t=ns();VK("vkGetAndroidHardwareBufferPropertiesANDROID",getp(d,ahb,&hp));props_t=ns()-t;
  P("AHB_VK_PROPERTIES elapsed_ns=%"PRIu64" allocationSize=%"PRIu64" memoryTypeBits=0x%x format=%d externalFormat=%"PRIu64" features=0x%x",props_t,hp.allocationSize,hp.memoryTypeBits,fmt.format,fmt.externalFormat,fmt.formatFeatures);
- int format_match=fmt.format==VK_FORMAT_B8G8R8A8_UNORM;P("FORMAT_CHECK requested=VK_FORMAT_B8G8R8A8_UNORM returned=%d compatible=%d",fmt.format,format_match);
- if(fmt.format==VK_FORMAT_UNDEFINED||fmt.externalFormat){P("STOP external_format_not_supported_by_probe");rc=17;goto out;}
+ int format_match=fmt.format==VK_FORMAT_B8G8R8A8_UNORM;P("FORMAT_CHECK requested=VK_FORMAT_B8G8R8A8_UNORM returned=%d compatible=%d policy=use_returned_concrete_format",fmt.format,format_match);
+ if(fmt.format==VK_FORMAT_UNDEFINED){P("STOP no_concrete_VkFormat externalFormat=%"PRIu64,fmt.externalFormat);rc=17;goto out;}if(fmt.externalFormat)P("FORMAT_NOTE concrete_VkFormat=%d externalFormat=%"PRIu64" continuing_with_returned_format",fmt.format,fmt.externalFormat);
  VkPhysicalDeviceExternalImageFormatInfo exq={.sType=VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_IMAGE_FORMAT_INFO,.handleType=VK_EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID};
  VkPhysicalDeviceImageFormatInfo2 iq={.sType=VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_FORMAT_INFO_2,.pNext=&exq,.format=fmt.format,.type=VK_IMAGE_TYPE_2D,.tiling=VK_IMAGE_TILING_OPTIMAL,.usage=VK_IMAGE_USAGE_TRANSFER_SRC_BIT|VK_IMAGE_USAGE_TRANSFER_DST_BIT};
  VkExternalImageFormatProperties exo={.sType=VK_STRUCTURE_TYPE_EXTERNAL_IMAGE_FORMAT_PROPERTIES};VkImageFormatProperties2 iqo={.sType=VK_STRUCTURE_TYPE_IMAGE_FORMAT_PROPERTIES_2,.pNext=&exo};VkResult qr=vkGetPhysicalDeviceImageFormatProperties2(ph,&iq,&iqo);P("VK vkGetPhysicalDeviceImageFormatProperties2=%d external_features=0x%x",qr,exo.externalMemoryProperties.externalMemoryFeatures);if(qr){rc=18;goto out;}
@@ -74,7 +74,7 @@ int main(void){
  void *readback=NULL;t=ns();lr=AHardwareBuffer_lock(ahb,AHARDWAREBUFFER_USAGE_CPU_READ_OFTEN,-1,NULL,&readback);P("CPU_LOCK_READ=%d elapsed_ns=%"PRIu64,lr,ns()-t);if(lr||!readback){rc=27;goto out;}uint8_t *px=readback;int ok=px[0]==106&&px[1]==43&&px[2]==124&&px[3]==255;P("GPU_WRITE_CPU_READ verified=%d pixel0=%02x,%02x,%02x,%02x",ok,px[0],px[1],px[2],px[3]);AHardwareBuffer_unlock(ahb,NULL);if(!ok){rc=28;goto out;}
  P("CACHE cpu_lock_unlock_gpu_copy_gpu_clear_cpu_lock=PASS AHB_explicit_flush_invalidate=not_exposed_by_NDK_lock staging_host_coherent=%d",!!(bf&VK_MEMORY_PROPERTY_HOST_COHERENT_BIT));
  P("TIMING alloc_ns=%"PRIu64" properties_ns=%"PRIu64" import_ns=%"PRIu64" bind_ns=%"PRIu64" sync_wait_ns=%"PRIu64,alloc,props_t,import_t,bind_t,wait_t);
- P("AHB_PROBE_RESULT=PASS B8G8R8A8_match=%d",format_match);
+ P("AHB_PROBE_RESULT=PASS returned_VkFormat=%d B8G8R8A8_match=%d",fmt.format,format_match);
 out:
  if(fd>=0)close(fd);if(mapped&&d&&bm)vkUnmapMemory(d,bm);if(d){if(acquire)vkDestroySemaphore(d,acquire,NULL);if(sem)vkDestroySemaphore(d,sem,NULL);if(cb&&cp)vkFreeCommandBuffers(d,cp,1,&cb);if(cp)vkDestroyCommandPool(d,cp,NULL);if(buf)vkDestroyBuffer(d,buf,NULL);if(bm)vkFreeMemory(d,bm,NULL);if(im)vkDestroyImage(d,im,NULL);if(mem)vkFreeMemory(d,mem,NULL);vkDestroyDevice(d,NULL);}if(in)vkDestroyInstance(in,NULL);if(ahb)AHardwareBuffer_release(ahb);P("EXIT status=%d",rc);return rc;
 }
