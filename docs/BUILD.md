@@ -222,6 +222,8 @@ tests/native/xclipseprobe-properties-test.sh
 scripts/build/build-xclipseprobe-ndk.sh
 scripts/verify-generations.sh
 tests/runtime/stage-xclipse-assets-test.sh
+scripts/stage-xclipse-assets.sh integration/omalauncher/files/app/src/main/assets/xclipse "$PWD/work/xclipse-assets-current"
+(cd work/xclipse-assets-current && sha256sum -c SHA256SUMS)
 ```
 
 The build script verifies the exact NDK revision, compiles for

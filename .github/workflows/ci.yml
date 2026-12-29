@@ -89,6 +89,11 @@ jobs:
         run: scripts/build/build-xclipseprobe-ndk.sh
       - name: Verify native asset staging is atomic
         run: tests/runtime/stage-xclipse-assets-test.sh
+      - name: Stage and verify the repository Xclipse assets
+        run: |
+          destination="$RUNNER_TEMP/xclipse-assets-current"
+          scripts/stage-xclipse-assets.sh integration/omalauncher/files/app/src/main/assets/xclipse "$destination"
+          (cd "$destination" && sha256sum -c SHA256SUMS)
       - name: Verify integration generations remain separate
         run: scripts/verify-generations.sh
 
