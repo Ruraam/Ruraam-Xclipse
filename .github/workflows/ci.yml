@@ -87,6 +87,18 @@ jobs:
           NDK_ROOT: ${{ runner.temp }}/android-ndk-r27c
           OUTDIR: ${{ runner.temp }}/xclipseprobe-ndk
         run: scripts/build/build-xclipseprobe-ndk.sh
+      - name: Compile disposable AHardwareBuffer probe for Android arm64
+        env:
+          NDK_ROOT: ${{ runner.temp }}/android-ndk-r27c
+          OUTDIR: ${{ runner.temp }}/ahb-probe-ndk
+        run: scripts/build/build-ahb-probe-ndk.sh
+      - name: Upload disposable AHardwareBuffer probe and SHA-256
+        uses: actions/upload-artifact@v4
+        with:
+          name: ahb-probe-arm64-ndk-r27c
+          path: ${{ runner.temp }}/ahb-probe-ndk/
+          if-no-files-found: error
+          retention-days: 7
       - name: Verify native asset staging is atomic
         run: tests/runtime/stage-xclipse-assets-test.sh
       - name: Stage and verify the repository Xclipse assets
