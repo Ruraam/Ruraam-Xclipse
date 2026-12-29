@@ -1,3 +1,4 @@
+#define VK_USE_PLATFORM_ANDROID_KHR
 #include <android/hardware_buffer.h>
 #include <vulkan/vulkan.h>
 #include <inttypes.h>
