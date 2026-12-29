@@ -45,7 +45,7 @@ int main(void){
  VkAndroidHardwareBufferFormatPropertiesANDROID fmt={.sType=VK_STRUCTURE_TYPE_ANDROID_HARDWARE_BUFFER_FORMAT_PROPERTIES_ANDROID};
  VkAndroidHardwareBufferPropertiesANDROID hp={.sType=VK_STRUCTURE_TYPE_ANDROID_HARDWARE_BUFFER_PROPERTIES_ANDROID,.pNext=&fmt};
  t=ns();VK("vkGetAndroidHardwareBufferPropertiesANDROID",getp(d,ahb,&hp));props_t=ns()-t;
- P("AHB_VK_PROPERTIES elapsed_ns=%"PRIu64" allocationSize=%"PRIu64" memoryTypeBits=0x%x format=%d externalFormat=%"PRIu64" features=0x%x,props_t,hp.allocationSize,hp.memoryTypeBits,fmt.format,fmt.externalFormat,fmt.formatFeatures);
+ P("AHB_VK_PROPERTIES elapsed_ns=%"PRIu64" allocationSize=%"PRIu64" memoryTypeBits=0x%x format=%d externalFormat=%"PRIu64" features=0x%x",props_t,hp.allocationSize,hp.memoryTypeBits,fmt.format,fmt.externalFormat,fmt.formatFeatures);
  int format_match=fmt.format==VK_FORMAT_B8G8R8A8_UNORM;P("FORMAT_CHECK requested=VK_FORMAT_B8G8R8A8_UNORM returned=%d compatible=%d",fmt.format,format_match);
  if(fmt.format==VK_FORMAT_UNDEFINED||fmt.externalFormat){P("STOP external_format_not_supported_by_probe");rc=17;goto out;}
  VkPhysicalDeviceExternalImageFormatInfo exq={.sType=VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_IMAGE_FORMAT_INFO,.handleType=VK_EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID};
