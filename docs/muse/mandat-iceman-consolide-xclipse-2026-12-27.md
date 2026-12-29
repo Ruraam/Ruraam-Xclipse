@@ -7,7 +7,7 @@ commit `b2605aa` et
 `mandat-iceman-launcher-installe-xclipse-2026-12-27.md` commit
 `e87552d`). Contexte : audit Muse (`a466895`), récupération des
 exports sdcard terminée (`c4c2282`), et **Rom vient de retrouver
-`/root/Ruraam-Xclipse-dev` dans l'environnement invité de
+`arbre de travail Xclipse expérimental` dans l'environnement invité de
 l'OmaLauncher encore installé**, avec
 `validation-vc66-20261214` (22 éléments), les validations phase
 du 13 décembre 2026, `.gitignore` et `AGENTS.md`. Apparemment tout
@@ -20,7 +20,7 @@ les recherches négatives précédentes.
 ### Lot 1 — Inventaire de l'arbre retrouvé (priorité absolue, lecture seule)
 
 Dans l'environnement invité de l'OmaLauncher installé,
-`/root/Ruraam-Xclipse-dev` :
+`arbre de travail Xclipse expérimental` :
 
 - Arborescence complète avec dates et tailles, répertoires de
   sources, scripts, validations, archives éventuelles.
@@ -63,7 +63,7 @@ uniquement, aucun binaire ni archive :
   `verify-baseline.sh` v0.1.0/v0.1.1/v0.2-zink,
   `build-zink-configfix.sh`, `build-zink-noglvnd.sh`, seuls les
   fichiers nommés, hash et chemin d'origine consignés ;
-- si le lot 1 confirme l'arbre `/root/Ruraam-Xclipse-dev`, y
+- si le lot 1 confirme l'arbre `arbre de travail Xclipse expérimental`, y
   ajouter les scripts et documents de build GLVND/vc66 retrouvés,
   dans un sous-dossier daté et sourcé, après le même scan ;
 - README de provenance dans `recovery/exports-20261227/` : ce qui

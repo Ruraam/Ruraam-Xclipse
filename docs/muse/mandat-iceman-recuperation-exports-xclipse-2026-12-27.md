@@ -3,7 +3,7 @@
 Suite à l'audit Muse (`a466895`), à l'inventaire local (`9e75e72`)
 et à ton rapport de recherche dans le PRoot (`71c17a4`) : l'arbre
 vc66 est introuvable dans le PRoot, mais Rom a retrouvé le dossier
-`/sdcard/Download/Ruraam-Xclipse` (18 dossiers, 2 fichiers, ~9 Go).
+`répertoire Android des exports Xclipse` (18 dossiers, 2 fichiers, ~9 Go).
 GO de Rom le 2026-12-27 au soir : récupérer ce qui peut l'être.
 
 ## Contenu déjà relevé par Rom (captures)
@@ -60,7 +60,7 @@ GO de Rom le 2026-12-27 au soir : récupérer ce qui peut l'être.
 ## Garde-fous
 
 - Originaux intouchables : aucune suppression, aucun déplacement,
-  aucun renommage dans `/sdcard/Download/Ruraam-Xclipse`. Copies
+  aucun renommage dans `répertoire Android des exports Xclipse`. Copies
   uniquement, dans le répertoire neuf du PRoot.
 - Aucune installation d'APK, aucun build, aucune extraction des
   grosses archives dans ce lot (listes de contenu seulement).

@@ -4,7 +4,7 @@ OpenCode ne s'ouvrant pas dans l'environnement invité de
 l'OmaLauncher installé, Rom a extrait les pièces au terminal,
 guidé par Muse, entre 22 h 07 et 22 h 09 CET le 2026-12-27.
 Copies uniquement, arbre d'origine non modifié. Destination :
-`/sdcard/Download/Ruraam-Xclipse-recovery-20261227/`.
+`répertoire Android de récupération Xclipse (27-12-2026)`.
 
 ## Fichiers extraits
 

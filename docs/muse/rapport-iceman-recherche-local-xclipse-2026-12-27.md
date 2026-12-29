@@ -76,7 +76,7 @@ Trouvés (identiques par taille/date dans les clones) :
 
 - `/root/.config/opengh/repository-state.json.d/ruraam%2Fruraam-xclipse.json` → `{"ruraam/ruraam-xclipse":"commits"}` (trace de consultation, pas un arbre).
 - Docs Xclipse présents dans clones DebAI-Launcher : `docs/XCLIPSE-DEBIAN-PORT.md` (ex. `/root/DebAI-Launcher/docs/XCLIPSE-DEBIAN-PORT.md`, 9008 B), `docs/phase0/ROADMAP.md` (mentionnent Ruraam-Xclipse) ; `/root/debai-theme-default-android-time-20261215/ANALYSE-XCLIPSE-vs-DEBAI.md` (8510 B).
-- Les répertoires `/sdcard/Download/Ruraam-Xclipse/*` existent (noms v0.3.0-glvnd[-diag63/64/65|-fix66], wayland-trace67/opt68/opt69, baselines, toolchain-recovery, Contributions-OmaLauncher/PR-02-Xclipse-GPU etc.) mais leur contenu n'est pas lisible depuis le proot (exports Android) — conformément à ta consigne, non inspectés.
+- Les répertoires `répertoire Android des exports Xclipse/*` existent (noms v0.3.0-glvnd[-diag63/64/65|-fix66], wayland-trace67/opt68/opt69, baselines, toolchain-recovery, Contributions-OmaLauncher/PR-02-Xclipse-GPU etc.) mais leur contenu n'est pas lisible depuis le proot (exports Android) — conformément à ta consigne, non inspectés.
 
 ## Synthèse factuelle
 

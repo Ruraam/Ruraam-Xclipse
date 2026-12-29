@@ -1,4 +1,4 @@
-# Relevés — arbre Ruraam-Xclipse-dev retrouvé — 2026-12-27
+# Relevés — arbre arbre de travail Xclipse expérimental retrouvé — 2026-12-27
 
 Captures terminal relayées par Rom le 2026-12-27 entre 21 h 55 et
 22 h 05 CET, dans l'environnement invité de l'OmaLauncher encore
@@ -6,7 +6,7 @@ installé. Transcription des faits, sans modification de l'arbre.
 
 ## Découverte
 
-`/root/Ruraam-Xclipse-dev` existe dans l'environnement invité de
+`arbre de travail Xclipse expérimental` existe dans l'environnement invité de
 l'OmaLauncher installé. Rom : « Tout est dans ruraam-xclipse dev
 depuis le debut ». OpenCode ne s'ouvre pas dans cet environnement ;
 les relevés ont été faits au terminal, en lecture seule.

@@ -4,7 +4,7 @@ Transcription du rapport relayé par Rom le 2026-12-27 au soir,
 suite au mandat `mandat-iceman-recuperation-exports-xclipse-2026-12-27.md`
 (commit `7da955d`). Garde-fous respectés selon Iceman : lecture
 seule sur les originaux, aucune suppression/déplacement/renommage
-dans `/sdcard/Download/Ruraam-Xclipse`, aucune installation d'APK,
+dans `répertoire Android des exports Xclipse`, aucune installation d'APK,
 aucun build, aucune extraction de grosse archive (listings TOC
 uniquement), aucun push GitHub, rootfs APKarchy et sessions non
 touchés. Accès via le dossier exposé par le launcher
@@ -32,7 +32,7 @@ Archives listées sans extraction : toolchain-recovery.tar.zst
 `86790354`) ; reconstructions baselines v0.1.1 (3 732 entrées) et
 v0.2-zink (18 955 entrées) ; reconstruction v0.1.0 (4 915) ;
 backup-pre-v011 : workspace sources/rapports (9 051 entrées,
-`Ruraam-Xclipse-dev/`), toolchain ARM64 (55 239), config
+`arbre de travail Xclipse expérimental/`), toolchain ARM64 (55 239), config
 OmaLauncher (101), bundle Git v0.1.1 (refs
 `consolidation/v0.1.1-vulkan` `f0156cc9`,
 `exp/xclipse-native-shm` `02a9d945`, tag

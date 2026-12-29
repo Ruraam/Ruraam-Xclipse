@@ -2,7 +2,7 @@
 
 Suite à l'audit du dépôt public (`a466895`), à la récupération
 des exports (`c4c2282`), à la découverte de l'arbre
-`/root/Ruraam-Xclipse-dev` (`5013bac`), à l'extraction vérifiée
+`arbre de travail Xclipse expérimental` (`5013bac`), à l'extraction vérifiée
 des sources (`4b2f3a7`) et à la sauvegarde GitHub
 (`recovery/exports-20261227` à `7a1b9df`, rapport `f37fbe3`).
 Périmètre lu pour cette révision : rapport de validation
