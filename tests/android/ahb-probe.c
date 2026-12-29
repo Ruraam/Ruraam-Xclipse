@@ -97,9 +97,24 @@ int main(void){
 
  VkExternalMemoryImageCreateInfo em={.sType=VK_STRUCTURE_TYPE_EXTERNAL_MEMORY_IMAGE_CREATE_INFO,.handleTypes=VK_EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID|(dmabuf_exportable?VK_EXTERNAL_MEMORY_HANDLE_TYPE_DMA_BUF_BIT_EXT:0)};
  VkImageCreateInfo ici={.sType=VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO,.pNext=&em,.imageType=VK_IMAGE_TYPE_2D,.format=fmt.format,.extent={W,H,1},.mipLevels=1,.arrayLayers=1,.samples=VK_SAMPLE_COUNT_1_BIT,.tiling=VK_IMAGE_TILING_OPTIMAL,.usage=VK_IMAGE_USAGE_TRANSFER_SRC_BIT|VK_IMAGE_USAGE_TRANSFER_DST_BIT,.sharingMode=VK_SHARING_MODE_EXCLUSIVE,.initialLayout=VK_IMAGE_LAYOUT_UNDEFINED};
- VK("vkCreateImage",vkCreateImage(d,&ici,NULL,&im));VkMemoryRequirements mr;vkGetImageMemoryRequirements(d,im,&mr);uint32_t mt=UINT32_MAX;for(uint32_t i=0;i<32;i++)if((hp.memoryTypeBits&(1u<<i))&&(mr.memoryTypeBits&(1u<<i))){mt=i;break;}if(mt==UINT32_MAX){P("STOP no_common_memory_type image=0x%x ahb=0x%x",mr.memoryTypeBits,hp.memoryTypeBits);rc=19;goto out;}
+ VkResult image_create_result=vkCreateImage(d,&ici,NULL,&im);
+ if(image_create_result!=VK_SUCCESS&&dmabuf_exportable){
+  P("AHB_DMABUF_EXPORT=UNKNOWN reason=dual_handle_image_create_failed vkResult=%d",image_create_result);
+  dmabuf_exportable=0;em.handleTypes=VK_EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID;
+  VK("vkCreateImage_AHB_only_fallback",vkCreateImage(d,&ici,NULL,&im));
+ }else if(image_create_result!=VK_SUCCESS){P("VK vkCreateImage=%d",image_create_result);rc=20;goto out;}
+ else P("VK vkCreateImage=%d",image_create_result);
+ VkMemoryRequirements mr;vkGetImageMemoryRequirements(d,im,&mr);uint32_t mt=UINT32_MAX;for(uint32_t i=0;i<32;i++)if((hp.memoryTypeBits&(1u<<i))&&(mr.memoryTypeBits&(1u<<i))){mt=i;break;}if(mt==UINT32_MAX){P("STOP no_common_memory_type image=0x%x ahb=0x%x",mr.memoryTypeBits,hp.memoryTypeBits);rc=19;goto out;}
  VkExportMemoryAllocateInfo export_info={.sType=VK_STRUCTURE_TYPE_EXPORT_MEMORY_ALLOCATE_INFO,.handleTypes=VK_EXTERNAL_MEMORY_HANDLE_TYPE_DMA_BUF_BIT_EXT};VkMemoryDedicatedAllocateInfo dai={.sType=VK_STRUCTURE_TYPE_MEMORY_DEDICATED_ALLOCATE_INFO,.image=im,.pNext=dmabuf_exportable?&export_info:NULL};VkImportAndroidHardwareBufferInfoANDROID imp={.sType=VK_STRUCTURE_TYPE_IMPORT_ANDROID_HARDWARE_BUFFER_INFO_ANDROID,.pNext=&dai,.buffer=ahb};
- VkMemoryAllocateInfo mai={.sType=VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO,.pNext=&imp,.allocationSize=hp.allocationSize,.memoryTypeIndex=mt};t=ns();VK("vkAllocateMemory_import_AHB",vkAllocateMemory(d,&mai,NULL,&mem));import_t=ns()-t;t=ns();VK("vkBindImageMemory",vkBindImageMemory(d,im,mem,0));bind_t=ns()-t;P("IMPORT_BIND format=%d memory_type=%u import_ns=%"PRIu64" bind_ns=%"PRIu64,fmt.format,mt,import_t,bind_t);
+ VkMemoryAllocateInfo mai={.sType=VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO,.pNext=&imp,.allocationSize=hp.allocationSize,.memoryTypeIndex=mt};t=ns();
+ VkResult ahb_alloc_result=vkAllocateMemory(d,&mai,NULL,&mem);
+ if(ahb_alloc_result!=VK_SUCCESS&&dmabuf_exportable){
+  P("AHB_DMABUF_EXPORT=UNKNOWN reason=AHB_import_dma_buf_export_allocation_failed vkResult=%d",ahb_alloc_result);
+  dmabuf_exportable=0;dai.pNext=NULL;
+  VK("vkAllocateMemory_import_AHB_fallback",vkAllocateMemory(d,&mai,NULL,&mem));
+ }else if(ahb_alloc_result!=VK_SUCCESS){P("VK vkAllocateMemory_import_AHB=%d",ahb_alloc_result);rc=20;goto out;}
+ else P("VK vkAllocateMemory_import_AHB=%d",ahb_alloc_result);
+ import_t=ns()-t;t=ns();VK("vkBindImageMemory",vkBindImageMemory(d,im,mem,0));bind_t=ns()-t;P("IMPORT_BIND format=%d memory_type=%u import_ns=%"PRIu64" bind_ns=%"PRIu64,fmt.format,mt,import_t,bind_t);
  int dmabuf_result=0;
  if(!dmabuf_exportable){
   P("AHB_DMABUF_EXPORT=UNKNOWN reason=DMA_BUF_not_advertised_exportable");
