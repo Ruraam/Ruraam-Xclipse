@@ -218,6 +218,8 @@ echo "090e8083a715fdb1a3e402d0763c388abb03fb4e  android-ndk-r27c-linux.zip" | sh
 test "$(stat -c '%s' android-ndk-r27c-linux.zip)" = 663987688
 unzip -q android-ndk-r27c-linux.zip
 export NDK_ROOT="$PWD/android-ndk-r27c"
+sudo apt-get update && sudo apt-get install -y clang
+export VULKAN_INCLUDE="$NDK_ROOT/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include"
 tests/native/xclipseprobe-properties-test.sh
 scripts/build/build-xclipseprobe-ndk.sh
 scripts/verify-generations.sh
