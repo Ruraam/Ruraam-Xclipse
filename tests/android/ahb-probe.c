@@ -95,7 +95,7 @@ int main(void){
   P("DMABUF_IMAGE_QUERY result=%d features=0x%x compatible=0x%x exportable=%d",dr,dmp->externalMemoryFeatures,dmp->compatibleHandleTypes,dmabuf_exportable);
  }else P("DMABUF_IMAGE_QUERY=UNKNOWN missing_extension_or_function");
 
- VkExternalMemoryImageCreateInfo em={.sType=VK_STRUCTURE_TYPE_EXTERNAL_MEMORY_IMAGE_CREATE_INFO,.handleTypes=VK_EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID|(dmabuf_exportable?VK_EXTERNAL_MEMORY_HANDLE_TYPE_DMA_BUF_BIT_EXT:0)};
+ VkExternalMemoryImageCreateInfo em={.sType=VK_STRUCTURE_TYPE_EXTERNAL_MEMORY_IMAGE_CREATE_INFO,.handleTypes=VK_EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID};
  VkImageCreateInfo ici={.sType=VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO,.pNext=&em,.imageType=VK_IMAGE_TYPE_2D,.format=fmt.format,.extent={W,H,1},.mipLevels=1,.arrayLayers=1,.samples=VK_SAMPLE_COUNT_1_BIT,.tiling=VK_IMAGE_TILING_OPTIMAL,.usage=VK_IMAGE_USAGE_TRANSFER_SRC_BIT|VK_IMAGE_USAGE_TRANSFER_DST_BIT,.sharingMode=VK_SHARING_MODE_EXCLUSIVE,.initialLayout=VK_IMAGE_LAYOUT_UNDEFINED};
  VkResult image_create_result=vkCreateImage(d,&ici,NULL,&im);
  if(image_create_result!=VK_SUCCESS&&dmabuf_exportable){
@@ -114,7 +114,17 @@ int main(void){
   VK("vkAllocateMemory_import_AHB_fallback",vkAllocateMemory(d,&mai,NULL,&mem));
  }else if(ahb_alloc_result!=VK_SUCCESS){P("VK vkAllocateMemory_import_AHB=%d",ahb_alloc_result);rc=20;goto out;}
  else P("VK vkAllocateMemory_import_AHB=%d",ahb_alloc_result);
- import_t=ns()-t;t=ns();VK("vkBindImageMemory",vkBindImageMemory(d,im,mem,0));bind_t=ns()-t;P("IMPORT_BIND format=%d memory_type=%u import_ns=%"PRIu64" bind_ns=%"PRIu64,fmt.format,mt,import_t,bind_t);
+ import_t=ns()-t;t=ns();
+ VkResult ahb_bind_result=vkBindImageMemory(d,im,mem,0);
+ P("VK vkBindImageMemory_AHB_import=%d",ahb_bind_result);
+ if(ahb_bind_result!=VK_SUCCESS&&dmabuf_exportable){
+  P("AHB_DMABUF_EXPORT=UNKNOWN reason=exportable_AHB_import_bind_failed vkResult=%d",ahb_bind_result);
+  vkFreeMemory(d,mem,NULL);mem=VK_NULL_HANDLE;dmabuf_exportable=0;dai.pNext=NULL;
+  VK("vkAllocateMemory_import_AHB_bind_preserving_fallback",vkAllocateMemory(d,&mai,NULL,&mem));
+  t=ns();VK("vkBindImageMemory_AHB_only_fallback",vkBindImageMemory(d,im,mem,0));bind_t=ns()-t;
+ }else if(ahb_bind_result!=VK_SUCCESS){rc=20;goto out;}
+ else bind_t=ns()-t;
+ P("IMPORT_BIND format=%d memory_type=%u import_ns=%"PRIu64" bind_ns=%"PRIu64" image_handleTypes=AHB_ONLY allocation_export=%d",fmt.format,mt,import_t,bind_t,dmabuf_exportable);
  int dmabuf_result=0;
  if(!dmabuf_exportable){
   P("AHB_DMABUF_EXPORT=UNKNOWN reason=DMA_BUF_not_advertised_exportable");
