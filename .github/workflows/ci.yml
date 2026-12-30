@@ -92,10 +92,10 @@ jobs:
           NDK_ROOT: ${{ runner.temp }}/android-ndk-r27c
           OUTDIR: ${{ runner.temp }}/ahb-probe-ndk
         run: scripts/build/build-ahb-probe-ndk.sh
-      - name: Upload disposable AHardwareBuffer probe and SHA-256
+      - name: Upload AHB probe + DMA-BUF M0 receiver and SHA-256
         uses: actions/upload-artifact@v4
         with:
-          name: ahb-probe-arm64-ndk-r27c
+          name: ahb-dmabuf-m0-arm64-ndk-r27c
           path: ${{ runner.temp }}/ahb-probe-ndk/
           if-no-files-found: error
           retention-days: 7

@@ -14,6 +14,7 @@
 #include <sys/socket.h>
 #include <sys/stat.h>
 #include <sys/types.h>
+#include <sys/un.h>
 #define P(...) do{printf(__VA_ARGS__);puts("");fflush(stdout);}while(0)
 static uint64_t ns(void){struct timespec t;clock_gettime(CLOCK_MONOTONIC,&t);return (uint64_t)t.tv_sec*1000000000ull+t.tv_nsec;}
 static int waitfd(int fd,uint64_t *dt,int *ev){struct pollfd p={fd,POLLIN,0};uint64_t a=ns();int r;do{r=poll(&p,1,5000);}while(r<0&&errno==EINTR);*dt=ns()-a;*ev=p.revents;return r;}
@@ -21,6 +22,22 @@ static void fill_rows(uint8_t*p,uint32_t stride,uint32_t width,uint32_t height){
 static int check(const uint8_t*p,size_t n){for(size_t i=0;i<n;i++)if(p[i]!=(uint8_t)(0x31+i*37u+(i>>7)))return (int)i;return -1;}
 #define VK(label,call) do{VkResult z=(call);P("VK %s=%d",label,z);if(z!=VK_SUCCESS){rc=20;goto out;}}while(0)
 
+struct m0_packet { uint32_t magic, version; uint64_t dev, ino, size, offset, length; };
+static int send_to_m0(int fd, const char *path) {
+ struct stat st; if(fstat(fd,&st)<0)return -1;
+ if(st.st_size<=0){errno=EINVAL;return -1;}
+ if(strlen(path)>=sizeof(((struct sockaddr_un*)0)->sun_path)){errno=ENAMETOOLONG;return -1;}
+ int sock=socket(AF_UNIX,SOCK_SEQPACKET|SOCK_CLOEXEC,0);if(sock<0)return -1;
+ struct sockaddr_un a;memset(&a,0,sizeof(a));a.sun_family=AF_UNIX;memcpy(a.sun_path,path,strlen(path)+1);
+ if(connect(sock,(struct sockaddr*)&a,sizeof(a))<0){int e=errno;close(sock);errno=e;return -1;}
+ struct m0_packet p={.magic=0x304d4244u,.version=1,.dev=(uint64_t)st.st_dev,.ino=(uint64_t)st.st_ino,.size=(uint64_t)st.st_size,.offset=0,.length=(uint64_t)st.st_size};
+ struct iovec iov={.iov_base=&p,.iov_len=sizeof(p)};
+ char control[CMSG_SPACE(sizeof(int))];memset(control,0,sizeof(control));
+ struct msghdr m={0};m.msg_iov=&iov;m.msg_iovlen=1;m.msg_control=control;m.msg_controllen=sizeof(control);
+ struct cmsghdr *c=CMSG_FIRSTHDR(&m);c->cmsg_level=SOL_SOCKET;c->cmsg_type=SCM_RIGHTS;c->cmsg_len=CMSG_LEN(sizeof(int));memcpy(CMSG_DATA(c),&fd,sizeof(fd));
+ ssize_t n=sendmsg(sock,&m,MSG_NOSIGNAL);int e=errno;close(sock);errno=e;
+ return n==(ssize_t)sizeof(p)?0:(n<0?-1:(errno=EIO,-1));
+}
 static int scm_rights_same_object(int source_fd, struct stat *source_st, struct stat *received_st) {
  int sv[2]={-1,-1}, received=-1, ok=0;
  char byte='A', got=0;
@@ -48,7 +65,7 @@ done:
 }
 
 int main(void){
- int rc=0,fd=-1;uint64_t t,alloc=0,props_t=0,import_t=0,bind_t=0,wait_t=0;
+ int rc=0,fd=-1,m0_fd=-1;uint64_t t,alloc=0,props_t=0,import_t=0,bind_t=0,wait_t=0;
  const uint32_t W=1920,H=1080;const VkDeviceSize bytes=(VkDeviceSize)W*H*4;
  AHardwareBuffer *ahb=NULL;VkInstance in=VK_NULL_HANDLE;VkPhysicalDevice ph=VK_NULL_HANDLE;VkDevice d=VK_NULL_HANDLE;
  VkImage im=VK_NULL_HANDLE;VkDeviceMemory mem=VK_NULL_HANDLE;VkBuffer buf=VK_NULL_HANDLE;VkDeviceMemory bm=VK_NULL_HANDLE;
@@ -140,9 +157,10 @@ int main(void){
    P("SCM_RIGHTS_AHB_DMABUF same_object=%d source_dev=%ju source_ino=%ju source_size=%jd received_dev=%ju received_ino=%ju received_size=%jd",
      same,(uintmax_t)source_st.st_dev,(uintmax_t)source_st.st_ino,(intmax_t)source_st.st_size,
      (uintmax_t)received_st.st_dev,(uintmax_t)received_st.st_ino,(intmax_t)received_st.st_size);
-   if(same){dmabuf_result=1;P("AHB_DMABUF_EXPORT=PASS provenance=vkGetMemoryFdKHR(VkDeviceMemory_imported_AHB) scm_rights_identity=verified staging_fd=not_used");}
-   else P("AHB_DMABUF_EXPORT=UNKNOWN reason=SCM_RIGHTS_identity_not_proven");
-   close(ahb_dmabuf_fd);
+   if(same){
+    dmabuf_result=1;P("AHB_DMABUF_EXPORT=PASS provenance=vkGetMemoryFdKHR(VkDeviceMemory_imported_AHB) scm_rights_identity=verified staging_fd=not_used");
+    m0_fd=ahb_dmabuf_fd; /* Keep exported FD, AHB and VkDeviceMemory alive through M0 transfer. */
+   } else { P("AHB_DMABUF_EXPORT=UNKNOWN reason=SCM_RIGHTS_identity_not_proven"); close(ahb_dmabuf_fd); }
   }
  }
 
@@ -162,9 +180,15 @@ int main(void){
  VkSubmitInfo si2={.sType=VK_STRUCTURE_TYPE_SUBMIT_INFO,.commandBufferCount=1,.pCommandBuffers=&cb,.signalSemaphoreCount=sem?1u:0u,.pSignalSemaphores=sem?&sem:NULL};VK("vkQueueSubmit_gpu_write",vkQueueSubmit(q,1,&si2,VK_NULL_HANDLE));
  if(sem){VkSemaphoreGetFdInfoKHR gi={.sType=VK_STRUCTURE_TYPE_SEMAPHORE_GET_FD_INFO_KHR,.semaphore=sem,.handleType=VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_SYNC_FD_BIT};VK("vkGetSemaphoreFdKHR",getfd(d,&gi,&fd));uint64_t elapsed;int events;int p=waitfd(fd,&elapsed,&events);wait_t=elapsed;P("SYNC_FD_RELEASE poll=%d events=0x%x wait_ns=%"PRIu64,p,events,elapsed);close(fd);fd=-1;if(p<=0){rc=26;goto out;}}else VK("vkQueueWaitIdle_gpu_write",vkQueueWaitIdle(q));
  void *readback=NULL;t=ns();lr=AHardwareBuffer_lock(ahb,AHARDWAREBUFFER_USAGE_CPU_READ_OFTEN,-1,NULL,&readback);P("CPU_LOCK_READ=%d elapsed_ns=%"PRIu64,lr,ns()-t);if(lr||!readback){rc=27;goto out;}uint8_t *px=readback;int ok=px[0]==106&&px[1]==43&&px[2]==124&&px[3]==255;P("GPU_WRITE_CPU_READ verified=%d pixel0=%02x,%02x,%02x,%02x",ok,px[0],px[1],px[2],px[3]);AHardwareBuffer_unlock(ahb,NULL);if(!ok){rc=28;goto out;}
+ if(m0_fd>=0){
+  const char *m0_socket=getenv("APKARCHY_M0_SOCKET");
+  if(!m0_socket||!*m0_socket)P("M0_RESULT=UNKNOWN operation=connect errno=%d detail=APKARCHY_M0_SOCKET_unset",EINVAL);
+  else {int sr=send_to_m0(m0_fd,m0_socket);if(sr==0)P("M0_SCM_RIGHTS_SEND=PASS fd_provenance=vkGetMemoryFdKHR_AHB_import");else P("M0_RESULT=UNKNOWN operation=SCM_RIGHTS_send errno=%d detail=%s",errno,strerror(errno));}
+ } else P("M0_RESULT=UNKNOWN operation=export errno=%d detail=AHB_dma_buf_fd_unavailable",ENOTSUP);
+ P("M0_NOTE receiver_must_report_M0_RESULT=PASS_after_fstat_mmap_dma_buf_sync");
  P("CACHE cpu_lock_unlock_gpu_copy_gpu_clear_cpu_lock=PASS AHB_explicit_flush_invalidate=not_exposed_by_NDK_lock staging_host_coherent=%d",!!(bf&VK_MEMORY_PROPERTY_HOST_COHERENT_BIT));
  P("TIMING alloc_ns=%"PRIu64" properties_ns=%"PRIu64" import_ns=%"PRIu64" bind_ns=%"PRIu64" sync_wait_ns=%"PRIu64,alloc,props_t,import_t,bind_t,wait_t);
  P("AHB_PROBE_RESULT=PASS returned_VkFormat=%d B8G8R8A8_match=%d",fmt.format,format_match);P("AHB_DMABUF_RESULT=%s",dmabuf_result?"PASS":"UNKNOWN");
 out:
- if(fd>=0)close(fd);if(mapped&&d&&bm)vkUnmapMemory(d,bm);if(d){if(acquire)vkDestroySemaphore(d,acquire,NULL);if(sem)vkDestroySemaphore(d,sem,NULL);if(cb&&cp)vkFreeCommandBuffers(d,cp,1,&cb);if(cp)vkDestroyCommandPool(d,cp,NULL);if(buf)vkDestroyBuffer(d,buf,NULL);if(bm)vkFreeMemory(d,bm,NULL);if(im)vkDestroyImage(d,im,NULL);if(mem)vkFreeMemory(d,mem,NULL);vkDestroyDevice(d,NULL);}if(in)vkDestroyInstance(in,NULL);if(ahb)AHardwareBuffer_release(ahb);P("EXIT status=%d",rc);return rc;
+ if(m0_fd>=0)close(m0_fd);if(fd>=0)close(fd);if(mapped&&d&&bm)vkUnmapMemory(d,bm);if(d){if(acquire)vkDestroySemaphore(d,acquire,NULL);if(sem)vkDestroySemaphore(d,sem,NULL);if(cb&&cp)vkFreeCommandBuffers(d,cp,1,&cb);if(cp)vkDestroyCommandPool(d,cp,NULL);if(buf)vkDestroyBuffer(d,buf,NULL);if(bm)vkFreeMemory(d,bm,NULL);if(im)vkDestroyImage(d,im,NULL);if(mem)vkFreeMemory(d,mem,NULL);vkDestroyDevice(d,NULL);}if(in)vkDestroyInstance(in,NULL);if(ahb)AHardwareBuffer_release(ahb);P("EXIT status=%d",rc);return rc;
 }
