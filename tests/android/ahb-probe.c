@@ -15,6 +15,7 @@
 #include <sys/stat.h>
 #include <sys/types.h>
 #include <sys/un.h>
+#include <stddef.h>
 #define P(...) do{printf(__VA_ARGS__);puts("");fflush(stdout);}while(0)
 static uint64_t ns(void){struct timespec t;clock_gettime(CLOCK_MONOTONIC,&t);return (uint64_t)t.tv_sec*1000000000ull+t.tv_nsec;}
 static int waitfd(int fd,uint64_t *dt,int *ev){struct pollfd p={fd,POLLIN,0};uint64_t a=ns();int r;do{r=poll(&p,1,5000);}while(r<0&&errno==EINTR);*dt=ns()-a;*ev=p.revents;return r;}
@@ -29,10 +30,13 @@ struct m0_ack { uint32_t magic, status; int32_t error; char operation[64]; };
 static int send_to_m0(int fd, const char *path, char *ack_operation, size_t ack_capacity) {
  struct stat st; if(fstat(fd,&st)<0)return -1;
  if(st.st_size<=0){errno=EINVAL;return -1;}
- if(strlen(path)>=sizeof(((struct sockaddr_un*)0)->sun_path)){errno=ENAMETOOLONG;return -1;}
+ if(path[0]!='@'||path[1]=='\0'){errno=EINVAL;return -1;}
+ size_t name_len=strlen(path+1);
+ if(name_len>sizeof(((struct sockaddr_un*)0)->sun_path)-1){errno=ENAMETOOLONG;return -1;}
  int sock=socket(AF_UNIX,SOCK_SEQPACKET|SOCK_CLOEXEC,0);if(sock<0)return -1;
- struct sockaddr_un a;memset(&a,0,sizeof(a));a.sun_family=AF_UNIX;memcpy(a.sun_path,path,strlen(path)+1);
- if(connect(sock,(struct sockaddr*)&a,sizeof(a))<0){int e=errno;close(sock);errno=e;return -1;}
+ struct sockaddr_un a;memset(&a,0,sizeof(a));a.sun_family=AF_UNIX;a.sun_path[0]='\0';memcpy(a.sun_path+1,path+1,name_len);
+ socklen_t addr_len=(socklen_t)(offsetof(struct sockaddr_un,sun_path)+1+name_len);
+ if(connect(sock,(struct sockaddr*)&a,addr_len)<0){int e=errno;close(sock);errno=e;return -1;}
  struct m0_packet p={.magic=0x304d4244u,.version=1,.dev=(uint64_t)st.st_dev,.ino=(uint64_t)st.st_ino,.size=(uint64_t)st.st_size,.offset=0,.length=(uint64_t)st.st_size};
  struct iovec iov={.iov_base=&p,.iov_len=sizeof(p)};
  char control[CMSG_SPACE(sizeof(int))];memset(control,0,sizeof(control));

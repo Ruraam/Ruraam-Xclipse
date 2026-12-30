@@ -14,6 +14,7 @@
 #include <sys/stat.h>
 #include <sys/un.h>
 #include <unistd.h>
+#include <stddef.h>
 #define M0_MAGIC 0x304d4244u
 #define M0_VERSION 1u
 struct packet { uint32_t magic, version; uint64_t dev, ino, size, offset, length; };
@@ -58,11 +59,15 @@ static int receive_fd(int c) {
  puts("M0_RESULT=PASS");return 0;
 }
 int main(int argc,char **argv){
- if(argc!=2){fprintf(stderr,"usage: %s /absolute/socket-path\n",argv[0]);return 2;}
- if(strlen(argv[1])>=sizeof(((struct sockaddr_un*)0)->sun_path)){errno=ENAMETOOLONG;return error(-1,"socket_path");}
+ if(argc!=2){fprintf(stderr,"usage: %s @apkarchy-m0\n",argv[0]);return 2;}
+ if(argv[1][0]!='@'||argv[1][1]=='\0'){errno=EINVAL;return error(-1,"abstract_socket_name");}
+ size_t name_len=strlen(argv[1]+1);
+ if(name_len>sizeof(((struct sockaddr_un*)0)->sun_path)-1){errno=ENAMETOOLONG;return error(-1,"abstract_socket_name");}
  int s=socket(AF_UNIX,SOCK_SEQPACKET|SOCK_CLOEXEC,0);if(s<0)return error(-1,"socket");
- struct sockaddr_un a;memset(&a,0,sizeof(a));a.sun_family=AF_UNIX;memcpy(a.sun_path,argv[1],strlen(argv[1])+1);
- unlink(argv[1]);if(bind(s,(struct sockaddr*)&a,sizeof(a))||chmod(argv[1],0600)||listen(s,1)){int e=errno;close(s);unlink(argv[1]);errno=e;return error(-1,"bind_chmod_listen");}
- puts("M0_LISTEN=READY");int c=accept4(s,NULL,NULL,SOCK_CLOEXEC);if(c<0){int e=errno;close(s);unlink(argv[1]);errno=e;return error(-1,"accept");}
- int rc=receive_fd(c);close(c);close(s);unlink(argv[1]);return rc;
+ struct sockaddr_un a;memset(&a,0,sizeof(a));a.sun_family=AF_UNIX;a.sun_path[0]='\0';memcpy(a.sun_path+1,argv[1]+1,name_len);
+ socklen_t addr_len=(socklen_t)(offsetof(struct sockaddr_un,sun_path)+1+name_len);
+ if(bind(s,(struct sockaddr*)&a,addr_len)||listen(s,1)){int e=errno;close(s);errno=e;return error(-1,"bind_listen");}
+ printf("M0_SOCKET=ABSTRACT name=%s\n",argv[1]);puts("M0_LISTEN=READY");
+ int c=accept4(s,NULL,NULL,SOCK_CLOEXEC);if(c<0){int e=errno;close(s);errno=e;return error(-1,"accept");}
+ int rc=receive_fd(c);close(c);close(s);return rc;
 }
