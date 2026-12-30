@@ -23,7 +23,10 @@ static int check(const uint8_t*p,size_t n){for(size_t i=0;i<n;i++)if(p[i]!=(uint
 #define VK(label,call) do{VkResult z=(call);P("VK %s=%d",label,z);if(z!=VK_SUCCESS){rc=20;goto out;}}while(0)
 
 struct m0_packet { uint32_t magic, version; uint64_t dev, ino, size, offset, length; };
-static int send_to_m0(int fd, const char *path) {
+struct m0_ack { uint32_t magic, status; int32_t error; char operation[64]; };
+#define M0_ACK_MAGIC 0x30414d44u
+
+static int send_to_m0(int fd, const char *path, char *ack_operation, size_t ack_capacity) {
  struct stat st; if(fstat(fd,&st)<0)return -1;
  if(st.st_size<=0){errno=EINVAL;return -1;}
  if(strlen(path)>=sizeof(((struct sockaddr_un*)0)->sun_path)){errno=ENAMETOOLONG;return -1;}
@@ -35,8 +38,13 @@ static int send_to_m0(int fd, const char *path) {
  char control[CMSG_SPACE(sizeof(int))];memset(control,0,sizeof(control));
  struct msghdr m={0};m.msg_iov=&iov;m.msg_iovlen=1;m.msg_control=control;m.msg_controllen=sizeof(control);
  struct cmsghdr *c=CMSG_FIRSTHDR(&m);c->cmsg_level=SOL_SOCKET;c->cmsg_type=SCM_RIGHTS;c->cmsg_len=CMSG_LEN(sizeof(int));memcpy(CMSG_DATA(c),&fd,sizeof(fd));
- ssize_t n=sendmsg(sock,&m,MSG_NOSIGNAL);int e=errno;close(sock);errno=e;
- return n==(ssize_t)sizeof(p)?0:(n<0?-1:(errno=EIO,-1));
+ ssize_t n=sendmsg(sock,&m,MSG_NOSIGNAL);
+ if(n!=(ssize_t)sizeof(p)){int e=n<0?errno:EIO;close(sock);errno=e;return -1;}
+ struct m0_ack ack;ssize_t an=recv(sock,&ack,sizeof(ack),MSG_WAITALL);int e=errno;close(sock);
+ if(an!=(ssize_t)sizeof(ack)){errno=an<0?e:EPROTO;snprintf(ack_operation,ack_capacity,"ack_receive");return -1;}
+ if(ack.magic!=M0_ACK_MAGIC){errno=EPROTO;snprintf(ack_operation,ack_capacity,"ack_validation");return -1;}
+ if(ack.status!=1){errno=ack.error?ack.error:EIO;snprintf(ack_operation,ack_capacity,"%s",ack.operation);return -1;}
+ snprintf(ack_operation,ack_capacity,"complete");return 0;
 }
 static int scm_rights_same_object(int source_fd, struct stat *source_st, struct stat *received_st) {
  int sv[2]={-1,-1}, received=-1, ok=0;
@@ -183,9 +191,8 @@ int main(void){
  if(m0_fd>=0){
   const char *m0_socket=getenv("APKARCHY_M0_SOCKET");
   if(!m0_socket||!*m0_socket)P("M0_RESULT=UNKNOWN operation=connect errno=%d detail=APKARCHY_M0_SOCKET_unset",EINVAL);
-  else {int sr=send_to_m0(m0_fd,m0_socket);if(sr==0)P("M0_SCM_RIGHTS_SEND=PASS fd_provenance=vkGetMemoryFdKHR_AHB_import");else P("M0_RESULT=UNKNOWN operation=SCM_RIGHTS_send errno=%d detail=%s",errno,strerror(errno));}
+  else {char ack_operation[64]={0};int sr=send_to_m0(m0_fd,m0_socket,ack_operation,sizeof(ack_operation));if(sr==0)P("M0_RESULT=PASS receiver_ack=verified checks=fstat_identity,mmap_shared,dma_buf_sync_start_end");else P("M0_RESULT=UNKNOWN operation=%s errno=%d detail=%s",ack_operation[0]?ack_operation:"SCM_RIGHTS_send",errno,strerror(errno));}
  } else P("M0_RESULT=UNKNOWN operation=export errno=%d detail=AHB_dma_buf_fd_unavailable",ENOTSUP);
- P("M0_NOTE receiver_must_report_M0_RESULT=PASS_after_fstat_mmap_dma_buf_sync");
  P("CACHE cpu_lock_unlock_gpu_copy_gpu_clear_cpu_lock=PASS AHB_explicit_flush_invalidate=not_exposed_by_NDK_lock staging_host_coherent=%d",!!(bf&VK_MEMORY_PROPERTY_HOST_COHERENT_BIT));
  P("TIMING alloc_ns=%"PRIu64" properties_ns=%"PRIu64" import_ns=%"PRIu64" bind_ns=%"PRIu64" sync_wait_ns=%"PRIu64,alloc,props_t,import_t,bind_t,wait_t);
  P("AHB_PROBE_RESULT=PASS returned_VkFormat=%d B8G8R8A8_match=%d",fmt.format,format_match);P("AHB_DMABUF_RESULT=%s",dmabuf_result?"PASS":"UNKNOWN");
